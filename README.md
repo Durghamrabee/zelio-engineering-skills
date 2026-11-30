@@ -12,6 +12,8 @@ Phase 8 development adds complete module configuration, analog scaling and an in
 
 Phase 9 adds offline Lean 4 verification for the traffic clock, command interlocks, communication freshness and selected FBD scenarios. Run `python -m zelio formal doctor` or see the proof assumptions and reproduction commands. [Formal verification](docs/formal-verification.md)
 
+Phase 10 integrates requirements, hardware and I/O checks, design validation, simulation, formal verification and reporting through `python -m zelio release workflow`. The offline package has no runtime dependencies. [Quick start](docs/quick-start.md) · [Installation](docs/installation.md) · [Known limitations](docs/known-limitations.md)
+
 | Skill | Scope |
 |---|---|
 | `zelio-core` | Project scoping, configuration and evidence |

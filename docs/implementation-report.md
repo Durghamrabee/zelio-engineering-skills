@@ -1,5 +1,29 @@
 # Implementation reports
 
+## Phase 10 system integration and release preparation
+
+The development gate advances to **v0.10.0.dev0**. Stable remains v0.4.1 and the experimental annotated tag still points to 429357a. Publication remains pending separate approval and hosted CI verification.
+
+### Architecture and quality audit
+
+The release workflow orchestrates the existing recommendation, allocation, LD, FBD, industrial, Lean and report engines. It requires explicit proof execution, reports unsupported requests, and derives historical native scope without opening ZelioSoft2. The registry distinguishes documented facts, implemented subsets, offline checks, fixture-level formal proof and native evidence. It preserves the legacy native-status JSON contract and validates fixture-qualified theorem IDs against the actual export.
+
+A static import-graph check of 50 runtime modules found no cycles. The Phase 3 evidence protocol is retained for compatibility. Phase 1 traffic JSON, v2 engineering, v1 FBD and industrial documents retain separate validation because their semantics differ. Draft 2020-12 validation checked 27 schema-backed examples. Industrial configuration, analog samples and mock communication are validated by their owning engines. The skill audit found an outdated two-profile claim and a stale skills index. These were corrected and relevant skills now reference the shared registry. All 24 manifests passed. Local link validation checked 92 Markdown files. External links and anchors are outside the automated link check.
+
+### Verification and installation
+
+- The complete default suite passed 131 tests with three opt-in skips. The approved native LD suite passed 33 tests with one optional case skipped. The seven new acceptance tests cover requirements, hardware recommendations, the traffic and motor projects, expansion and FBD binding, analog and communication simulation, formal delegation, and report failures.
+- All 40 Lean 4.19.0 theorems compiled across 14 library theorems and 26 generated obligations. Accepted dependencies remained propext, Quot.sound and Classical.choice. The kernel rejected the intentionally conflicting model. The 60 correspondence observations remained unchanged. Conditional traffic progress assumes positive period, sustained enable and power, and advancing time.
+- The dependency-free wheel installed with index access disabled in an isolated Python 3.11.9 environment. The installed traffic workflow and proof ran outside the source checkout. Two wheel builds using the same source epoch produced byte-identical artifacts. The pinned tools also produced a source distribution. Archive checks enforce both schemas, bundled Lean sources, all 24 skill manifests in the source archive and exclusion of native binaries and private artifacts.
+- The 32 examples, 236 engineering assertions, 36 documented base references, 34 offline profiles, 22 module records, 60 FBD entries, 15 offline blocks, five endpoint types and 707 historical native observations were preserved. All seven private reference hashes matched.
+- GitHub Actions definitions cover Windows and Linux Python, local links, skills and schemas, pinned Windows Lean, packaging, dependency audit and an explicitly authorized native runner. Equivalent checks were exercised locally on Windows. Hosted workflows, Linux execution and remote runner configuration remain unverified.
+
+### Security findings and release boundaries
+
+The reviewed MCP transport already used byte-pinned sources, bounded stdio, explicit approval, private staging and a tool allowlist. This phase rejects duplicate JSON keys, dangling native output links and oversized generated files. Native process containment handles lifecycle and does not isolate an untrusted executable from the host. Filesystem race exposure and hostile-input resource exhaustion remain residual risks. A focused pip-audit run checked 31 frozen packages from the reviewed Windows native environment and reported no known vulnerabilities at scan time. The system interpreter's MCP 2.x is outside the reviewed backend range. The approved suite used the separate MCP 1.30.0 environment. The upstream revision has no verified redistribution grant. Proprietary projects, templates and captures stay out of the release artifacts. [Security policy](../SECURITY.md) · [Third-party notices](../THIRD_PARTY_NOTICES.md)
+
+Full LD project execution, stateful FBD export, general reachability, native equivalence and physical safety remain outside the development gate. Native acceptance still needs a conforming manual traffic project, sufficient timing and interlock observability, and independent editor-authored references for additional models and extension, FBD and communications support. The offline development artifacts are ready for a local review. Complete hosted validation and the publication checklist before public distribution. [Known limitations](known-limitations.md) · [Required editor-authored references](native-reference-checklist.md) · [Release checklist](release-checklist.md)
+
 ## Phase 9 Lean 4 verification engine
 
 The development gate passed on Windows with Lean 4.19.0 (commit 6caaee842e94) and Lake 5.0.0. The official portable archive was downloaded with approval and unpacked in the ignored workspace directory. Its observed SHA-256 was 2c197a74b6d9c4d46363e34e06591165ed848237ba66de849f8b8d5539eb3895. The pinned package built successfully with Lake and has no third-party Lean libraries. Development advances to v0.9.0.dev0. Stable v0.4.1 and the annotated v0.5.0-rc.1 tag at 429357a remain intact.

@@ -19,7 +19,7 @@ Open Codex from the repository root and invoke a skill by name, such as `$zelio-
 
 ## Hardware workflows
 
-Phase 6 extends the existing hardware, wiring and communications skills. Their guidance covers selection, read-only migration and expansion compatibility with the same tools and sources. The existing 20 manifests remain the supported set. [Hardware catalog](hardware-catalog.md) · [CLI reference](cli.md)
+Phase 6 extends the existing hardware, wiring and communications skills. Their guidance covers selection, read-only migration and expansion compatibility with the same tools and sources. The hardware guidance remains in the existing skills. [Hardware catalog](hardware-catalog.md) · [CLI reference](cli.md)
 
 Phase 7 extends `zelio-fbd` with typed graph validation, sampled simulation, SVG diagrams and native evidence boundaries. The existing skill covers the integrated workflow. [FBD catalog](fbd-catalog.md) · [Graph format](fbd-ir.md)
 
@@ -35,3 +35,5 @@ Phase 8 extends the hardware, analog, communications and FBD skills with complet
 | `zelio-model-correspondence` | Compare source specifications, proof models and offline observations |
 
 [Formal verification guide](formal-verification.md)
+
+Phase 10 audited all 24 manifests. The domain skills share evidence from `python -m zelio release capabilities`. Use the skills for workflows and the registry for current support scope. [Codex installation](installation.md#codex-skills)

@@ -4,3 +4,8 @@ __pycache__/
 native-runs/
 reference-projects/
 formal/.lake/
+/build/
+/dist/
+*.egg-info/
+.build-env/
+/wheelhouse/

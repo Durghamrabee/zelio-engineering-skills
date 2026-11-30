@@ -8,7 +8,7 @@ from zelio import __version__, DEVELOPMENT_VERSION, NATIVE_PREVIEW
 from zelio.spec import unique_object
 from .catalog import (BASE_CATALOG, COMMUNICATION_ACCESSORIES, IO_EXTENSIONS,
                       MEMORY, NETWORK_EXTENSIONS, SPECIAL_REFERENCES, SUPPLY)
-from .hardware_engine import Requirements, expanded, model, native_status, portability, recommend, substitutions
+from .hardware_engine import Requirements, expanded, model, portability, recommend, substitutions
 
 
 def main(argv):
@@ -81,8 +81,12 @@ def dispatch(args):
         return {"models": (args.model, args.other), "differences": {
             key: (left[key], right[key]) for key in fields if left[key] != right[key]}}, 0
     if command == "native-status":
-        return (native_status(args.model) if args.model else
-                {reference: native_status(reference) for reference in BASE_CATALOG | SPECIAL_REFERENCES}), 0
+        from zelio.capabilities import hardware_record
+
+        if args.model and args.model not in BASE_CATALOG | SPECIAL_REFERENCES:
+            raise ValueError(f"Unknown base model {args.model}")
+        return (hardware_record(args.model)["native"] if args.model else
+                {ref: hardware_record(ref)["native"] for ref in BASE_CATALOG | SPECIAL_REFERENCES}), 0
     if command == "expansion":
         config = vars(args)
         data = expanded(config)

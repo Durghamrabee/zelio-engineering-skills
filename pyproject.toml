@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools==80.9.0", "wheel==0.45.1"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zelio-engineering-skills"
+dynamic = ["version"]
+description = "Offline engineering and formal verification for Schneider Zelio Logic SR2 and SR3"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+dependencies = []
+
+[project.optional-dependencies]
+native = ["mcp>=1.30,<2; platform_system == 'Windows'", "pywin32>=312; platform_system == 'Windows'", "Pillow>=13; platform_system == 'Windows'"]
+formal = []
+qa = ["jsonschema>=4.26,<5", "pip-audit>=2.9,<3"]
+
+[project.scripts]
+zelio = "zelio.__main__:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "zelio.DEVELOPMENT_VERSION"}
+
+[tool.setuptools.packages.find]
+include = ["zelio", "zelio.*", "formal"]
+exclude = ["formal.*"]
+
+[tool.setuptools.package-data]
+"zelio.engineering" = ["*.schema.json"]
+"zelio.fbd" = ["*.schema.json"]
+formal = ["*.lean", "ZelioFormal/*.lean", "lakefile.toml", "lake-manifest.json", "lean-toolchain"]

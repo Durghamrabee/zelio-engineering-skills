@@ -31,3 +31,5 @@ Use `python -m zelio hardware recommend` for capacity and feature filtering, the
 ## Complete configuration review
 
 Use `python -m zelio expansion validate CONFIG --project PROJECT` to check nominal supply, module order, cartridge firmware, terminal allocation and application budget together. For a v2 LD migration, use `--remap` to propose compatible pin changes without modifying the source. The selector evidence does not verify generated expanded projects.
+
+Consult `python -m zelio release capabilities hardware` for the shared evidence registry. Review the recorded scope before using a capability.

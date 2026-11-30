@@ -23,3 +23,5 @@ Use `python -m zelio fbd list-blocks` to separate tested offline blocks from doc
 ## Expansion and process-word mappings
 
 Use `expansion validate CONFIG --project PROJECT` to test a complete FBD combination. SR3XT43BD analog points use IH/IJ and QB/QC in the graph. Compatible network extensions add signed J1XT1–J4XT1 input and O1XT1–O4XT1 output endpoints in the offline graph. The companion communication mock remains separate from FBD evaluation and native verification.
+
+Consult `python -m zelio release capabilities fbd` for the shared evidence registry. Review the recorded scope before using a capability.

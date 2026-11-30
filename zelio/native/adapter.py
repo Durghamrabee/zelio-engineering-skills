@@ -10,6 +10,8 @@ import sys
 from tempfile import TemporaryDirectory
 from time import monotonic
 
+from zelio.spec import unique_object
+
 from .environment import NativeError, SERVER_NAMES, SERVERS, doctor, stage
 from .transport import connect
 
@@ -89,7 +91,7 @@ class Adapter:
                     text = content[0].get("text")
                     if isinstance(text, str):
                         try:
-                            value = json.loads(text)
+                            value = json.loads(text, object_pairs_hook=unique_object)
                         except ValueError:
                             value = text if operation == "addressing" else None
             if operation == "addressing" and isinstance(value, dict):
@@ -115,11 +117,11 @@ class Adapter:
 
     def generate(self, specification, output):
         self.require("validate", "generate")
-        if output.exists():
+        if output.exists() or output.is_symlink():
             raise NativeError("existing_artifact", "Refusing to overwrite a native artifact")
         self.validate(specification)
         result = self._call("generate", output_path=str(output), **specification)
-        if not output.is_file() or output.is_symlink() or output.stat().st_size <= 0:
+        if not output.is_file() or output.is_symlink() or not 0 < output.stat().st_size <= 32 * 1024 * 1024:
             raise NativeError("invalid_artifact", "Builder did not create the requested artifact")
         if type(result.get("size_bytes")) is not int or result["size_bytes"] != output.stat().st_size:
             raise NativeError("invalid_artifact", "Builder size does not match the staged file")

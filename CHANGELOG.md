@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 0.10.0 development
+
+- Add the integrated offline workflow, scoped machine-readable capability registry and environment diagnostics.
+- Package the offline Python application, schemas and Lean sources. Add isolated installation checks and separate offline and opt-in native CI definitions.
+- Tighten MCP response parsing, native artifact validation and recommendation flag validation. Consolidate release, security and native reference documentation.
+
 ### 0.9.0 development
 
 - Add the pinned offline Lean 4 package, project certificates, theorem dependency audits and formal CLI.

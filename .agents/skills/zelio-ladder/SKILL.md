@@ -24,3 +24,5 @@ An inverse contact tests a logical complement. Confirm the physical input's pola
 
 - [Schneider Programming Guide EIO0000002612.02](https://www.se.com/my/en/download/document/EIO0000002612/), Structure of a Ladder Network, Programming Rules for a Ladder Network, and Auxiliary Relays (p. 102).
 - [Schneider Applications Examples Guide EIO0000002600.01](https://www.se.com/us/en/download/document/EIO0000002600/), Applications in Ladder Language.
+
+Consult `python -m zelio release capabilities ladder` for the shared evidence registry. Review the recorded scope before using a capability.

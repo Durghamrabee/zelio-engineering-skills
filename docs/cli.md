@@ -142,3 +142,12 @@ python -m zelio communication simulate industrial-examples/loss/communication.js
 | `formal report [PROJECT]` | Verify and include assumptions, mismatches and unsupported properties |
 
 Prefix commands with `python -m zelio`. Doctor, verify and report accept `--lean PATH` and `--timeout SECONDS`. Reports use JSON and return exit status 2 for unavailable tools, invalid requests, proof failures, dependency audit failures or observed mismatches. [Supported models and scope](formal-verification.md)
+
+## Integrated release workflow
+
+- `python -m zelio release doctor` prints interpreter, package and Lean diagnostics without opening the native editor.
+- `python -m zelio release capabilities [CATEGORY [ENTRY]]` returns independent evidence flags and scope. Categories are hardware, ladder, fbd, modules, communication and formal.
+- `python -m zelio release workflow PROJECT` assesses a v2 engineering worksheet, v1 FBD graph, industrial configuration or communications mock.
+- Supply `--requirements FILE` to run hardware recommendations. The file uses the hardware recommendation field names, for example `{"digital_inputs": 1, "digital_outputs": 6, "supply": "24 V DC"}`.
+- Use `--configuration FILE` for project binding, `--samples FILE` for an analog configuration, and `--output FILE.json` to create a report in a new file.
+- `--formal` requires Lean verification for the supplied design. A failed offline stage, missing tool, unsupported proof request or proof failure returns status 2. Legacy CLI contracts are unchanged. [Quick start](quick-start.md)

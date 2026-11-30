@@ -19,3 +19,5 @@ Example: temperature monitoring sets at 7200 mV and clears at 6800 mV in the off
 ## Electrical scaling and faults
 
 Use `python -m zelio expansion map-io CONFIG` to inspect the selected signal ranges and resolution. `expansion simulate CONFIG SAMPLES` exercises engineering spans, hysteresis, invalid samples and voltage output codes. SR3XT43BD supports voltage and current on IH and IJ, and three-wire Pt100 only on IJ. Verify current-loop compliance, wiring, calibration and safety functions independently.
+
+Consult `python -m zelio release capabilities modules` for the shared evidence registry. Review the recorded scope before using a capability.

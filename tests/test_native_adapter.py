@@ -107,6 +107,10 @@ class AdapterTests(unittest.TestCase):
         with self.assertRaisesRegex(NativeError, "overwrite"):
             adapter.generate({}, output)
         output.exists.return_value = False
+        output.is_symlink.return_value = True
+        with self.assertRaisesRegex(NativeError, "overwrite"):
+            adapter.generate({}, output)
+        output.is_symlink.return_value = False
         output.is_file.return_value = False
         with self.assertRaisesRegex(NativeError, "did not create"):
             adapter.generate({}, output)
@@ -202,7 +206,12 @@ for line in sys.stdin:
 
     def test_timeout_invalid_frames_and_no_session_reuse(self):
         for script, code in (("import time; time.sleep(10)", "timeout"),
-                             ("print('bad', flush=True)", "mcp_frame")):
+                             ("print('bad', flush=True)", "mcp_frame"),
+                             (
+                                 'import sys; sys.stdin.readline(); print('
+                                 '\'{"jsonrpc":"2.0","id":1,"id":1,"result":{}}\', flush=True)',
+                                 "mcp_frame",
+                             )):
             with self.subTest(code=code), Popen([sys.executable, "-c", script], stdin=PIPE, stdout=PIPE) as process:
                 try:
                     transport = Stdio(process, 0.5)

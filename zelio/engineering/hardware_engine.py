@@ -29,6 +29,11 @@ class Requirements:
         for field in ("digital_inputs", "digital_outputs", "analog_inputs", "analog_outputs"):
             if type(getattr(self, field)) is not int or getattr(self, field) < 0:
                 raise ValueError(f"{field} must be a nonnegative integer")
+        for field in ("modem_interface", "allow_expansion", "include_discontinued"):
+            if type(getattr(self, field)) is not bool:
+                raise ValueError(f"{field} must be Boolean")
+        if self.display is not None and type(self.display) is not bool:
+            raise ValueError("display must be Boolean or null")
         choices = {
             "supply": (None, *SUPPLY.values()), "output_type": (None, "relay", "transistor"),
             "language": ("LD", "FBD"), "analog_mode": ("0-10 V", "0-20 mA", "Pt100"),

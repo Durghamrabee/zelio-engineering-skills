@@ -46,3 +46,5 @@ These checks support offline engineering. Verify load category, electrical ratin
 ### Phase 8 module evidence
 
 The installed selector corroborates all 12 discrete options, SR3XT43BD and both SR3 network module choices on the inspected SR3 26-I/O configurations, plus SR2COM01. The expansion listing includes supply and terminal maps, electrical sources, and separate selector, offline and native evidence flags for all 22 module/accessory records. The SR3XT141 thermal current values are upper catalog ratings. They do not size any particular relay load. [Industrial configuration](industrial-engine.md) · [Selector probe and native limits](native-expansion-feasibility.md)
+
+The shared release registry exposes evidence by reference through `python -m zelio release capabilities hardware` and `python -m zelio release capabilities modules`. The 36 base identities include two identity-only entries. The current total of tested standard profiles is 34. Module flags follow the individual catalog records.

@@ -15,3 +15,5 @@ Use Python 3.11 or later for the repository CLI. The approved builder requires M
 
 - [Reviewed upstream revision](https://github.com/martinmangos/zeliosoft2-mcp/tree/1ff1f0b9dc057b2ee98842906fb90b038dbf4003)
 - [Schneider Programming Guide EIO0000002612.02](https://www.se.com/my/en/download/document/EIO0000002612/)
+
+Consult `python -m zelio release capabilities hardware` for the shared evidence registry. Review the recorded scope before using a capability.

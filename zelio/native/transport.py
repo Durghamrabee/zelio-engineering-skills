@@ -9,6 +9,7 @@ from threading import Thread
 from time import monotonic
 
 from zelio import __version__
+from zelio.spec import unique_object
 
 from .environment import NativeError
 
@@ -34,7 +35,7 @@ class Stdio:
                 if len(line) > MAX_FRAME or not line.endswith(b"\n"):
                     self.inbound.put_nowait(NativeError("mcp_frame", "MCP message exceeds frame limit"))
                     return
-                self.inbound.put_nowait(json.loads(line))
+                self.inbound.put_nowait(json.loads(line, object_pairs_hook=unique_object))
         except (OSError, ValueError, RecursionError):
             try:
                 self.inbound.put_nowait(NativeError("mcp_frame", "Invalid MCP response frame"))

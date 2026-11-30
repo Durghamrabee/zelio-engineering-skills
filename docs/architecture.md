@@ -39,3 +39,9 @@ Digital inputs include physically shared analog-capable terminals. Recommendatio
 ## Formal proof layer
 
 The formal package isolates reviewed Lean source and a reproducible toolchain pin. The Python translator validates existing engineering, FBD or communications JSON before exporting project-specific obligations. Only validated constants and generated identifiers enter certificate expressions. The Lean runner checks the bundled and generated sources in a temporary directory and audits each theorem's axiom dependencies. Python correspondence observations and historical native evidence remain independent of those kernel results. [Verification architecture and assumptions](formal-verification.md)
+
+## Release orchestration
+
+The release command uses the existing LD, FBD, industrial and proof engines. It validates versioned inputs, leaves design and scenario semantics in their owning modules, and reports rather than automatically rewriting address assignments. The optional hardware requirements document feeds the existing recommendation engine. The capability registry assembles hardware, FBD and module facts from their owning catalogs. Fixture-qualified proof records are checked against obligations produced by the translator in acceptance tests.
+
+Legacy formats retain separate semantics. The earlier native evidence protocol remains for Python API compatibility and existing tests. The installed wheel includes the executable runtime, the schemas and the Lean sources. The source archive also carries examples and skill manifests. Both exclude private reference files. [Release workflow CLI](cli.md)

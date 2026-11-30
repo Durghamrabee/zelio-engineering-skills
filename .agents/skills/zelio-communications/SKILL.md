@@ -23,3 +23,5 @@ Use `python -m zelio hardware expansion MODEL --network-extension MODULE --langu
 ## Process-word mock
 
 Use `communication register-map MODULE --language LD|FBD` and `communication simulate SPEC` for local tests. The documented SR3B261BD LD words at offsets 20–23 are read-only terminal images. FBD uses signed J/O exchange endpoints. Check serial and Ethernet permissions separately. The mock tests faults and freshness without a transport.
+
+Consult `python -m zelio release capabilities communication` for the shared evidence registry. Review the recorded scope before using a capability.

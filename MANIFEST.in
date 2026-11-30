@@ -1,0 +1,12 @@
+include README.ar.md CONTRIBUTING.md SECURITY.md THIRD_PARTY_NOTICES.md
+recursive-include .agents/skills SKILL.md
+recursive-include docs *.md *.json
+recursive-include examples *.json *.md
+recursive-include fbd-examples *.json *.md *.svg
+recursive-include industrial-examples *.json *.md
+recursive-include tests *.py *.json
+include tools/*.py
+prune formal/.lake
+prune native-runs
+prune reference-projects
+global-exclude *.zm2 *.ZM2 *.pyc
