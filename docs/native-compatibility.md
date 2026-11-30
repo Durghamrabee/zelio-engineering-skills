@@ -1,0 +1,27 @@
+# Native compatibility and release channels
+
+| Channel | Version | Scope |
+| --- | --- | --- |
+| Latest stable | v0.4.1 | Stable CLI and SR2A101FU native discrete verification |
+| Experimental native preview | v0.5.0-rc.1 | Phase 5D baseline at `429357a` |
+| Development | v0.6.0.dev0 | Phase 6 source-backed offline hardware engine |
+
+The experimental release candidate preserves the original SR2 generation and simulation subset, the private SR3B261BD template path and the discrete, relay, set/reset, lowered parallel and basic counter tests. Type A native generation remains experimental. The SR3B261BD traffic candidate produced 707 sampled observations across two complete observed cycles and the initial restart checks. A separate follow-up confirmed settled disable and fresh restart from each of the six phases. The observations do not establish exact timing, continuous interlocking or full native compatibility. The populated manual reference is an incompatible SR3B262BD application. [Phase 5D report](native-phase5d.md) · [Phase 5D evidence](native-phase5d-evidence.json)
+
+| Hardware reference | Documented | Implemented and offline-tested | Template | Generation tested | Simulation tested |
+| --- | --- | --- | --- | --- | --- |
+| SR2A101FU | Yes | Yes | Pinned upstream candidate | Discrete LD | Generated discrete fixtures |
+| SR3B261BD | Yes | Yes | Private hash-pinned template | Reviewed subset with experimental timed LD | Generated instruction fixtures and sampled traffic |
+| SR3B262BD | Yes | Yes | Unavailable for generation | Unsupported | Limited manual simulation only |
+| Other 31 standard bases | Yes | Yes | Unavailable for generation | Unsupported | Unverified |
+| SR2B121BSP001 and SR2B121FUSP007 | Identity only | No | Unavailable | Unsupported | Unverified |
+
+Use `python -m zelio hardware native-status` for the individual machine-readable matrix. A documented module or editor selector entry carries no native file-format inference. No proprietary template is distributed.
+
+## Engineering backlog for native acceptance
+
+1. Obtain a populated SR3B261BD manual application that implements I1 and the Q1–Q6 lamp assignments, disabled all-red, and fresh clearance on initial enable and restart.
+2. Use an independently verified one-cycle observation method or calibrated synchronization of simulator clock, timer state and output observations. Retain panel-lag and quantization bounds.
+3. Compare both real projects and the Python specification at every transition and across all restart origins. Confirm the configured intervals and report remaining timing uncertainty.
+4. Establish how to observe interlock behavior during handoffs at sufficient resolution. Retain sampled evidence until then.
+5. Add another native target only after verifying template provenance, address encoding and independent generator/simulation behavior for that exact model.

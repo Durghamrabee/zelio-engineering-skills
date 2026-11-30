@@ -67,3 +67,32 @@ python -m zelio native simulate examples/traffic-light/engineering.json --scenar
 For approved execution use `--upstream <reviewed-checkout>` and `--approve-execution`. `--exe` selects a local Zelio2.exe. `--out` sets the parent of fresh audit and artifact directories (default `native-runs`). `--timeout` sets seconds per MCP request. Open, simulate, read-io, screenshot and generate support `--dry-run`. A dry run can succeed while reporting that a design is ineligible. Pass `--stimulus <scenario.json>` on both simulate and compare when using an overlay.
 
 Native commands return structured JSON. Exit 2 indicates a blocked action or error. Exit 3 indicates comparison differences. A matching result is bounded by the recorded observation windows. [Native integration](native-integration.md)
+
+## Hardware engine
+
+Run these commands from the repository root. They emit JSON and never start the editor.
+
+```powershell
+python -m zelio hardware list
+python -m zelio hardware inspect SR3B261BD
+python -m zelio hardware inspect SR3XT43BD
+python -m zelio hardware compare SR3B261BD SR3B262BD
+python -m zelio hardware expansion SR3B101BD --io-extension SR3XT61BD
+python -m zelio hardware expansion SR3B261BD --language FBD --network-extension SR3NET01BD --io-extension SR3XT43BD
+python -m zelio hardware recommend --supply '24 V DC' --output-type relay --digital-inputs 16 --digital-outputs 10
+python -m zelio hardware recommend --language FBD --analog-mode Pt100 --analog-inputs 1 --analog-outputs 2 --allow-expansion
+python -m zelio hardware compatibility examples/traffic-light/engineering.json SR3B101BD --io-extension SR3XT61BD
+python -m zelio hardware migrate examples/traffic-light/engineering.json SR3B101BD --io-extension SR3XT61BD
+python -m zelio hardware substitutes examples/traffic-light/engineering.json
+python -m zelio hardware native-status
+python -m zelio hardware versions
+```
+
+- `list` returns the expanded base, module, memory and special-reference catalog. `inspect` accepts any exact reference. `compare` compares a pair of standard base profiles.
+- `expansion` reports supported options, configured terminals by section, output technology by address and assembly order. Use `--modem-interface` to check the documented SR2COM01 subset.
+- `recommend` filters nonnegative channel requirements, exact catalog supply designations, output technology, optional display, language and known modules. Use `--expansion MODEL` for a required expansion or `--allow-expansion` to consider them as alternatives. `--network MODEL` and `--modem-interface` represent alternative communication requests. Results exclude verified discontinued models by default and explain rejections. Use `--include-discontinued` for legacy maintenance research. Lifecycle unverified requires regional confirmation.
+- `compatibility` evaluates a v2 project using the target model and retains its pin assignments. `migrate` also proposes a deterministic alternate terminal allocation. Both return findings and electrical/operator changes. Neither writes a project file. The default carries configured extensions forward. Use `--without-io-extension` or `--without-network-extension` to evaluate their removal.
+- `substitutes` offers candidate bases with the same supply, output technology and display, while retaining the existing options. It runs the same in-memory migration validation and excludes verified discontinued models by default.
+- `native-status [MODEL]` returns separate evidence levels for each model. `versions` reports stable, native preview and development metadata. The existing `--version` continues to report the stable release.
+
+Configuration or validation failure, an unknown reference or an empty recommendation result returns exit status 2. A successful command returns 0. Review nominal supply, load, firmware, and native observations independently of the offline result.

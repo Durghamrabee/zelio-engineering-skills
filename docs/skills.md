@@ -16,3 +16,7 @@ The original project, LD, timer, counter, hardware, debug, validation, wiring, d
 | `zelio-native-diagnostics` | Investigate setup, protocol and evidence failures |
 
 Open Codex from the repository root and invoke a skill by name, such as `$zelio-fbd`. Run `python tools/check_skills.py` to verify all repository manifests. The skill files link to official Schneider sources and distinguish model checks from native execution evidence.
+
+## Hardware workflows
+
+Phase 6 extends the existing hardware, wiring and communications skills. Their guidance covers selection, read-only migration and expansion compatibility with the same tools and sources. The existing 20 manifests remain the supported set. [Hardware catalog](hardware-catalog.md) · [CLI reference](cli.md)

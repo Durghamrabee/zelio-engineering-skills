@@ -1,7 +1,7 @@
 """Catalog-backed base-module addresses and documented upper bounds."""
 
 from collections import Counter
-from .catalog import NETWORK_EXTENSIONS, PROFILES, addresses, terminal_limits
+from .catalog import IO_EXTENSIONS, NETWORK_EXTENSIONS, VALIDATION_PROFILES as PROFILES, addresses, terminal_limits
 
 SUFFIXES = "123456789ABCDEFGHJKLNPQRSTUV"
 TIMER_PRESETS = {mode: 1 for mode in ("A", "a", "B", "C", "W", "D", "PD", "T")}
@@ -86,6 +86,10 @@ def check_configuration(hardware, profile, findings):
             findings.add("native", "extension_configuration", f"$.hardware.{key}",
                          "Verify firmware, placement and combination in native configuration")
     network = hardware.get("network_extension")
+    extension = hardware.get("io_extension")
+    if extension in IO_EXTENSIONS and language not in IO_EXTENSIONS[extension].get("languages", ("LD", "FBD")):
+        findings.add("error", "extension_language", "$.hardware.io_extension",
+                     "The selected I/O extension requires FBD")
     if network in NETWORK_EXTENSIONS and language not in NETWORK_EXTENSIONS[network]["languages"]:
         findings.add("error", "network_language", "$.hardware.network_extension",
                      "Selected network profile is outside the supported language subset")

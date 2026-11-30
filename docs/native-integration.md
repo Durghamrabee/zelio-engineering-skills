@@ -1,5 +1,7 @@
 # Native ZelioSoft2 integration
 
+The experimental native release and its per-model support levels are tracked in the [native compatibility matrix](native-compatibility.md). Use the engineering backlog there for unresolved timing and reference work.
+
 The unreleased Phase 5 path supports private, hash-pinned SR3B261BD base references. Independent instruction tests and the outstanding timed traffic mismatch are recorded separately. [Phase 5 matrix and evidence](native-phase5.md)
 
 Phase 5B records the start and acknowledgement of each input request and the I/O transaction window. Comparison reports the corresponding range of possible host elapsed time, including for mismatched samples. The hidden desktop adapter still observes panel pixels and cannot read simulator clock time or step a scan. [Phase 5B root cause and evidence](native-phase5b.md)

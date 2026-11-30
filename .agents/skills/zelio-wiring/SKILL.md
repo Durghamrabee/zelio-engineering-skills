@@ -20,3 +20,7 @@ A module current rating does not establish suitability for a particular load. A 
 - [Schneider Programming Guide EIO0000002612.02](https://www.se.com/my/en/download/document/EIO0000002612/).
 - [Schneider Applications Examples Guide EIO0000002600.01](https://www.se.com/us/en/download/document/EIO0000002600/).
 - [Schneider Zelio Logic catalog DIA3ED2111202EN](https://download.se.com/files?p_Doc_Ref=DIA3ED2111202EN).
+
+## Expansion terminal review
+
+Use `python -m zelio hardware expansion MODEL --io-extension MODULE` to obtain the selected terminal map and per-output technology. A transistor base can have relay expansion outputs. Check the two technologies separately. SR3XT43BD is FBD-only. Confirm that IJ is the Pt100-capable input and review the native scaling and wiring source before using it.

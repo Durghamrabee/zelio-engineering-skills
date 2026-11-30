@@ -15,3 +15,7 @@ Example: for a 24 V DC SR3B261BD with Modbus serial, map the needed points from 
 
 - [EIO0000002612.02, Modbus LD I/O and FBD Modbus/Ethernet I/O](https://www.se.com/my/en/download/document/EIO0000002612/)
 - [Schneider Modbus serial and TCP FAQ](https://www.se.com/uk/en/faqs/FA23853/)
+
+## Configuration evidence
+
+Use `python -m zelio hardware expansion MODEL --network-extension MODULE --language FBD` to check the known combination and module order. Inspect exact communication references with `hardware inspect` and use `hardware recommend` to filter configurations by the required network module or SR2COM01. Treat modem and Ethernet or serial network configuration as separate cases. Confirm firmware and application protocol behavior separately.

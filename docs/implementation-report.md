@@ -1,4 +1,18 @@
-# Phase 4 implementation report
+# Implementation reports
+
+## Phase 6 hardware engine
+
+The installed ZelioSoft2 5.4.3.0 catalog and Schneider reference tables identify 34 standard SR2/SR3 bases. Two additional special references have documented identities only. The expanded catalog contains 22 module/accessory records. Coverage is 34/34 standard bases for implemented, tested offline terminal profiles. Native generation was tested for two bases and simulation was observed for three, including a limited manual-only SR3B262BD observation. Of the standard bases, 32 have no tested generator and 31 have no native simulation evidence. [Catalog and measurement scope](hardware-catalog.md) · [Native compatibility matrix](native-compatibility.md)
+
+The catalog records supply, digital and analog terminals, outputs, display, clock, language, resource ceilings, modular options and per-record sources. It reconciles the SR2B202BD and SR2E121BD entries against the editor and Schneider wiring evidence. Six discontinued base references have market-specific evidence. Remaining lifecycle statuses require regional confirmation.
+
+The validator and reports share the new capability projection. The hardware CLI supports listing, inspection, comparison, expansion checks, recommendations, project compatibility, remapping, substitution candidates and native support status without changing project files. The legacy CLI and schema remain available. Native generation keeps its independent model-specific target descriptors.
+
+The default suite discovered 95 tests, passed 92 and skipped three opt-in native cases. The approved native suite passed 33 and skipped the legacy optional traffic sample. The six new tests check all 34 base profile counts and address acceptance/rejection, all discrete expansion sizes and supply groups, analog mode and language restrictions, shared channel budgets, recommendations, migration and CLI status. All 20 skills and 16 examples were preserved, with 145 original project assertions and 11 original overlay assertions. All seven original hashes matched.
+
+The local v0.5.0-rc.1 tag identifies the experimental Phase 5D baseline. Stable remains v0.4.1 and the offline development metadata is v0.6.0.dev0. The preview retains the 707 sampled traffic observations, two full observed cycles and separate six-origin restart evidence. Exact timing, transient coverage and a conforming manual SR3B261BD reference are tracked in the engineering backlog. The work used offline models and isolated native simulation. No physical controller was contacted, and no proprietary reference files or editor screenshots are part of Git.
+
+## Phase 4 implementation report
 
 The [Phase 5 advanced native ladder report](native-phase5.md) records the SR3B261BD verification and the outstanding v0.5.0 release gate.
 

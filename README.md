@@ -1,10 +1,10 @@
 # Zelio Engineering Skills
 
-Version 0.4.1 verifies the SR2A101FU one-rung project and four incremental checks in ZelioSoft2 5.4.3.0. The SR3B261BD traffic design still needs a genuine matching ZM2. [Native integration](docs/native-integration.md) · [Stabilization report](docs/native-stabilization.md)
+**v0.4.1 is the latest stable release.** The experimental v0.5.0-rc.1 preview preserves native tests for SR2A101FU and SR3B261BD. The traffic evidence covers two observed cycles and settled restart from all six phases. Continuous interlocking and exact timing remain unverified. [Native compatibility and backlog](docs/native-compatibility.md)
 
 Agent Skills for Schneider Zelio Logic SR2/SR3 and Zelio Soft 2, with an offline two-direction traffic-light design and a Python behavioral simulator. [العربية](README.ar.md)
 
-Version 0.3.0 adds twelve advanced design packages, five cataloged base modules, six specialist skills and engineering exports. [Hardware catalog](docs/hardware-catalog.md) · [Skills index](docs/skills.md) · [Advanced simulation](docs/advanced-simulation.md)
+Phase 6 development adds 34 tested offline base profiles and model comparison, expansion checks, hardware recommendations and read-only migration analysis. Start with `python -m zelio hardware list` or `python -m zelio hardware --help`. [Hardware catalog](docs/hardware-catalog.md) · [CLI reference](docs/cli.md) · [Implementation report](docs/implementation-report.md)
 
 | Skill | Scope |
 |---|---|

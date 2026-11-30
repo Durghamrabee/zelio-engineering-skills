@@ -14,7 +14,7 @@ from .engineering.reports import SECTIONS_REPORT, render, tables
 from .spec import load_project, unique_object
 from .traffic import Traffic
 
-COMMANDS = ("validate", "simulate", "inspect", "report", "list-hardware", "check-interlocks")
+COMMANDS = ("validate", "simulate", "inspect", "report", "list-hardware", "check-interlocks", "hardware")
 
 
 def emit(value):
@@ -71,6 +71,10 @@ def engineering(args, project):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "hardware":
+        from .engineering.hardware_cli import main as hardware_main
+
+        return hardware_main(sys.argv[2:])
     if len(sys.argv) > 1 and sys.argv[1] == "native":
         from .native.cli import main as native_main
 
@@ -84,6 +88,8 @@ def main():
     parser.add_argument("--section", choices=("all", *SECTIONS_REPORT))
     parser.add_argument("--extensions", action="store_true", help="Show expansion and network profiles")
     args = parser.parse_args()
+    if args.command == "hardware":
+        parser.error("Put hardware before its subcommand and options")
     if (args.format or args.section) and args.command != "report":
         parser.error("--format and --section apply to report")
     if args.extensions and args.command != "list-hardware":

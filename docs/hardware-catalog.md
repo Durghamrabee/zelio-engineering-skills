@@ -1,34 +1,44 @@
-# Verified hardware catalog
+# Zelio Logic hardware catalog
 
-List the base profiles with `python -m zelio list-hardware`. Use `python -m zelio list-hardware --extensions` for the narrower extension matrix. This is a catalog subset for offline engineering. The product family contains additional devices.
+Use `python -m zelio hardware list` for the complete Phase 6 inventory and `hardware inspect REFERENCE` for its terminal map, capabilities, lifecycle evidence and source revisions. The former `list-hardware` command retains its five legacy base records.
 
-| Base | Nominal supply | Form | Digital terminal inventory | Analog-capable subset | Outputs | Control scheme ceiling |
-|---|---|---|---|---|---|---|
-| SR2A101FU | 100–240 V AC | Compact | I1–I6 | None | Q1–Q4 relay | 240 LD, LD only |
-| SR2B121BD | 24 V DC | Compact | I1–I4, IB–IE | IB–IE | Q1–Q4 relay | 240 LD, 500 FBD |
-| SR3B261BD | 24 V DC | Modular | I1–I9, IA–IG | IB–IG | Q1–Q9, QA relay | 240 LD, 500 FBD |
-| SR3B262BD | 24 V DC | Modular | I1–I9, IA–IG | IB–IG | Q1–Q9, QA transistor | 240 LD, 500 FBD |
-| SR3B261FU | 100–240 V AC | Modular | I1–I9, IA–IG | None | Q1–Q9, QA relay | 240 LD, 500 FBD |
+## Coverage and provenance
 
-An analog-capable terminal is already included in the digital inventory. Allocate a terminal to one mode. A profile ceiling is not an allowance for every firmware or option combination. The engine counts LD branch rows with the Phase 2 representation and reports the FBD ceiling without estimating native FBD usage.
+The standard-base denominator is the union of the January 2022 Schneider reference tables and the installed ZelioSoft2 5.4.3.0 selector. The six editor groups contained 7 compact display 10/12-I/O, 5 compact no-display 10/12-I/O, 8 compact display 20-I/O, 5 compact no-display 20-I/O, 4 modular 10-I/O and 5 modular 26-I/O records. All 34 standard bases cross-check against both sources after resolving the catalog discrepancies below. The installed selector was accessed through isolated New Project dialogs without saving or connecting to controllers. Screenshots stay local. The independent count transcription is exercised in the tests. [Schneider DIA3ED2111202EN v4.0, pp. 16–18](https://www.se.com/sa/en/download/document/DIA3ED2111202EN/)
 
-## Source and revision ledger
+| Measure | Coverage |
+| --- | ---: |
+| Standard bases identified and selector-checked | 34/34 |
+| Standard base profiles with offline address validation tested | 34/34 |
+| Additional identified special base variants without verified profiles | 2 |
+| Base references identified across both scopes | 36 |
+| Tested native generation | 2/34 standard bases |
+| Native simulation evidence | 3/34 standard bases, including one manual observation only |
+| Standard bases without tested native generation | 32 |
+| Standard bases without native simulation evidence | 31 |
+| Documented module/accessory records beyond base models | 22 |
+| Total cataloged hardware references across these scopes | 58 |
 
-The [Schneider catalog DIA3ED2111202EN v4.0, January 2022](https://www.se.com/uk/en/download/document/DIA3ED2111202EN/) supplies the **Compact smart relays** and **Modular smart relays** reference tables for all five bases. The [Programming Guide EIO0000002612.02](https://www.se.com/my/en/download/document/EIO0000002612/) supplies LD I/O symbols, the firmware compatibility discussion and software configuration rules.
+The additional references SR2B121BSP001 and SR2B121FUSP007 are listed by Schneider in ENVEOLI0604006EN. No terminal, lifecycle or native capability is inherited from their similar-looking standard references. The denominator does not claim coverage of every regional or OEM variant. Ordering bundles, cables and regional aliases of the same device are outside the metric. [Schneider ENVEOLI0604006EN](https://download.se.com/files?p_Doc_Ref=ENVEOLI0604006EN)
 
-| Base | Terminal evidence | Model-specific characteristics |
-|---|---|---|
-| SR2A101FU | [1724026_01A55-09](https://download.se.com/files?p_Doc_Ref=1724026_01A55&p_File_Name=1724026_01A55-09.pdf), SR2 A101FU AC wiring | [SR2A101FU characteristics and wiring](https://iportal.se.com/Contents/docs/SQD-SR2A101FU.PDF) and [LD designation](https://www.se.com/se/sv/product/SR2A101FU/logikmodul-zelio-logic-med-display-6-in-4-rel%C3%A4utg%C3%A5ngar-matning-230-v-ac-ej-utbyggbar-ladder-rel%C3%A4schema/) |
-| SR2B121BD | [1724026_01A55-09](https://download.se.com/files?p_Doc_Ref=1724026_01A55&p_File_Name=1724026_01A55-09.pdf), SR2 B12●BD terminals | [SR2B121BD Complementary](https://shop.se.com/pro/ae/en/product/sr2b121bd-compact-smart-relay-zelio-logic-sr2-sr3-12-io-24-v-dc-clock-display-4-relay-outputs/) |
-| SR3B261BD | [1724027_01A55-06](https://download.se.com/files?p_Doc_Ref=1724027_01A55&p_File_Name=1724027_01A55-06.pdf), SR3 26 I/O wiring and EIO0000002612.02 Modbus LD address example | [SR3B261BD Complementary](https://shop.se.com/pro/ae/en/product/sr3b261bd-modular-smart-relay-zelio-logic-sr2-sr3-26-io-24v-dc-clock-display-10-relay-outputs/) |
-| SR3B262BD | [1724027_01A55-06](https://download.se.com/files?p_Doc_Ref=1724027_01A55&p_File_Name=1724027_01A55-06.pdf), transistor output terminal diagram | [SR3B262BD Complementary](https://shop.se.com/pro/ae/en/product/sr3b262bd-modular-smart-relay-zelio-logic-sr2-sr3-26-io-24v-dc-clock-display-10-transistor-outputs/) |
-| SR3B261FU | [1724027_01A55-06](https://download.se.com/files?p_Doc_Ref=1724027_01A55&p_File_Name=1724027_01A55-06.pdf), SR3 26 I/O AC wiring | [SR3B261FU characteristics, May 14, 2018](https://iportal.se.com/Contents/docs/SQD-SR3B261FU.PDF) |
+The catalog p. 16 lists zero analog inputs for SR2B202BD. The exact installed selector lists six mixed 0–10 V points, and the wiring evidence identifies IB–IG for the shared input family. The model is also marked discontinued by Schneider Malaysia. The catalog p. 17 repeats SR2E121B in its 24 V DC row. The installed selector, model page and wiring sheet identify that row as SR2E121BD. [SR2B202BD lifecycle](https://www.se.com/my/en/product/SR2B202BD/) · [SR2E121BD model page](https://www.se.com/za/en/product/SR2E121BD/) · [Schneider analog terminal table](https://iportal.se.com/Contents/docs/SR3B101BD_DATA%20SHEET.PDF)
 
-## Extension and accessory combinations
+## Standard models
 
-- `SR3XT141BD` with SR3B261BD or SR3B262BD, and `SR3XT141FU` with SR3B261FU. The supported 26-point base combination adds IH, IJ, IK, IL, IN, IP, IQ, IR and QB through QG. The extension outputs are relay. Verify supply matching and native placement. [Instruction sheet 1724029_01_21_A06, XT141 wiring](https://download.se.com/files?p_Doc_Ref=1724029_01A55&p_File_Name=1724029_01_21_A06.pdf)
-- `SR3MBU01BD` (Modbus serial) and `SR3NET01BD` (Modbus TCP) are cataloged for the two listed 24 V DC SR3 bases. Serial LD has implicit exchange and lacks the FBD application exchange words. The supported Ethernet project declaration uses FBD for its documented word interface. No network protocol is executed. [EIO0000002612.02, LD Modbus and FBD Modbus/Ethernet I/O](https://www.se.com/my/en/download/document/EIO0000002612/) · [Schneider FAQ FA23853](https://www.se.com/uk/en/faqs/FA23853/)
-- The legacy `communication` flag is SR2COM01 and keeps the Phase 2 LD checks (120 rows, 16 timers, 16 counters, M bank only). The documented upper bounds without that flag are 28 timers, 28 counters and 56 auxiliary relays. Firmware and fitted accessory combinations require native review. [EIO0000002612.02, configuration and LD language elements](https://www.se.com/my/en/download/document/EIO0000002612/)
-- `SR2MEM02` is an EEPROM cartridge with software/firmware compatibility limitations. The catalog identifies incompatibility with SR2COM01. The cartridge is accessory evidence only and adds no assumed logic budget. Confirm exact device and firmware before any consideration of data persistence or transfer. [Schneider FAQ FA141599](https://www.se.com/ie/en/faqs/FA141599/) · [Schneider catalog, memory cartridge](https://www.se.com/uk/en/download/document/DIA3ED2111202EN/)
+| Group | References |
+| --- | --- |
+| SR2 compact with display | SR2A101BD, SR2A101FU, SR2A201BD, SR2A201E, SR2A201FU, SR2B121B, SR2B121BD, SR2B121FU, SR2B121JD, SR2B122BD, SR2B201B, SR2B201BD, SR2B201FU, SR2B201JD, SR2B202BD |
+| SR2 compact without display | SR2D101BD, SR2D101FU, SR2D201BD, SR2D201FU, SR2E121B, SR2E121BD, SR2E121FU, SR2E201B, SR2E201BD, SR2E201FU |
+| SR3 modular with display | SR3B101B, SR3B101BD, SR3B101FU, SR3B102BD, SR3B261B, SR3B261BD, SR3B261FU, SR3B261JD, SR3B262BD |
 
-Channel allocation does not size loads, establish run-time memory retention, or qualify a combination for installation. A listed supply is a nominal device designation. Use the specific data sheet for electrical ratings, isolation, commons, protection and operating limits.
+All matching terminal lists come from Schneider instruction sheets. The catalog registers the five supply designations, LD-only and LD/FBD capability, relay versus transistor technology and shared analog terminals. The documented program ceilings depend on firmware and options. FBD hardware allocation checks do not compile or budget an FBD worksheet. Lifecycle assertions are tied to their regional product pages; other cases are marked unverified. [SR2 display wiring, 1724026_01A55-09](https://download.se.com/files?p_Doc_Ref=1724026_01A55&p_File_Name=1724026_01A55-09.pdf) · [SR2 no-display wiring, 1724028_01A55-04](https://download.se.com/files?p_Doc_Ref=1724028_01A55&p_File_Name=1724028_01A55-04.pdf) · [SR3 wiring, 1724027_01A55-06](https://download.se.com/files?p_Doc_Ref=1724027_01A55&p_File_Name=1724027_01A55-06.pdf)
+
+## Modules and restrictions
+
+- **12 discrete expansions.** SR3XT61, SR3XT101 and SR3XT141 with each documented supply suffix B, FU, JD and BD. They add 4/2, 6/4 or 8/6 discrete input/relay output channels respectively. Match the supply suffix and the modular base. The extension relay output pool remains distinct from transistor outputs on the base. [Schneider 1724029_01_21_A06](https://download.se.com/files?p_Doc_Ref=1724029_01A55&p_File_Name=1724029_01_21_A06.pdf)
+- **One analog expansion.** SR3XT43BD adds IH and IJ, and analog output QB and QC. It requires a 24 V DC SR3B base and FBD. Only IJ accepts Pt100. The output mode is 0–10 V. The project schema has no FBD graph or analog output declarations. The hardware selector reports the physical output inventory and supports uniform requested analog input mode. [Schneider catalog, pp. 30–31](https://www.se.com/sa/en/download/document/DIA3ED2111202EN/) · [Programming Guide EIO0000002612.02, Analog Input-Output Extension](https://www.se.com/my/en/download/document/EIO0000002612/)
+- **Two network expansions.** SR3MBU01BD serial Modbus and SR3NET01BD Modbus TCP require the 24 V DC SR3B group. Serial LD implicit exchange and FBD application words differ. The engine restricts the Ethernet application interface to FBD. Catalog order is base, network, then I/O extension. Bus traffic and firmware combinations remain outside the tested scope. [Programming Guide, Modbus LD and FBD Modbus/Ethernet](https://www.se.com/my/en/download/document/EIO0000002612/)
+- **Five communication accessories.** SR2COM01 applies to the source-backed SR2B, SR2E and SR3B subset. SR2MOD02/03 are obsolete, SR2MOD01 is listed as a legacy identity, and SR2BTC01 is a PC programming interface. The recommendation engine accepts SR2COM01 or one verified network extension as independent options. [Schneider FAQ000280163](https://www.se.com/us/en/faqs/FAQ000280163/) · [Schneider catalog, pp. 20 and 35](https://www.se.com/sa/en/download/document/DIA3ED2111202EN/)
+- **Two cartridges.** SR2MEM01 is cataloged for firmware up to 2.4 and SR2MEM02 for 3.0 and later. The catalog excludes the cartridges with SR2COM01. No extra logic memory or retention behavior is inferred. The legacy project flag for SR2COM01 retains its conservative address bank and program ceiling checks. [Schneider catalog, pp. 12, 20 and 35](https://www.se.com/sa/en/download/document/DIA3ED2111202EN/)
+
+These checks support offline engineering. Verify load category, electrical ratings, electrical protection, and proposed replacements against the exact product and installation. [Native support matrix](native-compatibility.md)

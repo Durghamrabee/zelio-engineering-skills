@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+### 0.6.0 development
+
+- Add 34 standard offline hardware profiles, separate special-reference evidence, expansion terminal maps and lifecycle records.
+- Add the hardware CLI for discovery, comparison, expansion, recommendations, project portability and native support status.
+
+## 0.5.0-rc.1 — Experimental native preview
+
+The preview is based on Phase 5D commit `429357a`. Stable remains v0.4.1. The Phase 5 notes below summarize its native scope and limits.
+
 - Decode simulator clock screenshots and record two complete native traffic cycles and six restart attempts. The supplied manual reference is incompatible, so the v0.5.0 gate remains open.
 - Identify the time bases in native comparison results and record the SR3B261BD simulator clock differential. Keep the traffic release gate open.
 - Record input request and observation windows in native captures and retain failed traffic comparisons with their original expectations.

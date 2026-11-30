@@ -5,7 +5,7 @@ from dataclasses import asdict
 from io import StringIO
 import json
 
-from .catalog import PROFILES, terminal_limits
+from .catalog import VALIDATION_PROFILES as PROFILES, terminal_limits
 from .hardware import SECTIONS, SUFFIXES
 
 SECTIONS_REPORT = ("summary", "io", "resources", "validation", "simulation", "interlocks", "transitions", "bom")

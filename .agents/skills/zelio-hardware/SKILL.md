@@ -23,3 +23,7 @@ Do not generalize one suffix's ratings to the family or count shared analog-capa
 
 - [Schneider SR3B261BD product data](https://www.se.com/mk/en/product/SR3B261BD/modular-smart-relay-zelio-logic-sr2-sr3-26-io-24v-dc-clock-display-10-relay-outputs/).
 - [Schneider Programming Guide EIO0000002612.02](https://www.se.com/my/en/download/document/EIO0000002612/), Discrete Inputs and Outputs and the SR3B261BD base example under Modbus LD Inputs/Outputs.
+
+## Selection and substitution
+
+Use `python -m zelio hardware recommend` for capacity and feature filtering, then `hardware inspect MODEL` for per-model sources and lifecycle evidence. Treat shared analog allocations as consumption of the digital input pool. Use `hardware compatibility PROJECT MODEL` to retain terminal assignments and `hardware migrate PROJECT MODEL` to propose remapping without changing the project. Review supply, output technology, actual load and engineer approval separately from the offline result. Use `hardware native-status MODEL` before making any native claims.
