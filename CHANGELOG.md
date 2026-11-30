@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0 — 2026-11-30
+
+- Added read-only Windows discovery, an approval-gated local MCP client, builder and hidden desktop adapters, and audit records.
+- Added a bounded SR2A101FU LD generation projection and native file metadata inspection.
+- Added sampled comparison and a native traffic-light test plan. Traffic verification remains blocked by the template and runtime prerequisites.
+- Added four native integration skills and separate offline, mocked and optional native tests.
+
 ## 0.3.0 — 2026-11-30
 
 - Expanded the source-backed catalog to five bases and documented digital expansion, network and memory options.

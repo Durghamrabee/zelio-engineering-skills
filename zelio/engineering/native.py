@@ -1,4 +1,4 @@
-"""Future offline native-simulation interface. No adapter is registered."""
+"""Phase 3 evidence types retained for API compatibility with the native CLI."""
 
 from dataclasses import dataclass
 from typing import Protocol

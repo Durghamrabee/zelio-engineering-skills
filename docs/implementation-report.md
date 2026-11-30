@@ -1,46 +1,33 @@
-# Phase 3 implementation report
+# Phase 4 implementation report
 
-The Advanced Engineering Library extends v0.2.0 commit `a2c4ff4` and targets v0.3.0. The implementation, project testing and report generation ran locally. The repository's Python runtime still uses the standard library.
+Native ZelioSoft2 Integration v0.4.0 extends v0.3.0 commit `af7d43e`. The native CLI and its mock and offline checks are ready. No real ZelioSoft2 integration run was completed.
 
-## Phase 2 audit and compatibility
+## Audit and implementation
 
-The audit reran all 39 tests before development and reviewed the hardware catalog, LD checks, state model, schema, CLI and sample projects. Phase 2 provided two base profiles, a structural LD subset, ideal-time state dwell, and an example-based assertion runner. It had no sampled analog or counter execution, separate input and output fault evidence, general reporting tables, or future native interface. Its FBD boundary was implicit. The existing v1/v2 project paths and CLI commands were kept. All Phase 2 tests and example JSON files are unchanged. Legacy traffic retains its text validation and 11-record NDJSON behavior.
+The original 55 tests passed at the start and end of development. The 16 engineering projects, 145 original scenario assertions, bundled schema, existing CLI commands and 16 original Agent Skills were preserved. Phase 3's native protocol only bound evidence to project and sample time. Phase 4 leaves those public types intact and adds a separate local stdio client, Windows discovery, backend policies, approved staging and richer capture and comparison.
 
-The Phase 2 audit of the original six skills and its 92.2% baseline are available in the previous revision of this report at `a2c4ff4`.
+- `zelio/native/` contains environment detection, MCP stdio, an allowlisted adapter, project translation, comparison and CLI modules. The client uses the Python standard library. Its desktop process-tree guard uses pywin32 only in the approved Windows subprocess path.
+- `tests/test_native_adapter.py` adds mock and local protocol fixture tests plus a skipped-by-default real editor test. `tests/fixtures/` adds an SR2A101FU lamp projection and a traffic scenario overlay with disable and restart samples. The overlay leaves the original project unchanged.
+- `.agents/skills/` adds MCP, native project, native simulation and native diagnostics. The manifest checker validates all 20. Both READMEs, the changelog, CLI, architectural and skills documentation were updated.
+- The [upstream assessment](upstream-assessment.md) records reviewed source, exact revision, dependency and license observations, actual embedded template identities and isolation limits. The [native guide and matrix](native-integration.md) separate documented, implemented, mocked and unverified behavior.
 
-## Changes and evidence
+## Verification
 
-| Area | Implementation and verification |
+| Evidence | Result |
 |---|---|
-| Hardware catalog | Five verified bases, compact and modular, AC and DC, relay and transistor. Two digital expansion profiles, two SR3 communication profiles and EEPROM accessory evidence. Tested compatible allocations, address boundaries, cross-supply mismatches and language restrictions. [Source ledger](hardware-catalog.md) |
-| Offline behavior | Reused StateModel with held-input samples, timer events, hysteresis, counted pulses, digital/analog fault overrides and independent output observations. Tested exact boundaries, timer reset and release, counter saturation and retention, event precedence and conflict detection. [Model contract](advanced-simulation.md) |
-| Reports | Eight section types with JSON and Markdown, plus CSV for a single table. Default v2 output remains compatible. Verified every section is present and exercised CLI formatting, invalid selection and empty tables. [CLI](cli.md) |
-| Knowledge | Added FBD, analog, sequential, communications, troubleshooting and panel design skills. Each contains an offline workflow, example, limitations and official references. [Skills](skills.md) |
-| Advanced projects | Twelve design packages with I/O, functional and sequence specifications, logic worksheet, parameter and wiring notes, faults, interlocks, BOM and native verification checklists. All modeled scenarios pass. [Project library](../examples/README.md) |
-| Future MCP boundary | Reviewed upstream's three backends and isolated a typed offline request/evidence contract. Tested provenance and sample-time matching. No executable adapter, server invocation or binary generation. [Compatibility matrix](native-integration.md) |
+| Python suite | 71 passed, including all 55 baseline tests. One optional real editor test skipped. |
+| Original project library | 16 projects, 32 scenarios and all 145 assertions passed |
+| Native traffic overlay | 11 offline assertions passed |
+| Skill manifests | 20 passed |
+| Read-only Windows discovery | Installed ZelioSoft2 5.4.3.0 located and metadata version read |
+| Approved upstream template inspection | Two actual files read. Embedded models SR2A101FU and SR2B201JD. |
+| Mock and local protocol fixture | Negotiation, allowlist, timeout, invalid frame, approval gate, isolated staging, builder validation, artifact handling, desktop lifecycle and sampled comparison exercised |
+| Python line coverage | 1,545 of 1,756 executable lines (88.0%) overall; 616 of 768 (80.2%) in `zelio/native` |
 
-## Release checks
+Coverage uses the same in-process Python `trace` method as Phase 3. Total coverage fell as the Windows process and live integration paths were added. The percentage includes no editor or process-tree behavior observed in a real vendor application.
 
-| Check | Result |
-|---|---:|
-| Complete Python suite | 55 passed (39 preserved, 16 added) |
-| Original projects | 49 sampled assertions preserved across 8 scenarios |
-| Advanced projects | 96 sampled assertions passed across 24 scenarios |
-| All project assertions | 145 across 32 scenarios |
-| Skill manifests | 16 passed |
-| Python line coverage | 927 of 984 executable lines (94.2%) |
+## Blockers and evidence boundary
 
-Coverage uses the same in-process Python 3.11 `trace` executable-line methodology as Phase 2 for the `zelio/` tree. Child processes, branch coverage, LD/FBD execution and physical tests are outside that number.
+The first real validation remains blocked. The reviewed upstream source has no SR3B261BD template and the safe generation projection excludes the traffic design's branched rows and timers. No matching hand-authored ZM2 was supplied. In the selected Python installation `mcp`, `pywin32` and `Pillow` were absent. The run did not request an installation that would leave the artifact blocker unresolved. No app launch or real MCP server session occurred. No ZM2 was generated, no controller was connected and no equipment was operated. [Traffic validation record](native-traffic-validation.md)
 
-## Files and architectural decisions
-
-- `zelio/engineering/catalog.py`, `behavior.py`, `reports.py` and `native.py` add independent modules. The existing validators, simulation runner and CLI route the new options through the same pipeline. Optional fields extend the bundled v2 schema.
-- `examples/` adds twelve folders, each with `engineering.json` and a design README. LD designs use ordered networks. FBD designs use a conceptual block worksheet and retain the same behavioral state contract.
-- Six skill manifests live under `.agents/skills/`. `tools/check_skills.py` now includes all sixteen. `tests/test_advanced.py` holds the added tests.
-- Both READMEs, the changelog, schema, architecture and CLI documentation were updated. The catalog, behavioral contract, skills index and native compatibility matrix are new.
-
-## Open engineering issues
-
-The hardware matrix covers specific configurations. Firmware allocation, electrical sizing, terminal commons, module combinations and native program placement require separate evidence. Static LD results depend on declared hazards and modeled branch relationships. FBD pin typing and compilation are outside the validator. Runtime block behavior is ideal and sample-based. Pulse retriggering, retained device states, exact native threshold behavior, scan ordering and transient output states require native comparison. The four-direction worksheet needs a page break before its parallel collision network.
-
-The generator transfer design is conceptual and uses logical indications only. Actual loads, public roads, moving equipment and hazardous processes require independent protective design and hardware interlocks. No physical PLC, industrial equipment, native ZelioSoft2 session, MCP server or ZM2 file was used for this release.
+The sampled comparison checks reported inputs, outputs, conflicts, observation times and possible states by output signature. Direct timer settings and internal phase readback are unavailable from the upstream desktop tool. Real menu compatibility, timestamp error, stale panel redraws, process isolation under the user's Windows policy and scan-cycle behavior remain open. The release addresses adapter readiness and offline/mock criteria. Native compatibility is unverified.

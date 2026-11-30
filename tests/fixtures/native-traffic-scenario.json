@@ -1,0 +1,137 @@
+{
+  "id": "native_cycle_restart",
+  "steps": [
+    {
+      "inputs": {
+        "enable": false
+      },
+      "powered": true,
+      "ms": 0,
+      "expect_state": "disabled",
+      "expect_outputs": [
+        "a_red",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 2100,
+      "expect_state": "a_green",
+      "expect_outputs": [
+        "a_green",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 10000,
+      "expect_state": "a_yellow",
+      "expect_outputs": [
+        "a_yellow",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 3000,
+      "expect_state": "clear_to_b",
+      "expect_outputs": [
+        "a_red",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 2000,
+      "expect_state": "b_green",
+      "expect_outputs": [
+        "a_red",
+        "b_green"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 10000,
+      "expect_state": "b_yellow",
+      "expect_outputs": [
+        "a_red",
+        "b_yellow"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 3000,
+      "expect_state": "startup",
+      "expect_outputs": [
+        "a_red",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 2000,
+      "expect_state": "a_green",
+      "expect_outputs": [
+        "a_green",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": false
+      },
+      "powered": true,
+      "ms": 0,
+      "expect_state": "disabled",
+      "expect_outputs": [
+        "a_red",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1000,
+      "expect_state": "startup",
+      "expect_outputs": [
+        "a_red",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1100,
+      "expect_state": "a_green",
+      "expect_outputs": [
+        "a_green",
+        "b_red"
+      ]
+    }
+  ]
+}

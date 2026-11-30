@@ -37,3 +37,29 @@ python -m zelio report examples/industrial-alarm-monitoring/engineering.json --s
 ```
 
 Advanced traces show commanded and observed outputs, declared observed conflicts and input block readouts. Firmware applicability and native LD/FBD checks remain separate from the report's offline validity.
+
+## Native commands
+
+```text
+python -m zelio native doctor
+python -m zelio native capabilities
+python -m zelio native inspect tests/fixtures/native-smoke.json
+python -m zelio native generate tests/fixtures/native-smoke.json --dry-run
+python -m zelio native simulate examples/traffic-light/engineering.json --scenario cycle --dry-run
+```
+
+| Command | Behavior |
+|---|---|
+| doctor | Read Windows/editor metadata, package versions and optional reviewed upstream file availability |
+| capabilities | Show the static allowlist. Use `--probe builder` or `--probe desktop` for approved negotiation. |
+| inspect | Review engineering JSON, use `--validate-builder` for approved validation, or use `--zm2` for file metadata |
+| generate | Dry-run a projection or delegate to the builder. Check editor and simulated I/O if the desktop backend is ready. |
+| open | Launch a trusted local `--zm2` copy, report an editor window, and close the isolated session |
+| simulate | Run a powered discrete scenario on a supplied `--zm2` and capture sampled evidence |
+| read-io | Read one digital sample from a fresh offline session |
+| compare | Compare evidence JSON with the same project and `--scenario` |
+| screenshot | Save a PNG of a fresh offline session |
+
+For approved execution use `--upstream <reviewed-checkout>` and `--approve-execution`. `--exe` selects a local Zelio2.exe. `--out` sets the parent of fresh audit and artifact directories (default `native-runs`). `--timeout` sets seconds per MCP request. Open, simulate, read-io, screenshot and generate support `--dry-run`. A dry run can succeed while reporting that a design is ineligible. Pass `--stimulus <scenario.json>` on both simulate and compare when using an overlay.
+
+Native commands return structured JSON. Exit 2 indicates a blocked action or error. Exit 3 indicates comparison differences. A matching result is bounded by the recorded observation windows. [Native integration](native-integration.md)

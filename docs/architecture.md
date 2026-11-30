@@ -2,7 +2,9 @@
 
 The v1 parser and traffic simulator remain in `zelio/spec.py` and `zelio/traffic.py`. The CLI selects that path for the legacy schema, preserving its validation message and 11-record default NDJSON trace. The two schema versions have different contracts.
 
-Phase 3 extends v2 in place. `catalog.py` holds independently sourced reference data, `behavior.py` preprocesses sampled input blocks and fault observations through the existing state model, and `reports.py` renders structured table views without changing the default report. The optional `native.py` protocol is independent of validation and has no backend. See [advanced simulation](advanced-simulation.md) and [native integration](native-integration.md).
+Phase 3 extends v2 in place. `catalog.py` holds independently sourced reference data, `behavior.py` preprocesses sampled input blocks and fault observations through the existing state model, and `reports.py` renders structured table views without changing the default report. See [advanced simulation](advanced-simulation.md).
+
+Phase 4 adds `zelio/native/` as a separate CLI path. Discovery reads metadata. The stdio transport negotiates tools with a reviewed local server, and the adapter restricts calls to builder and hidden simulator operations. Project translation and evidence comparison reuse offline analysis. Subprocesses, staged templates and Windows Job Objects stay outside the offline engine. The Phase 3 evidence types remain import-compatible. [Native integration](native-integration.md)
 
 For v2, `zelio/engineering/structure.py` applies the structural keywords used by the bundled Draft 2020-12 schema. It uses the Python standard library. The engine does not implement arbitrary JSON Schema. The parser rejects duplicate JSON keys and requires integer literals for integer fields.
 

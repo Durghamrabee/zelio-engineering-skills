@@ -10,5 +10,9 @@ The original project, LD, timer, counter, hardware, debug, validation, wiring, d
 | `zelio-communications` | Check documented modules and language-specific data access in an offline design |
 | `zelio-troubleshooting` | Localize divergence across command and observed simulated output |
 | `zelio-panel-design` | Review exact I/O interfaces, conceptual materials and independent protections |
+| `zelio-mcp` | Review and probe the approved local stdio integration |
+| `zelio-native-project` | Inspect artifacts and scope supported builder generation |
+| `zelio-native-simulation` | Capture and compare offline editor samples |
+| `zelio-native-diagnostics` | Investigate setup, protocol and evidence failures |
 
 Open Codex from the repository root and invoke a skill by name, such as `$zelio-fbd`. Run `python tools/check_skills.py` to verify all repository manifests. The skill files link to official Schneider sources and distinguish model checks from native execution evidence.

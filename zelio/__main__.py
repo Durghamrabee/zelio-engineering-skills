@@ -4,6 +4,7 @@ import argparse
 from dataclasses import asdict
 import json
 from pathlib import Path
+import sys
 
 from . import __version__
 from .engineering.engine import analyze
@@ -70,6 +71,10 @@ def engineering(args, project):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "native":
+        from .native.cli import main as native_main
+
+        return native_main(sys.argv[2:])
     parser = argparse.ArgumentParser(prog="python -m zelio")
     parser.add_argument("--version", action="version", version=__version__)
     parser.add_argument("command", choices=COMMANDS)

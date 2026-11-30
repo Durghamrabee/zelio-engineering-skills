@@ -1,17 +1,30 @@
-# Future native simulation boundary
+# Native ZelioSoft2 integration
 
-The [upstream ZelioSoft2 MCP repository](https://github.com/martinmangos/zeliosoft2-mcp) describes a template-based LD builder plus visible and isolated Windows desktop control servers. It documents ZelioSoft2 V5.4.3 for desktop control, a ladder grid specification, simulation and I/O observation endpoints. Its file builder uses a reverse-engineered format. These are upstream claims. This repository did not run the servers, install an adapter, or implement the format.
+The native CLI is separate from the offline validators. It implements an approval-gated MCP client for a byte-pinned third-party builder and hidden desktop backend. Phase 3's evidence classes remain import-compatible. The Phase 4 capture format adds sampled inputs, outputs, timing windows and an artifact digest.
 
-The isolated `zelio/engineering/native.py` protocol accepts a project digest, native configuration, scenario identity and timed discrete samples, and returns versioned observations. Callers can correlate the evidence with the exact request and sample schedule. This check establishes identity and alignment only. A future implementation must acquire and compare real simulator observations, record deviations and enforce a simulation-only adapter surface. Binary generation, device transfer, live monitoring and network operations are outside this interface. Python report generation never invokes an adapter.
+Read the [upstream assessment](upstream-assessment.md) for source locations, actual template identities, licensing observations and security boundaries. Read the [traffic validation record](native-traffic-validation.md) for the current native blocker and reproducible dry runs.
 
-| Capability | Documented | Implemented here | Tested here | Unsupported or native verification |
+## Local workflow
+
+1. Obtain authorization to use the reviewed upstream checkout. Run `python -m zelio native doctor --upstream <checkout>`. Doctor reads executable metadata and package versions. It does not execute the editor or server. It checks the running Python environment and accepts an installed editor path via `--exe`.
+2. Use `native capabilities` for the static allowlist. Add `--probe builder` or `--probe desktop` and `--approve-execution` only after explicit permission to start that server. The probe negotiates identity and lists supported tools. Builder inventory describes templates and does not qualify their application behavior.
+3. Inspect engineering JSON or dry-run generation. The supported projection requires SR2A101FU base LD, straight contact chains, supported direct or set/reset coils, and no timers, counters, analog, retained memory or communications. The exact reviewed template is required. A real generation request delegates to the approved builder only after upstream validation.
+4. For an existing trusted local ZM2, use open, read-io, screenshot or simulate with explicit approval. Each command creates its own short-lived session and closes it afterward. The original project is copied to a fresh run directory. Closing a job-managed subprocess tree is distinct from a successful simulator stop acknowledgement.
+5. Compare captured evidence to the same engineering project and scenario. Evidence includes the artifact hash for provenance, while the project digest alone cannot prove that the supplied ZM2 implements that design. Use the exact same overlay when comparing an overlay run.
+
+The desktop backend is limited to Windows and ZelioSoft2 5.4.3.0, with upstream's Spanish menu and pixel-based I/O assumptions. Native power-loss injection, internal timer and state readback, physical transfer, online monitoring, networking, analog forcing and scan stepping are unsupported. Optional unit-suite native tests require explicit opt-in and an existing reviewed native traffic artifact.
+
+## Compatibility matrix
+
+| Capability | Documented | Implemented | Tested in v0.4.0 | Open or unsupported |
 |---|---|---|---|---|
-| Base I/O and supported extension allocation | Schneider catalog and terminal sheets | Yes, five bases and specified combinations | Positive and negative allocation tests | Editor palette, firmware and fitted combinations need native verification |
-| LD branch geometry and writer analysis | Schneider LD guide | Bounded static checks | Positive and negative structure tests | Real LD grid and scan execution need native verification |
-| FBD | Schneider block and language guide | Worksheets and model only | I/O, scenarios and LD/FBD separation | FBD graph execution and pin verification unsupported here |
-| State, timer, analog and counter simulation | Schneider guide plus documented local semantics | Ideal-time behavioral subset | Boundary and fault tests | Native timing, retention and counter threshold nuances require verification |
-| Offline editor start, Simulation and sample reads | Upstream desktop backends | Typed protocol only | Request/evidence matching | No adapter or native run |
-| Native ZM2 creation | Upstream reverse-engineered builder | No | No | Unsupported here |
-| Physical transfer, device control and certified protection | Outside scope | No | No | Unsupported here |
+| Environment discovery | Windows version resource and upstream requirements | Yes | Installed editor found; missing packages reported | Locale and native menu compatibility still need a real run |
+| MCP discovery, validation and audit | MCP stdio and reviewed server source | Yes | Local protocol fixture and mocks | No real MCP server session |
+| Template identity and mapping | Upstream reader and file inventory | SR2A101FU subset | Approved read-only identity probe; mapping tests | No reviewed SR3B261BD builder template |
+| ZM2 generation | Reviewed upstream builder | Delegation into fresh directory | Mocked only | No real file generated in Phase 4 |
+| Editor open, simulated I/O and screenshot | Reviewed hidden backend | Approved isolated session | Mocked lifecycle and response checks | Native editor execution and PNG capture unverified |
+| Native evidence comparison | Project contract and captured timing fields | Input/output and conflict checks with output-signature state inference | Offline and mock traces | Internal state and timer readback unsupported |
+| Scan-cycle equivalence | Requires an experimental study | No | No | Unverified |
+| Physical controller access and field safety | Outside scope | No | No | Unsupported |
 
-For a future native trace comparison, map tested logical signals to editor endpoints, hash the exact worksheet revision, pin the editor and adapter versions, run with a one-cycle refresh for transients, and record scan granularity. A comparison result should explicitly distinguish native samples, expected model samples, skipped observations, and any intentionally forced values.
+The optional real test reads `ZELIO_NATIVE_UPSTREAM` and `ZELIO_NATIVE_ARTIFACT`. Set `ZELIO_NATIVE_APPROVE=1` only after explicit approval for this test run. Supply the required reviewed checkout and a matching native traffic project, then run `python -m unittest discover -s tests -p test_native_adapter.py -v`. The default suite skips this test.

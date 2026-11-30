@@ -1,0 +1,105 @@
+{
+  "schema_version": 2,
+  "name": "Native digital lamp smoke test",
+  "hardware": {
+    "model": "SR2A101FU",
+    "communication": false
+  },
+  "requirements": [
+    "Mirror the master enable on a simulated lamp."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "Enable"
+    }
+  },
+  "analog_inputs": {},
+  "digital_outputs": {
+    "lamp": {
+      "address": "Q1",
+      "label": "Lamp"
+    }
+  },
+  "internal_relays": {},
+  "timers": {},
+  "counters": {},
+  "networks": [
+    {
+      "id": "lamp",
+      "branches": [
+        [
+          {
+            "signal": "enable",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "lamp",
+        "action": "direct"
+      }
+    }
+  ],
+  "states": {
+    "idle": {
+      "outputs": []
+    },
+    "lit": {
+      "outputs": [
+        "lamp"
+      ]
+    }
+  },
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "lit",
+      "when": {}
+    }
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "idle",
+    "shutdown": "idle",
+    "recovery": "idle",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [],
+    "forbidden_transitions": [],
+    "notes": [
+      "Offline lamp only."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "smoke",
+      "steps": [
+        {
+          "inputs": {},
+          "powered": true,
+          "ms": 0,
+          "expect_state": "idle",
+          "expect_outputs": []
+        },
+        {
+          "inputs": {
+            "enable": true
+          },
+          "powered": true,
+          "ms": 500,
+          "expect_state": "lit",
+          "expect_outputs": [
+            "lamp"
+          ]
+        },
+        {
+          "inputs": {},
+          "powered": true,
+          "ms": 500,
+          "expect_state": "idle",
+          "expect_outputs": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Zelio Engineering Skills
 
+Version 0.4.0 adds an approval-gated local ZelioSoft2 adapter and sampled evidence comparison. Native traffic-light verification is blocked on a compatible ZM2 and missing Python dependencies. [Native integration](docs/native-integration.md) · [Traffic validation record](docs/native-traffic-validation.md)
+
 Agent Skills for Schneider Zelio Logic SR2/SR3 and Zelio Soft 2, with an offline two-direction traffic-light design and a Python behavioral simulator. [العربية](README.ar.md)
 
 Version 0.3.0 adds twelve advanced design packages, five cataloged base modules, six specialist skills and engineering exports. [Hardware catalog](docs/hardware-catalog.md) · [Skills index](docs/skills.md) · [Advanced simulation](docs/advanced-simulation.md)
