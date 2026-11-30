@@ -1,0 +1,219 @@
+{
+  "schema_version": 2,
+  "name": "Star-delta motor starter",
+  "hardware": {
+    "model": "SR2B121BD",
+    "communication": false
+  },
+  "requirements": [
+    "Require release before a new run after stop or power recovery.",
+    "Command main and star, then main only during the gap, then main and delta."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "Master permit"
+    },
+    "start": {
+      "address": "I2",
+      "label": "Run request"
+    }
+  },
+  "analog_inputs": {},
+  "digital_outputs": {
+    "main_cmd": {
+      "address": "Q1",
+      "label": "Main contactor command"
+    },
+    "star_cmd": {
+      "address": "Q2",
+      "label": "Star contactor command"
+    },
+    "delta_cmd": {
+      "address": "Q3",
+      "label": "Delta contactor command"
+    }
+  },
+  "internal_relays": {
+    "phase_rearm": {
+      "address": "M1",
+      "retain": false
+    },
+    "phase_idle": {
+      "address": "M2",
+      "retain": false
+    },
+    "phase_star": {
+      "address": "M3",
+      "retain": false
+    },
+    "phase_gap": {
+      "address": "M4",
+      "retain": false
+    },
+    "phase_delta": {
+      "address": "M5",
+      "retain": false
+    },
+    "request_1": {
+      "address": "M6",
+      "retain": false
+    },
+    "request_2": {
+      "address": "M7",
+      "retain": false
+    },
+    "request_3": {
+      "address": "M8",
+      "retain": false
+    },
+    "request_4": {
+      "address": "M9",
+      "retain": false
+    },
+    "request_5": {
+      "address": "MA",
+      "retain": false
+    },
+    "request_6": {
+      "address": "MB",
+      "retain": false
+    },
+    "request_7": {
+      "address": "MC",
+      "retain": false
+    },
+    "phase_active": {
+      "address": "MD",
+      "retain": false
+    },
+    "phase_conflict": {
+      "address": "ME",
+      "retain": false
+    },
+    "want_main_cmd": {
+      "address": "MF",
+      "retain": false
+    },
+    "want_star_cmd": {
+      "address": "MG",
+      "retain": false
+    },
+    "want_delta_cmd": {
+      "address": "MH",
+      "retain": false
+    }
+  },
+  "timers": {
+    "star_delay": {
+      "address": "T1",
+      "mode": "A",
+      "presets_ms": [
+        5000
+      ],
+      "retain": false
+    },
+    "gap_delay": {
+      "address": "T2",
+      "mode": "A",
+      "presets_ms": [
+        500
+      ],
+      "retain": false
+    }
+  },
+  "counters": {},
+  "networks": [
+    {"id":"command_star_delay","branches":[[{"signal":"enable","nc":false},{"signal":"phase_star","nc":false}]],"coil":{"target":"star_delay","action":"timer_command"}},
+    {"id":"command_gap_delay","branches":[[{"signal":"enable","nc":false},{"signal":"phase_gap","nc":false}]],"coil":{"target":"gap_delay","action":"timer_command"}},
+    {"id":"request_1","branches":[[{"signal":"enable","nc":false},{"signal":"phase_rearm","nc":false},{"signal":"start","nc":true}]],"coil":{"target":"request_1","action":"direct"}},
+    {"id":"request_2","branches":[[{"signal":"enable","nc":false},{"signal":"phase_idle","nc":false},{"signal":"start","nc":false}]],"coil":{"target":"request_2","action":"direct"}},
+    {"id":"request_3","branches":[[{"signal":"enable","nc":false},{"signal":"phase_star","nc":false},{"signal":"start","nc":true}]],"coil":{"target":"request_3","action":"direct"}},
+    {"id":"request_4","branches":[[{"signal":"enable","nc":false},{"signal":"phase_star","nc":false},{"signal":"start","nc":false},{"signal":"star_delay","nc":false}]],"coil":{"target":"request_4","action":"direct"}},
+    {"id":"request_5","branches":[[{"signal":"enable","nc":false},{"signal":"phase_gap","nc":false},{"signal":"start","nc":true}]],"coil":{"target":"request_5","action":"direct"}},
+    {"id":"request_6","branches":[[{"signal":"enable","nc":false},{"signal":"phase_gap","nc":false},{"signal":"start","nc":false},{"signal":"gap_delay","nc":false}]],"coil":{"target":"request_6","action":"direct"}},
+    {"id":"request_7","branches":[[{"signal":"enable","nc":false},{"signal":"phase_delta","nc":false},{"signal":"start","nc":true}]],"coil":{"target":"request_7","action":"direct"}},
+    {"id":"any_phase","branches":[[{"signal":"phase_rearm","nc":false}],[{"signal":"phase_idle","nc":false}],[{"signal":"phase_star","nc":false}],[{"signal":"phase_gap","nc":false}],[{"signal":"phase_delta","nc":false}]],"coil":{"target":"phase_active","action":"direct"}},
+    {"id":"set_rearm","branches":[[{"signal":"request_3","nc":false}],[{"signal":"request_5","nc":false}],[{"signal":"request_7","nc":false}],[{"signal":"enable","nc":false},{"signal":"phase_active","nc":true}]],"coil":{"target":"phase_rearm","action":"set"}},
+    {"id":"set_idle","branches":[[{"signal":"request_1","nc":false}]],"coil":{"target":"phase_idle","action":"set"}},
+    {"id":"set_star","branches":[[{"signal":"request_2","nc":false}]],"coil":{"target":"phase_star","action":"set"}},
+    {"id":"set_gap","branches":[[{"signal":"request_4","nc":false}]],"coil":{"target":"phase_gap","action":"set"}},
+    {"id":"set_delta","branches":[[{"signal":"request_6","nc":false}]],"coil":{"target":"phase_delta","action":"set"}},
+    {"id":"reset_rearm","branches":[[{"signal":"enable","nc":true}],[{"signal":"request_1","nc":false}]],"coil":{"target":"phase_rearm","action":"reset"}},
+    {"id":"reset_idle","branches":[[{"signal":"enable","nc":true}],[{"signal":"request_2","nc":false}]],"coil":{"target":"phase_idle","action":"reset"}},
+    {"id":"reset_star","branches":[[{"signal":"enable","nc":true}],[{"signal":"request_3","nc":false}],[{"signal":"request_4","nc":false}]],"coil":{"target":"phase_star","action":"reset"}},
+    {"id":"reset_gap","branches":[[{"signal":"enable","nc":true}],[{"signal":"request_5","nc":false}],[{"signal":"request_6","nc":false}]],"coil":{"target":"phase_gap","action":"reset"}},
+    {"id":"reset_delta","branches":[[{"signal":"enable","nc":true}],[{"signal":"request_7","nc":false}]],"coil":{"target":"phase_delta","action":"reset"}},
+    {"id":"phase_collision","branches":[[{"signal":"phase_rearm","nc":false},{"signal":"phase_idle","nc":false}],[{"signal":"phase_rearm","nc":false},{"signal":"phase_star","nc":false}],[{"signal":"phase_rearm","nc":false},{"signal":"phase_gap","nc":false}],[{"signal":"phase_rearm","nc":false},{"signal":"phase_delta","nc":false}],[{"signal":"phase_idle","nc":false},{"signal":"phase_star","nc":false}],[{"signal":"phase_idle","nc":false},{"signal":"phase_gap","nc":false}],[{"signal":"phase_idle","nc":false},{"signal":"phase_delta","nc":false}],[{"signal":"phase_star","nc":false},{"signal":"phase_gap","nc":false}],[{"signal":"phase_star","nc":false},{"signal":"phase_delta","nc":false}],[{"signal":"phase_gap","nc":false},{"signal":"phase_delta","nc":false}]],"coil":{"target":"phase_conflict","action":"direct"}},
+    {"id":"request_main_cmd","branches":[[{"signal":"enable","nc":false},{"signal":"phase_conflict","nc":true},{"signal":"phase_star","nc":false}],[{"signal":"enable","nc":false},{"signal":"phase_conflict","nc":true},{"signal":"phase_gap","nc":false}],[{"signal":"enable","nc":false},{"signal":"phase_conflict","nc":true},{"signal":"phase_delta","nc":false}]],"coil":{"target":"want_main_cmd","action":"direct"}},
+    {"id":"request_star_cmd","branches":[[{"signal":"enable","nc":false},{"signal":"phase_conflict","nc":true},{"signal":"phase_star","nc":false}]],"coil":{"target":"want_star_cmd","action":"direct"}},
+    {"id":"request_delta_cmd","branches":[[{"signal":"enable","nc":false},{"signal":"phase_conflict","nc":true},{"signal":"phase_delta","nc":false}]],"coil":{"target":"want_delta_cmd","action":"direct"}},
+    {"id":"output_main_cmd","branches":[[{"signal":"want_main_cmd","nc":false}]],"coil":{"target":"main_cmd","action":"direct"}},
+    {"id":"output_star_cmd","branches":[[{"signal":"want_star_cmd","nc":false},{"signal":"want_delta_cmd","nc":true}]],"coil":{"target":"star_cmd","action":"direct"}},
+    {"id":"output_delta_cmd","branches":[[{"signal":"want_delta_cmd","nc":false},{"signal":"want_star_cmd","nc":true}]],"coil":{"target":"delta_cmd","action":"direct"}}
+  ],
+  "states": {
+    "rearm": {
+      "outputs": []
+    },
+    "idle": {
+      "outputs": []
+    },
+    "star": {
+      "outputs": [
+        "main_cmd",
+        "star_cmd"
+      ]
+    },
+    "gap": {
+      "outputs": [
+        "main_cmd"
+      ]
+    },
+    "delta": {
+      "outputs": [
+        "main_cmd",
+        "delta_cmd"
+      ]
+    }
+  },
+  "transitions": [
+    {"from":"rearm","to":"idle","when":{"start":false}},
+    {"from":"idle","to":"star","when":{"start":true}},
+    {"from":"star","to":"rearm","when":{"start":false}},
+    {"from":"star","to":"gap","when":{"start":true},"timer":"star_delay"},
+    {"from":"gap","to":"rearm","when":{"start":false}},
+    {"from":"gap","to":"delta","when":{"start":true},"timer":"gap_delay"},
+    {"from":"delta","to":"rearm","when":{"start":false}}
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "rearm",
+    "shutdown": "rearm",
+    "recovery": "rearm",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [
+      [
+        "star_cmd",
+        "delta_cmd"
+      ]
+    ],
+    "forbidden_transitions": [
+      [
+        "star",
+        "delta"
+      ],
+      [
+        "delta",
+        "star"
+      ]
+    ],
+    "notes": [
+      "The 500 ms gap is an illustrative simulation parameter. Actual contactor dropout and required transfer timing need separate engineering evidence."
+    ]
+  },
+  "scenarios": [
+    {"id":"transfer","steps":[{"inputs":{"enable":true},"ms":0,"expect_state":"idle","expect_outputs":[],"powered":true},{"inputs":{"enable":true,"start":true},"ms":4999,"expect_state":"star","expect_outputs":["main_cmd","star_cmd"],"powered":true},{"inputs":{"enable":true,"start":true},"ms":1,"expect_state":"gap","expect_outputs":["main_cmd"],"powered":true},{"inputs":{"enable":true,"start":true},"ms":499,"expect_state":"gap","expect_outputs":["main_cmd"],"powered":true},{"inputs":{"enable":true,"start":true},"ms":1,"expect_state":"delta","expect_outputs":["main_cmd","delta_cmd"],"powered":true},{"inputs":{},"ms":0,"expect_state":"rearm","expect_outputs":[],"powered":true}]},
+    {"id":"interrupted","steps":[{"inputs":{"enable":true},"ms":0,"expect_state":"idle","expect_outputs":[],"powered":true},{"inputs":{"enable":true,"start":true},"ms":5000,"expect_state":"gap","expect_outputs":["main_cmd"],"powered":true},{"inputs":{"enable":true},"ms":0,"expect_state":"idle","expect_outputs":[],"powered":true},{"inputs":{"enable":true,"start":true},"ms":0,"expect_state":"star","expect_outputs":["main_cmd","star_cmd"],"powered":true},{"inputs":{"enable":true},"ms":0,"expect_state":"unpowered","expect_outputs":[],"powered":false},{"inputs":{"enable":true,"start":true},"ms":0,"expect_state":"rearm","expect_outputs":[],"powered":true}]}
+  ]
+}

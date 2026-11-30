@@ -1,0 +1,150 @@
+{
+  "schema_version": 2,
+  "name": "Water tank level control",
+  "hardware": {
+    "model": "SR2B121BD",
+    "communication": false
+  },
+  "requirements": [
+    "Start filling when both point sensors are dry and stop when both are wet.",
+    "Hold the filling state between sensors. Latch inconsistent levels until disable; a persistent fault is detected again when enabled."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "Automatic fill enable"
+    },
+    "low_wet": {
+      "address": "I2",
+      "label": "Lower point wet"
+    },
+    "high_wet": {
+      "address": "I3",
+      "label": "Upper point wet"
+    }
+  },
+  "analog_inputs": {},
+  "digital_outputs": {
+    "pump_cmd": {
+      "address": "Q1",
+      "label": "Fill pump command"
+    },
+    "alarm_cmd": {
+      "address": "Q2",
+      "label": "Inconsistent level indication"
+    }
+  },
+  "internal_relays": {
+    "phase_idle": {
+      "address": "M1",
+      "retain": false
+    },
+    "phase_filling": {
+      "address": "M2",
+      "retain": false
+    },
+    "phase_fault": {
+      "address": "M3",
+      "retain": false
+    },
+    "request_1": {
+      "address": "M4",
+      "retain": false
+    },
+    "request_2": {
+      "address": "M5",
+      "retain": false
+    },
+    "request_3": {
+      "address": "M6",
+      "retain": false
+    },
+    "request_4": {
+      "address": "M7",
+      "retain": false
+    },
+    "phase_active": {
+      "address": "M8",
+      "retain": false
+    },
+    "phase_conflict": {
+      "address": "M9",
+      "retain": false
+    },
+    "want_pump_cmd": {
+      "address": "MA",
+      "retain": false
+    },
+    "want_alarm_cmd": {
+      "address": "MB",
+      "retain": false
+    }
+  },
+  "timers": {},
+  "counters": {},
+  "networks": [
+    {"id":"request_1","branches":[[{"signal":"enable","nc":false},{"signal":"phase_idle","nc":false},{"signal":"low_wet","nc":true},{"signal":"high_wet","nc":true}]],"coil":{"target":"request_1","action":"direct"}},
+    {"id":"request_2","branches":[[{"signal":"enable","nc":false},{"signal":"phase_idle","nc":false},{"signal":"low_wet","nc":true},{"signal":"high_wet","nc":false}]],"coil":{"target":"request_2","action":"direct"}},
+    {"id":"request_3","branches":[[{"signal":"enable","nc":false},{"signal":"phase_filling","nc":false},{"signal":"low_wet","nc":false},{"signal":"high_wet","nc":false}]],"coil":{"target":"request_3","action":"direct"}},
+    {"id":"request_4","branches":[[{"signal":"enable","nc":false},{"signal":"phase_filling","nc":false},{"signal":"low_wet","nc":true},{"signal":"high_wet","nc":false}]],"coil":{"target":"request_4","action":"direct"}},
+    {"id":"any_phase","branches":[[{"signal":"phase_idle","nc":false}],[{"signal":"phase_filling","nc":false}],[{"signal":"phase_fault","nc":false}]],"coil":{"target":"phase_active","action":"direct"}},
+    {"id":"set_idle","branches":[[{"signal":"request_3","nc":false}],[{"signal":"enable","nc":false},{"signal":"phase_active","nc":true}]],"coil":{"target":"phase_idle","action":"set"}},
+    {"id":"set_filling","branches":[[{"signal":"request_1","nc":false}]],"coil":{"target":"phase_filling","action":"set"}},
+    {"id":"set_fault","branches":[[{"signal":"request_2","nc":false}],[{"signal":"request_4","nc":false}]],"coil":{"target":"phase_fault","action":"set"}},
+    {"id":"reset_idle","branches":[[{"signal":"enable","nc":true}],[{"signal":"request_1","nc":false}],[{"signal":"request_2","nc":false}]],"coil":{"target":"phase_idle","action":"reset"}},
+    {"id":"reset_filling","branches":[[{"signal":"enable","nc":true}],[{"signal":"request_3","nc":false}],[{"signal":"request_4","nc":false}]],"coil":{"target":"phase_filling","action":"reset"}},
+    {"id":"reset_fault","branches":[[{"signal":"enable","nc":true}]],"coil":{"target":"phase_fault","action":"reset"}},
+    {"id":"phase_collision","branches":[[{"signal":"phase_idle","nc":false},{"signal":"phase_filling","nc":false}],[{"signal":"phase_idle","nc":false},{"signal":"phase_fault","nc":false}],[{"signal":"phase_filling","nc":false},{"signal":"phase_fault","nc":false}]],"coil":{"target":"phase_conflict","action":"direct"}},
+    {"id":"request_pump_cmd","branches":[[{"signal":"enable","nc":false},{"signal":"phase_conflict","nc":true},{"signal":"phase_filling","nc":false}]],"coil":{"target":"want_pump_cmd","action":"direct"}},
+    {"id":"request_alarm_cmd","branches":[[{"signal":"enable","nc":false},{"signal":"phase_conflict","nc":true},{"signal":"phase_fault","nc":false}]],"coil":{"target":"want_alarm_cmd","action":"direct"}},
+    {"id":"output_pump_cmd","branches":[[{"signal":"want_pump_cmd","nc":false},{"signal":"want_alarm_cmd","nc":true}]],"coil":{"target":"pump_cmd","action":"direct"}},
+    {"id":"output_alarm_cmd","branches":[[{"signal":"want_alarm_cmd","nc":false},{"signal":"want_pump_cmd","nc":true}]],"coil":{"target":"alarm_cmd","action":"direct"}}
+  ],
+  "states": {
+    "idle": {
+      "outputs": []
+    },
+    "filling": {
+      "outputs": [
+        "pump_cmd"
+      ]
+    },
+    "fault": {
+      "outputs": [
+        "alarm_cmd"
+      ]
+    }
+  },
+  "transitions": [
+    {"from":"idle","to":"filling","when":{"low_wet":false,"high_wet":false}},
+    {"from":"idle","to":"fault","when":{"low_wet":false,"high_wet":true}},
+    {"from":"filling","to":"idle","when":{"low_wet":true,"high_wet":true}},
+    {"from":"filling","to":"fault","when":{"low_wet":false,"high_wet":true}}
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "idle",
+    "shutdown": "idle",
+    "recovery": "idle",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [
+      [
+        "pump_cmd",
+        "alarm_cmd"
+      ]
+    ],
+    "forbidden_transitions": [
+      [
+        "fault",
+        "filling"
+      ]
+    ],
+    "notes": [
+      "Power restoration with enable held allows automatic fill if both sensors are dry. The simulator does not model sensor failures that mimic consistent levels, overflow protection, or pump protection."
+    ]
+  },
+  "scenarios": [
+    {"id":"hysteresis","steps":[{"inputs":{},"ms":0,"expect_state":"idle","expect_outputs":[],"powered":true},{"inputs":{"enable":true},"ms":0,"expect_state":"filling","expect_outputs":["pump_cmd"],"powered":true},{"inputs":{"enable":true,"low_wet":true},"ms":0,"expect_state":"filling","expect_outputs":["pump_cmd"],"powered":true},{"inputs":{"enable":true,"low_wet":true,"high_wet":true},"ms":0,"expect_state":"idle","expect_outputs":[],"powered":true},{"inputs":{"enable":true,"low_wet":true},"ms":0,"expect_state":"idle","expect_outputs":[],"powered":true}]},
+    {"id":"fault_recovery","steps":[{"inputs":{"enable":true},"ms":0,"expect_state":"filling","expect_outputs":["pump_cmd"],"powered":true},{"inputs":{"enable":true,"high_wet":true},"ms":0,"expect_state":"fault","expect_outputs":["alarm_cmd"],"powered":true},{"inputs":{"enable":true},"ms":0,"expect_state":"fault","expect_outputs":["alarm_cmd"],"powered":true},{"inputs":{},"ms":0,"expect_state":"idle","expect_outputs":[],"powered":true},{"inputs":{"enable":true},"ms":0,"expect_state":"filling","expect_outputs":["pump_cmd"],"powered":true},{"inputs":{"enable":true},"ms":0,"expect_state":"unpowered","expect_outputs":[],"powered":false},{"inputs":{"enable":true},"ms":0,"expect_state":"filling","expect_outputs":["pump_cmd"],"powered":true}]}
+  ]
+}

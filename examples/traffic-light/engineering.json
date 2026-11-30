@@ -1,0 +1,294 @@
+{
+  "schema_version": 2,
+  "name": "Two-direction traffic light",
+  "hardware": {
+    "model": "SR3B261BD",
+    "communication": false
+  },
+  "requirements": [
+    "Alternate green and yellow phases with both-red clearance in both directions.",
+    "Master disable clears phase timing and commands both reds while powered."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "Master enable"
+    }
+  },
+  "analog_inputs": {},
+  "digital_outputs": {
+    "a_red": {
+      "address": "Q1",
+      "label": "Approach A red"
+    },
+    "a_yellow": {
+      "address": "Q2",
+      "label": "Approach A yellow"
+    },
+    "a_green": {
+      "address": "Q3",
+      "label": "Approach A green"
+    },
+    "b_red": {
+      "address": "Q4",
+      "label": "Approach B red"
+    },
+    "b_yellow": {
+      "address": "Q5",
+      "label": "Approach B yellow"
+    },
+    "b_green": {
+      "address": "Q6",
+      "label": "Approach B green"
+    }
+  },
+  "internal_relays": {
+    "phase_startup": {
+      "address": "M1",
+      "retain": false
+    },
+    "phase_a_green": {
+      "address": "M2",
+      "retain": false
+    },
+    "phase_a_yellow": {
+      "address": "M3",
+      "retain": false
+    },
+    "phase_clear_to_b": {
+      "address": "M4",
+      "retain": false
+    },
+    "phase_b_green": {
+      "address": "M5",
+      "retain": false
+    },
+    "phase_b_yellow": {
+      "address": "M6",
+      "retain": false
+    },
+    "request_1": {
+      "address": "M8",
+      "retain": false
+    },
+    "request_2": {
+      "address": "M9",
+      "retain": false
+    },
+    "request_3": {
+      "address": "MA",
+      "retain": false
+    },
+    "request_4": {
+      "address": "MB",
+      "retain": false
+    },
+    "request_5": {
+      "address": "MC",
+      "retain": false
+    },
+    "request_6": {
+      "address": "MD",
+      "retain": false
+    },
+    "phase_active": {
+      "address": "ME",
+      "retain": false
+    },
+    "phase_conflict": {
+      "address": "MF",
+      "retain": false
+    },
+    "want_a_yellow": {
+      "address": "MH",
+      "retain": false
+    },
+    "want_a_green": {
+      "address": "MJ",
+      "retain": false
+    },
+    "want_b_yellow": {
+      "address": "ML",
+      "retain": false
+    },
+    "want_b_green": {
+      "address": "MN",
+      "retain": false
+    }
+  },
+  "timers": {
+    "startup_delay": {
+      "address": "T1",
+      "mode": "A",
+      "presets_ms": [
+        2000
+      ],
+      "retain": false
+    },
+    "a_green_delay": {
+      "address": "T2",
+      "mode": "A",
+      "presets_ms": [
+        10000
+      ],
+      "retain": false
+    },
+    "a_yellow_delay": {
+      "address": "T3",
+      "mode": "A",
+      "presets_ms": [
+        3000
+      ],
+      "retain": false
+    },
+    "clear_delay": {
+      "address": "T4",
+      "mode": "A",
+      "presets_ms": [
+        2000
+      ],
+      "retain": false
+    },
+    "b_green_delay": {
+      "address": "T5",
+      "mode": "A",
+      "presets_ms": [
+        10000
+      ],
+      "retain": false
+    },
+    "b_yellow_delay": {
+      "address": "T6",
+      "mode": "A",
+      "presets_ms": [
+        3000
+      ],
+      "retain": false
+    }
+  },
+  "counters": {},
+  "networks": [
+    {"id":"command_startup_delay","branches":[[{"signal":"enable","nc":false},{"signal":"phase_startup","nc":false}]],"coil":{"target":"startup_delay","action":"timer_command"}},
+    {"id":"command_a_green_delay","branches":[[{"signal":"enable","nc":false},{"signal":"phase_a_green","nc":false}]],"coil":{"target":"a_green_delay","action":"timer_command"}},
+    {"id":"command_a_yellow_delay","branches":[[{"signal":"enable","nc":false},{"signal":"phase_a_yellow","nc":false}]],"coil":{"target":"a_yellow_delay","action":"timer_command"}},
+    {"id":"command_clear_delay","branches":[[{"signal":"enable","nc":false},{"signal":"phase_clear_to_b","nc":false}]],"coil":{"target":"clear_delay","action":"timer_command"}},
+    {"id":"command_b_green_delay","branches":[[{"signal":"enable","nc":false},{"signal":"phase_b_green","nc":false}]],"coil":{"target":"b_green_delay","action":"timer_command"}},
+    {"id":"command_b_yellow_delay","branches":[[{"signal":"enable","nc":false},{"signal":"phase_b_yellow","nc":false}]],"coil":{"target":"b_yellow_delay","action":"timer_command"}},
+    {"id":"request_1","branches":[[{"signal":"enable","nc":false},{"signal":"phase_startup","nc":false},{"signal":"startup_delay","nc":false}]],"coil":{"target":"request_1","action":"direct"}},
+    {"id":"request_2","branches":[[{"signal":"enable","nc":false},{"signal":"phase_a_green","nc":false},{"signal":"a_green_delay","nc":false}]],"coil":{"target":"request_2","action":"direct"}},
+    {"id":"request_3","branches":[[{"signal":"enable","nc":false},{"signal":"phase_a_yellow","nc":false},{"signal":"a_yellow_delay","nc":false}]],"coil":{"target":"request_3","action":"direct"}},
+    {"id":"request_4","branches":[[{"signal":"enable","nc":false},{"signal":"phase_clear_to_b","nc":false},{"signal":"clear_delay","nc":false}]],"coil":{"target":"request_4","action":"direct"}},
+    {"id":"request_5","branches":[[{"signal":"enable","nc":false},{"signal":"phase_b_green","nc":false},{"signal":"b_green_delay","nc":false}]],"coil":{"target":"request_5","action":"direct"}},
+    {"id":"request_6","branches":[[{"signal":"enable","nc":false},{"signal":"phase_b_yellow","nc":false},{"signal":"b_yellow_delay","nc":false}]],"coil":{"target":"request_6","action":"direct"}},
+    {"id":"any_phase","branches":[[{"signal":"phase_startup","nc":false}],[{"signal":"phase_a_green","nc":false}],[{"signal":"phase_a_yellow","nc":false}],[{"signal":"phase_clear_to_b","nc":false}],[{"signal":"phase_b_green","nc":false}],[{"signal":"phase_b_yellow","nc":false}]],"coil":{"target":"phase_active","action":"direct"}},
+    {"id":"set_startup","branches":[[{"signal":"request_6","nc":false}],[{"signal":"enable","nc":false},{"signal":"phase_active","nc":true}]],"coil":{"target":"phase_startup","action":"set"}},
+    {"id":"set_a_green","branches":[[{"signal":"request_1","nc":false}]],"coil":{"target":"phase_a_green","action":"set"}},
+    {"id":"set_a_yellow","branches":[[{"signal":"request_2","nc":false}]],"coil":{"target":"phase_a_yellow","action":"set"}},
+    {"id":"set_clear_to_b","branches":[[{"signal":"request_3","nc":false}]],"coil":{"target":"phase_clear_to_b","action":"set"}},
+    {"id":"set_b_green","branches":[[{"signal":"request_4","nc":false}]],"coil":{"target":"phase_b_green","action":"set"}},
+    {"id":"set_b_yellow","branches":[[{"signal":"request_5","nc":false}]],"coil":{"target":"phase_b_yellow","action":"set"}},
+    {"id":"reset_startup","branches":[[{"signal":"enable","nc":true}],[{"signal":"request_1","nc":false}]],"coil":{"target":"phase_startup","action":"reset"}},
+    {"id":"reset_a_green","branches":[[{"signal":"enable","nc":true}],[{"signal":"request_2","nc":false}]],"coil":{"target":"phase_a_green","action":"reset"}},
+    {"id":"reset_a_yellow","branches":[[{"signal":"enable","nc":true}],[{"signal":"request_3","nc":false}]],"coil":{"target":"phase_a_yellow","action":"reset"}},
+    {"id":"reset_clear_to_b","branches":[[{"signal":"enable","nc":true}],[{"signal":"request_4","nc":false}]],"coil":{"target":"phase_clear_to_b","action":"reset"}},
+    {"id":"reset_b_green","branches":[[{"signal":"enable","nc":true}],[{"signal":"request_5","nc":false}]],"coil":{"target":"phase_b_green","action":"reset"}},
+    {"id":"reset_b_yellow","branches":[[{"signal":"enable","nc":true}],[{"signal":"request_6","nc":false}]],"coil":{"target":"phase_b_yellow","action":"reset"}},
+    {"id":"phase_collision","branches":[[{"signal":"phase_startup","nc":false},{"signal":"phase_a_green","nc":false}],[{"signal":"phase_startup","nc":false},{"signal":"phase_a_yellow","nc":false}],[{"signal":"phase_startup","nc":false},{"signal":"phase_clear_to_b","nc":false}],[{"signal":"phase_startup","nc":false},{"signal":"phase_b_green","nc":false}],[{"signal":"phase_startup","nc":false},{"signal":"phase_b_yellow","nc":false}],[{"signal":"phase_a_green","nc":false},{"signal":"phase_a_yellow","nc":false}],[{"signal":"phase_a_green","nc":false},{"signal":"phase_clear_to_b","nc":false}],[{"signal":"phase_a_green","nc":false},{"signal":"phase_b_green","nc":false}],[{"signal":"phase_a_green","nc":false},{"signal":"phase_b_yellow","nc":false}],[{"signal":"phase_a_yellow","nc":false},{"signal":"phase_clear_to_b","nc":false}],[{"signal":"phase_a_yellow","nc":false},{"signal":"phase_b_green","nc":false}],[{"signal":"phase_a_yellow","nc":false},{"signal":"phase_b_yellow","nc":false}],[{"signal":"phase_clear_to_b","nc":false},{"signal":"phase_b_green","nc":false}],[{"signal":"phase_clear_to_b","nc":false},{"signal":"phase_b_yellow","nc":false}],[{"signal":"phase_b_green","nc":false},{"signal":"phase_b_yellow","nc":false}]],"coil":{"target":"phase_conflict","action":"direct"}},
+    {"id":"request_a_yellow","branches":[[{"signal":"enable","nc":false},{"signal":"phase_conflict","nc":true},{"signal":"phase_a_yellow","nc":false}]],"coil":{"target":"want_a_yellow","action":"direct"}},
+    {"id":"request_a_green","branches":[[{"signal":"enable","nc":false},{"signal":"phase_conflict","nc":true},{"signal":"phase_a_green","nc":false}]],"coil":{"target":"want_a_green","action":"direct"}},
+    {"id":"request_b_yellow","branches":[[{"signal":"enable","nc":false},{"signal":"phase_conflict","nc":true},{"signal":"phase_b_yellow","nc":false}]],"coil":{"target":"want_b_yellow","action":"direct"}},
+    {"id":"request_b_green","branches":[[{"signal":"enable","nc":false},{"signal":"phase_conflict","nc":true},{"signal":"phase_b_green","nc":false}]],"coil":{"target":"want_b_green","action":"direct"}},
+    {"id":"output_a_red","branches":[[{"signal":"want_a_yellow","nc":true},{"signal":"want_a_green","nc":true}]],"coil":{"target":"a_red","action":"direct"}},
+    {"id":"output_a_yellow","branches":[[{"signal":"want_a_yellow","nc":false}]],"coil":{"target":"a_yellow","action":"direct"}},
+    {"id":"output_a_green","branches":[[{"signal":"want_a_green","nc":false},{"signal":"want_b_green","nc":true}]],"coil":{"target":"a_green","action":"direct"}},
+    {"id":"output_b_red","branches":[[{"signal":"want_b_yellow","nc":true},{"signal":"want_b_green","nc":true}]],"coil":{"target":"b_red","action":"direct"}},
+    {"id":"output_b_yellow","branches":[[{"signal":"want_b_yellow","nc":false}]],"coil":{"target":"b_yellow","action":"direct"}},
+    {"id":"output_b_green","branches":[[{"signal":"want_b_green","nc":false},{"signal":"want_a_green","nc":true}]],"coil":{"target":"b_green","action":"direct"}}
+  ],
+  "states": {
+    "startup": {
+      "outputs": [
+        "a_red",
+        "b_red"
+      ]
+    },
+    "a_green": {
+      "outputs": [
+        "a_green",
+        "b_red"
+      ]
+    },
+    "a_yellow": {
+      "outputs": [
+        "a_yellow",
+        "b_red"
+      ]
+    },
+    "clear_to_b": {
+      "outputs": [
+        "a_red",
+        "b_red"
+      ]
+    },
+    "b_green": {
+      "outputs": [
+        "a_red",
+        "b_green"
+      ]
+    },
+    "b_yellow": {
+      "outputs": [
+        "a_red",
+        "b_yellow"
+      ]
+    },
+    "disabled": {
+      "outputs": [
+        "a_red",
+        "b_red"
+      ]
+    }
+  },
+  "transitions": [
+    {"from":"disabled","to":"startup","when":{}},
+    {"from":"startup","to":"a_green","when":{},"timer":"startup_delay"},
+    {"from":"a_green","to":"a_yellow","when":{},"timer":"a_green_delay"},
+    {"from":"a_yellow","to":"clear_to_b","when":{},"timer":"a_yellow_delay"},
+    {"from":"clear_to_b","to":"b_green","when":{},"timer":"clear_delay"},
+    {"from":"b_green","to":"b_yellow","when":{},"timer":"b_green_delay"},
+    {"from":"b_yellow","to":"startup","when":{},"timer":"b_yellow_delay"}
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "startup",
+    "shutdown": "disabled",
+    "recovery": "startup",
+    "allowed_safe_outputs": [
+      "a_red",
+      "b_red"
+    ],
+    "mutually_exclusive": [
+      [
+        "a_green",
+        "b_green"
+      ]
+    ],
+    "forbidden_transitions": [
+      [
+        "a_green",
+        "b_green"
+      ],
+      [
+        "b_green",
+        "a_green"
+      ]
+    ],
+    "notes": [
+      "Educational command model only. Loss of simulated power clears all commands. Neither lamp feedback nor public-road suitability is represented."
+    ]
+  },
+  "scenarios": [
+    {"id":"cycle","steps":[{"inputs":{},"ms":0,"expect_state":"disabled","expect_outputs":["a_red","b_red"],"powered":true},{"inputs":{"enable":true},"ms":1999,"expect_state":"startup","expect_outputs":["a_red","b_red"],"powered":true},{"inputs":{"enable":true},"ms":1,"expect_state":"a_green","expect_outputs":["a_green","b_red"],"powered":true},{"inputs":{"enable":true},"ms":10000,"expect_state":"a_yellow","expect_outputs":["a_yellow","b_red"],"powered":true},{"inputs":{"enable":true},"ms":3000,"expect_state":"clear_to_b","expect_outputs":["a_red","b_red"],"powered":true},{"inputs":{"enable":true},"ms":2000,"expect_state":"b_green","expect_outputs":["a_red","b_green"],"powered":true},{"inputs":{"enable":true},"ms":10000,"expect_state":"b_yellow","expect_outputs":["a_red","b_yellow"],"powered":true},{"inputs":{"enable":true},"ms":3000,"expect_state":"startup","expect_outputs":["a_red","b_red"],"powered":true}]},
+    {"id":"restart","steps":[{"inputs":{"enable":true},"ms":2000,"expect_state":"a_green","expect_outputs":["a_green","b_red"],"powered":true},{"inputs":{"enable":true},"ms":0,"expect_state":"unpowered","expect_outputs":[],"powered":false},{"inputs":{"enable":true},"ms":1999,"expect_state":"startup","expect_outputs":["a_red","b_red"],"powered":true},{"inputs":{},"ms":0,"expect_state":"disabled","expect_outputs":["a_red","b_red"],"powered":true},{"inputs":{"enable":true},"ms":1999,"expect_state":"startup","expect_outputs":["a_red","b_red"],"powered":true}]}
+  ]
+}

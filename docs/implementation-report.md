@@ -1,32 +1,63 @@
-# Phase 1 implementation report
+# Engineering Validation Engine implementation report
 
-Release 0.1.0. Validation ran locally on Windows with Python 3.11.9.
+Phase 2 targets v0.2.0 and starts from Phase 1 commit `ff4875a`. Development, simulation and tests ran locally on Windows with Python 3.11.9. No physical PLC was connected, and no native ZM2 file was generated.
 
-| Status | Evidence |
+## Phase 1 audit
+
+All six skills, the Python loader and model, and all 13 original tests were reviewed. The original tests are unchanged. The legacy project, loader API, traffic model API and default CLI output are still available.
+
+| Skill | Document check and audit result |
 |---|---|
-| Documented | Schneider sources establish LD contact/coil conventions, timer A behavior, counter commands, model-specific I/O and the offline simulation workflow. |
-| Implemented | Six Agent Skills, a strict JSON project loader, a deterministic Python traffic model, validate/simulate commands and a ladder transcription worksheet. |
-| Tested | 13 Python tests passed. The included configuration passed validation and emitted an 11-record simulation trace. Local manifest checks covered six folders. |
-| Unverified | Native Zelio Soft 2 rung entry, scan timing, reset order, and injected simultaneous phase states. Physical I/O and third-party MCP behavior were outside the test environment. |
+| core | Model, extension and LD/FBD selection affect the editor's available functions. The v2 example adds explicit validation of the I/O schedule, LD declarations and state model. |
+| ladder | Confirmed five contact columns, the final action column and concurrent reset priority. Added the documented restriction on vertical links between lines 120 and 121. The engine's writer policy is intentionally narrower than native legacy compatibility. |
+| timers | Confirmed type A held-command timing, TT command and T contact. The guide's coil summary says RC for reset while the dedicated LD timer reset illustration and timing diagrams use RT. The skill follows RT and records the source of that interpretation. |
+| counters | Confirmed CC, RC, DC, TO/FROM reset and contact behavior, and the ordinary counter preset of 0–32,767. Fast Counter is a separate function outside this engine. |
+| hardware | Confirmed SR3B261BD base I1–IG and Q1–QA, including IB–IG shared analog terminals. The SR2B121BD terminal drawing identifies I1–I4 and IB–IE, with four relay outputs. |
+| debug | Confirmed offline Simulation and one-cycle refresh for transient observations. Monitoring and physical hardware were outside the test environment. |
+
+Phase 1 hardcoded the traffic state sequence and one hardware profile. Its JSON exposed only I/O remapping and whole-second timing. The worksheet and Python model were independent and lacked automated address, rung, writer, state-transition and interlock comparison checks. Tests confirmed ideal-time behavior and provided no native scan evidence. Phase 2 adds separate validators and a declarative behavioral simulator while preserving Phase 1.
 
 ## Sources
 
-- [Schneider Zelio Logic Programming Guide EIO0000002612.02](https://www.se.com/my/en/download/document/EIO0000002612/) documents the LD grid, discrete I/O, auxiliary relays, ordinary counters and timer timing diagrams.
-- [Schneider Zelio Soft 2 Applications Examples Guide EIO0000002600.01](https://www.se.com/us/en/download/document/EIO0000002600/) provides the offline Simulation workflow (pp. 13–14), LD layout examples, timed lighting (p. 18) and underground car park counting (pp. 20–21). Phase 1 uses its pattern of requirements, I/O table, required module and LD worksheet for an original traffic sequence.
-- [Schneider SR3B261BD](https://www.se.com/mk/en/product/SR3B261BD/modular-smart-relay-zelio-logic-sr2-sr3-26-io-24-v-dc-clock-display-10-relay-outputs/) supplies the hardware profile. The guide's LD I/O example identifies base I1–IG and Q1–QA for this reference.
+- [Schneider Programming Guide EIO0000002612.02](https://www.se.com/my/en/download/document/EIO0000002612/), especially LD network structure and rules (pp. 87–89), discrete I/O and relays (pp. 97–104), ordinary counters (pp. 107–111), timers (pp. 127–133), and Simulation Mode Toolbar.
+- [Schneider Applications Examples Guide EIO0000002600.01](https://www.se.com/us/en/download/document/EIO0000002600/), especially the offline example workflow (pp. 13–14) and the LD examples for I/O schedules, lighting and car park counting.
+- [Schneider Zelio catalog DIA3ED2111202EN](https://download.se.com/files?p_Doc_Ref=DIA3ED2111202EN), [SR2 terminal instruction sheet](https://download.se.com/files?p_Doc_Ref=1724026_01A55&p_File_Name=1724026_01A55-09.pdf&p_enDocType=Instruction+sheet), [SR2B121BD product data](https://shop.se.com/pro/ca/en/product/compact-smart-relay-zelio-logic-sr2-sr3-12-io-24v-dc-clock-display-4-relay-outputs/), [SR3B261BD product data](https://www.se.com/us/en/product/SR3B261BD/modular-smart-relay-zelio-logic-sr2-sr3-26-io-24v-dc-clock-display-10-relay-outputs/) and [Schneider shared-input FAQ](https://www.se.com/fr/fr/faqs/FA28613/).
+- [Agent Skills manifest specification](https://agentskills.io/specification).
 
-## Reproduce
+## Implemented and tested
+
+| Check | Result |
+|---|---|
+| Unit suite | 39 passed, including all 13 Phase 1 tests and 26 new tests |
+| Example library | Four valid v2 projects, eight scenarios and 49 passing sampled assertions |
+| Skill manifests | All ten passed the repository's strict two-field manifest check |
+| CLI | All six commands exercised, including structured failures and legacy text and trace compatibility |
+| Python line coverage | 552 of 599 executable lines (92.2%) in `zelio/`, measured in-process using Python 3.11 `trace`. This excludes child process execution and does not measure branch or native LD coverage. |
+
+Regression checks include shared and non-contiguous terminals, duplicate symbols and addresses, coil writer errors, 120/121 placement diagnostics, budget overruns, malformed timer and counter settings, conflicting state and direct-branch commands, missing independent exclusion evidence, unreachable states, overlapping guards, zero-time cycles, timer regressions and power recovery. A seeded 500-step comparison confirms v1/v2 behavioral agreement on the default traffic configuration across power and enable changes.
+
+## Files and design decisions
+
+- `zelio/engineering/` adds the schema, structural checks, hardware and block validation, LD checks, state validation, simulation and shared diagnostics. `zelio/__main__.py` adds v2 CLI routing, and `zelio/__init__.py` records the release version.
+- `examples/traffic-light/engineering.json` extends the original example. `examples/{forward-reverse,star-delta,water-tank}/` adds three projects, their scenarios and I/O documentation.
+- `.agents/skills/` adds validation, wiring, documentation and testing and updates the six audited manifests.
+- `tests/test_engineering.py` adds regression tests. `tools/check_skills.py` validates all repo manifests.
+- `docs/architecture.md`, `docs/project-schema.md` and `docs/cli.md` describe the engine. Both READMEs and the changelog were updated.
+
+The runtime uses the standard library. Diagnostics distinguish errors, warnings and native checks. Upper resource bounds come from documented profiles, and firmware-specific availability is left for editor verification. The behavioral simulator uses integer milliseconds and named state transitions. It does not execute LD, analog comparisons or counter coils.
+
+## Remaining evidence
+
+The four designs still require native ZelioSoft2 grid placement, configuration and per-scan trace comparison. Scan-sensitive concerns include internal relay update order, command races, consecutive timer behavior, power-cycle retention and output changes across intermediate states. The static interlock checker assesses declared pairs and directly comparable guard branches. It neither infers missing hazard declarations nor proves physical or certified interlocks. The Phase 1 [optional MCP repository](https://github.com/martinmangos/zeliosoft2-mcp) remains a documentation-only review and is outside the runtime and test suite.
+
+To repeat the release checks
 
 ```text
 python -m unittest discover -s tests -v
-python -m zelio validate examples/traffic-light/project.json
-python -m zelio simulate examples/traffic-light/project.json
+python tools/check_skills.py
+python -m zelio list-hardware
+python -m zelio report examples/traffic-light/engineering.json
+python -m zelio report examples/forward-reverse/engineering.json
+python -m zelio report examples/star-delta/engineering.json
+python -m zelio report examples/water-tank/engineering.json
 ```
-
-The tests cover invalid presets and addresses, duplicate keys, remapped outputs, all phase boundaries, disable/restart in all six phases, simulated power loss and restore, and 1,000 irregular advances across repeated cycles. The default cycle is 30 seconds. With simulated power present, master-disable clears phase timing and commands both red outputs. Loss of simulated power clears all commands. The Python model evaluates ideal elapsed time and does not execute ladder instructions.
-
-## Optional MCP review
-
-The upstream project describes a template-based JSON-to-`.zm2` builder and two Windows desktop automation backends for Zelio Soft 2 V5.4.3. Its inputs describe the ladder grid. A future integration would need an adapter from this project's behavior-level JSON to that grid, followed by offline native compilation and trace comparison. The format is reverse engineered according to upstream. Phase 1 uses no MCP dependency, generated `.zm2` or editor automation. [Upstream repository](https://github.com/martinmangos/zeliosoft2-mcp)
-
-No physical PLC connection was made. The traffic example is limited to local simulation and education.

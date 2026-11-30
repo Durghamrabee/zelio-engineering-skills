@@ -1,5 +1,7 @@
 # Two-direction traffic lights
 
+Version 2 adds [the engineering JSON](engineering.json), which contains the LD declarations, states, requirements and executable scenarios. Run `python -m zelio report examples/traffic-light/engineering.json`. The original worksheet and v1 configuration remain available below.
+
 Offline educational model. Both red commands are the simulated fallback while control power is present. Loss of power removes every command. This project is unsuitable for public roads or as a safety controller. The design does not represent lamp feedback, relay faults, or safety certification.
 
 ## I/O assignment

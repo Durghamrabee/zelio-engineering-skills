@@ -10,7 +10,7 @@ description: Design and review pulse counting with Zelio Soft 2 SR2/SR3 LD count
 1. Define a pulse source, the expected pulse width and rate, count direction, threshold, reset and retention.
 2. Select an ordinary counter against the model and scan constraints. Evaluate the separate Fast Counter function only after confirming its input assignment and suitability in the selected configuration.
 3. Use CC for count pulses, RC for reset, and DC for direction if required. An inactive DC selects upcounting. RC initializes TO to zero and FROM to the preset.
-4. Check the C contact against the chosen threshold and test reset, reversal and the simultaneous-command case in the editor.
+4. Check the C contact at the TO preset or FROM zero. The ordinary LD preset range is 0 through 32,767. Test the threshold and test reset, reversal and the simultaneous-command case in the editor.
 
 ## Example and validation
 

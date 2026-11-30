@@ -1,0 +1,181 @@
+{
+  "schema_version": 2,
+  "name": "Forward/reverse motor control",
+  "hardware": {
+    "model": "SR2B121BD",
+    "communication": false
+  },
+  "requirements": [
+    "Accept one request only after both have been released.",
+    "Any opposing request while running returns to rearm, with both commanded outputs off."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "Master enable / stop permit"
+    },
+    "forward": {
+      "address": "I2",
+      "label": "Forward request"
+    },
+    "reverse": {
+      "address": "I3",
+      "label": "Reverse request"
+    }
+  },
+  "analog_inputs": {},
+  "digital_outputs": {
+    "forward_cmd": {
+      "address": "Q1",
+      "label": "Forward contactor command"
+    },
+    "reverse_cmd": {
+      "address": "Q2",
+      "label": "Reverse contactor command"
+    }
+  },
+  "internal_relays": {
+    "phase_rearm": {
+      "address": "M1",
+      "retain": false
+    },
+    "phase_idle": {
+      "address": "M2",
+      "retain": false
+    },
+    "phase_forward": {
+      "address": "M3",
+      "retain": false
+    },
+    "phase_reverse": {
+      "address": "M4",
+      "retain": false
+    },
+    "request_1": {
+      "address": "M5",
+      "retain": false
+    },
+    "request_2": {
+      "address": "M6",
+      "retain": false
+    },
+    "request_3": {
+      "address": "M7",
+      "retain": false
+    },
+    "request_4": {
+      "address": "M8",
+      "retain": false
+    },
+    "request_5": {
+      "address": "M9",
+      "retain": false
+    },
+    "request_6": {
+      "address": "MA",
+      "retain": false
+    },
+    "request_7": {
+      "address": "MB",
+      "retain": false
+    },
+    "phase_active": {
+      "address": "MC",
+      "retain": false
+    },
+    "phase_conflict": {
+      "address": "MD",
+      "retain": false
+    },
+    "want_forward_cmd": {
+      "address": "ME",
+      "retain": false
+    },
+    "want_reverse_cmd": {
+      "address": "MF",
+      "retain": false
+    }
+  },
+  "timers": {},
+  "counters": {},
+  "networks": [
+    {"id":"request_1","branches":[[{"signal":"enable","nc":false},{"signal":"phase_rearm","nc":false},{"signal":"forward","nc":true},{"signal":"reverse","nc":true}]],"coil":{"target":"request_1","action":"direct"}},
+    {"id":"request_2","branches":[[{"signal":"enable","nc":false},{"signal":"phase_idle","nc":false},{"signal":"forward","nc":false},{"signal":"reverse","nc":true}]],"coil":{"target":"request_2","action":"direct"}},
+    {"id":"request_3","branches":[[{"signal":"enable","nc":false},{"signal":"phase_idle","nc":false},{"signal":"forward","nc":true},{"signal":"reverse","nc":false}]],"coil":{"target":"request_3","action":"direct"}},
+    {"id":"request_4","branches":[[{"signal":"enable","nc":false},{"signal":"phase_forward","nc":false},{"signal":"forward","nc":true}]],"coil":{"target":"request_4","action":"direct"}},
+    {"id":"request_5","branches":[[{"signal":"enable","nc":false},{"signal":"phase_forward","nc":false},{"signal":"forward","nc":false},{"signal":"reverse","nc":false}]],"coil":{"target":"request_5","action":"direct"}},
+    {"id":"request_6","branches":[[{"signal":"enable","nc":false},{"signal":"phase_reverse","nc":false},{"signal":"reverse","nc":true}]],"coil":{"target":"request_6","action":"direct"}},
+    {"id":"request_7","branches":[[{"signal":"enable","nc":false},{"signal":"phase_reverse","nc":false},{"signal":"reverse","nc":false},{"signal":"forward","nc":false}]],"coil":{"target":"request_7","action":"direct"}},
+    {"id":"any_phase","branches":[[{"signal":"phase_rearm","nc":false}],[{"signal":"phase_idle","nc":false}],[{"signal":"phase_forward","nc":false}],[{"signal":"phase_reverse","nc":false}]],"coil":{"target":"phase_active","action":"direct"}},
+    {"id":"set_rearm","branches":[[{"signal":"request_4","nc":false}],[{"signal":"request_5","nc":false}],[{"signal":"request_6","nc":false}],[{"signal":"request_7","nc":false}],[{"signal":"enable","nc":false},{"signal":"phase_active","nc":true}]],"coil":{"target":"phase_rearm","action":"set"}},
+    {"id":"set_idle","branches":[[{"signal":"request_1","nc":false}]],"coil":{"target":"phase_idle","action":"set"}},
+    {"id":"set_forward","branches":[[{"signal":"request_2","nc":false}]],"coil":{"target":"phase_forward","action":"set"}},
+    {"id":"set_reverse","branches":[[{"signal":"request_3","nc":false}]],"coil":{"target":"phase_reverse","action":"set"}},
+    {"id":"reset_rearm","branches":[[{"signal":"enable","nc":true}],[{"signal":"request_1","nc":false}]],"coil":{"target":"phase_rearm","action":"reset"}},
+    {"id":"reset_idle","branches":[[{"signal":"enable","nc":true}],[{"signal":"request_2","nc":false}],[{"signal":"request_3","nc":false}]],"coil":{"target":"phase_idle","action":"reset"}},
+    {"id":"reset_forward","branches":[[{"signal":"enable","nc":true}],[{"signal":"request_4","nc":false}],[{"signal":"request_5","nc":false}]],"coil":{"target":"phase_forward","action":"reset"}},
+    {"id":"reset_reverse","branches":[[{"signal":"enable","nc":true}],[{"signal":"request_6","nc":false}],[{"signal":"request_7","nc":false}]],"coil":{"target":"phase_reverse","action":"reset"}},
+    {"id":"phase_collision","branches":[[{"signal":"phase_rearm","nc":false},{"signal":"phase_idle","nc":false}],[{"signal":"phase_rearm","nc":false},{"signal":"phase_forward","nc":false}],[{"signal":"phase_rearm","nc":false},{"signal":"phase_reverse","nc":false}],[{"signal":"phase_idle","nc":false},{"signal":"phase_forward","nc":false}],[{"signal":"phase_idle","nc":false},{"signal":"phase_reverse","nc":false}],[{"signal":"phase_forward","nc":false},{"signal":"phase_reverse","nc":false}]],"coil":{"target":"phase_conflict","action":"direct"}},
+    {"id":"request_forward_cmd","branches":[[{"signal":"enable","nc":false},{"signal":"phase_conflict","nc":true},{"signal":"phase_forward","nc":false}]],"coil":{"target":"want_forward_cmd","action":"direct"}},
+    {"id":"request_reverse_cmd","branches":[[{"signal":"enable","nc":false},{"signal":"phase_conflict","nc":true},{"signal":"phase_reverse","nc":false}]],"coil":{"target":"want_reverse_cmd","action":"direct"}},
+    {"id":"output_forward_cmd","branches":[[{"signal":"want_forward_cmd","nc":false},{"signal":"want_reverse_cmd","nc":true}]],"coil":{"target":"forward_cmd","action":"direct"}},
+    {"id":"output_reverse_cmd","branches":[[{"signal":"want_reverse_cmd","nc":false},{"signal":"want_forward_cmd","nc":true}]],"coil":{"target":"reverse_cmd","action":"direct"}}
+  ],
+  "states": {
+    "rearm": {
+      "outputs": []
+    },
+    "idle": {
+      "outputs": []
+    },
+    "forward": {
+      "outputs": [
+        "forward_cmd"
+      ]
+    },
+    "reverse": {
+      "outputs": [
+        "reverse_cmd"
+      ]
+    }
+  },
+  "transitions": [
+    {"from":"rearm","to":"idle","when":{"forward":false,"reverse":false}},
+    {"from":"idle","to":"forward","when":{"forward":true,"reverse":false}},
+    {"from":"idle","to":"reverse","when":{"forward":false,"reverse":true}},
+    {"from":"forward","to":"rearm","when":{"forward":false}},
+    {"from":"forward","to":"rearm","when":{"forward":true,"reverse":true}},
+    {"from":"reverse","to":"rearm","when":{"reverse":false}},
+    {"from":"reverse","to":"rearm","when":{"reverse":true,"forward":true}}
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "rearm",
+    "shutdown": "rearm",
+    "recovery": "rearm",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [
+      [
+        "forward_cmd",
+        "reverse_cmd"
+      ]
+    ],
+    "forbidden_transitions": [
+      [
+        "forward",
+        "reverse"
+      ],
+      [
+        "reverse",
+        "forward"
+      ]
+    ],
+    "notes": [
+      "Software command interlock only. No contactor feedback, speed sensing, or load circuit is modeled."
+    ]
+  },
+  "scenarios": [
+    {"id":"reversal","steps":[{"inputs":{"enable":true,"forward":true},"ms":0,"expect_state":"rearm","expect_outputs":[],"powered":true},{"inputs":{"enable":true},"ms":0,"expect_state":"idle","expect_outputs":[],"powered":true},{"inputs":{"enable":true,"forward":true},"ms":0,"expect_state":"forward","expect_outputs":["forward_cmd"],"powered":true},{"inputs":{"enable":true,"forward":true,"reverse":true},"ms":0,"expect_state":"rearm","expect_outputs":[],"powered":true},{"inputs":{"enable":true,"reverse":true},"ms":0,"expect_state":"rearm","expect_outputs":[],"powered":true},{"inputs":{"enable":true},"ms":0,"expect_state":"idle","expect_outputs":[],"powered":true},{"inputs":{"enable":true,"reverse":true},"ms":0,"expect_state":"reverse","expect_outputs":["reverse_cmd"],"powered":true},{"inputs":{},"ms":0,"expect_state":"rearm","expect_outputs":[],"powered":true}]},
+    {"id":"recovery","steps":[{"inputs":{"enable":true},"ms":0,"expect_state":"idle","expect_outputs":[],"powered":true},{"inputs":{"enable":true,"reverse":true},"ms":0,"expect_state":"reverse","expect_outputs":["reverse_cmd"],"powered":true},{"inputs":{"enable":true,"reverse":true},"ms":0,"expect_state":"unpowered","expect_outputs":[],"powered":false},{"inputs":{"enable":true,"reverse":true},"ms":0,"expect_state":"rearm","expect_outputs":[],"powered":true}]}
+  ]
+}

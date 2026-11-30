@@ -13,7 +13,7 @@ description: Plan and review offline SR2/SR3 Zelio Soft 2 projects, including mo
 
 ## Example and validation
 
-For a six-output LD traffic model, select a base with at least six available outputs and assign addresses from its LD configuration. Run the repository's `python -m zelio validate examples/traffic-light/project.json` and review enabled, disabled and power-loss scenarios. Use the Applications Examples Guide's Running the Example Programs section for the offline native simulation workflow.
+For a six-output LD traffic model, select a base with at least six available outputs and assign addresses from its LD configuration. Run the repository's `python -m zelio validate examples/traffic-light/project.json` and review enabled, disabled and power-loss scenarios. Use the Applications Examples Guide's Running the Example Programs section for the offline native simulation workflow. Use the same validate command on examples/traffic-light/engineering.json to inspect the v2 ladder and state model.
 
 ## Errors and constraints
 

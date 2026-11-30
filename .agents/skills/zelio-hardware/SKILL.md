@@ -13,7 +13,7 @@ description: Check Zelio Logic SR2/SR3 part numbers, I/O allocation, supply and 
 
 ## Example and validation
 
-The SR3B261BD base has 16 discrete input points, 10 relay outputs and a 24 V DC supply designation. Its base LD output range is Q1 through QA. Six distinct assignments Q1 through Q6 fit the example; compare this result with the configuration palette. A four-output base cannot supply six independent lamps by itself.
+The SR3B261BD base has 16 discrete input points, 10 relay outputs and a 24 V DC supply designation. Its base LD output range is Q1 through QA. Six distinct assignments Q1 through Q6 fit the example; compare this result with the configuration palette. A four-output base cannot supply six independent lamps by itself. For the SR2B121BD the terminal drawing identifies I1–I4 and IB–IE. The address list is not inferred from the point count.
 
 ## Errors and constraints
 

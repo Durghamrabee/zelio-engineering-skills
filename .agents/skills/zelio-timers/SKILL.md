@@ -10,7 +10,7 @@ description: Select and validate SR2/SR3 Zelio Soft 2 LD timers, including timin
 1. Specify the trigger edge or held condition, completion behavior, pulse width, reset behavior and restart policy.
 2. Select the mode from the LD timing diagrams, respecting case. Type A is held-command on-delay. Lowercase a has different start/stop behavior.
 3. Configure the time base and preset in the selected editor. Confirm representability, block availability and latching with the selected firmware/configuration.
-4. Trace TT command, RT reset and T contact. Verify just before and at expiration, at early release, on reset and on restart.
+4. Trace TT command, RT reset and T contact. Use the detailed LD reset diagram and timing waveforms for the RT notation. Verify just before and at expiration, at early release, on reset and on restart.
 
 ## Example and validation
 

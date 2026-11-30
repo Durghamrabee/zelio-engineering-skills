@@ -8,7 +8,7 @@ description: Design and review Zelio Soft 2 LD networks for SR2/SR3, including c
 ## Workflow
 
 1. Map each input to a condition and each output to an owner. Use series contacts for AND and parallel branches for OR.
-2. Fit each path into the five contact columns and terminate it in the action column. Factor longer conditions into named auxiliary relays.
+2. Fit each path into the five contact columns and terminate it in the action column. Factor longer conditions into named auxiliary relays. The editor does not permit a perpendicular link between lines 120 and 121.
 3. For latched steps, pair set and reset and exercise simultaneous commands. Schneider documents reset priority over set for simultaneous actions.
 4. Check grid placement and edge cases in the selected LD configuration, especially reads of relays that are written earlier in the program.
 

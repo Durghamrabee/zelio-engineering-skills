@@ -1,0 +1,19 @@
+# Engineering validation architecture
+
+The v1 parser and traffic simulator remain in `zelio/spec.py` and `zelio/traffic.py`. The CLI selects that path for the legacy schema, preserving its validation message and 11-record default NDJSON trace. The two schema versions have different contracts.
+
+For v2, `zelio/engineering/structure.py` applies the structural keywords used by the bundled Draft 2020-12 schema. It uses the Python standard library. The engine does not implement arbitrary JSON Schema. The parser rejects duplicate JSON keys and requires integer literals for integer fields.
+
+1. `hardware.py` checks base-terminal address sets, unique allocations, shared analog terminals, resource budgets and block parameters.
+2. `ladder.py` checks contact and coil usage, branch widths and row counts, duplicate writers, and an input-only disable bypass. It compares direct writer branches for declared conflicting output pairs. Input-only overlap is a definite conflict. Shared relay or output feedback is scan-dependent evidence. The engine does not solve the ladder's temporal behavior.
+3. `state.py` checks lifecycle states, state output conflicts, transition targets, guards and timers, and scenario references. It warns for structurally unreachable states and compatible adjacent untimed guards that could form a loop. Reachability uses the graph, overapproximating which states can actually occur.
+4. `simulation.py` runs each scenario with a fresh model. It advances held inputs in ideal integer milliseconds, skips repeated positive-time cycles, and errors on a witnessed zero-time cycle. The simulation executes the operating-state model.
+5. `engine.py` coordinates these passes. Shape errors prevent semantic passes. Static errors prevent simulation. `issues.py` provides a common diagnostic shape.
+
+## Decisions and limits
+
+- The LD representation is one coil per network, with a parallel list of complete series branches and one estimated row per branch. The grid join between lines 120 and 121 is flagged for native review. Native placement and optimization can change the actual budget.
+- A set/reset pair has distinct actions and is allowed. Repeated same-action writers and other mixed relay actions violate this project's single-writer policy. That policy is stricter than the compatibility behaviors described by Schneider.
+- The behavioral model and LD declarations are separate artifacts in the same project. A native trace comparison is required to establish equivalence, including phase-bit writes, timer input and output sampling, reset priority and retained state. This repository contains no native program files.
+- The hardware catalog deliberately covers SR2B121BD and SR3B261BD base modules. Shared analog channels can be scheduled, while analog comparison and counter execution are outside the behavioral simulator. The SR2COM01 flag applies documented capacity ceilings and emits a native compatibility check. Firmware-specific lower limits are not inferred.
+- The engine validates declared conflicting pairs. Command exclusion gives no evidence of a certified safety function, actual contact position, welded contacts, phase behavior of a load, or safe field wiring.
