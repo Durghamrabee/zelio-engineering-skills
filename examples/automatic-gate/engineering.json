@@ -1,0 +1,271 @@
+{
+  "schema_version": 2,
+  "name": "Automatic gate control",
+  "hardware": {
+    "model": "SR3B261BD",
+    "communication": false
+  },
+  "requirements": [
+    "Require released requests before arming. Continue travel on a held command until release, target limit, obstruction while closing, or travel timeout."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "Master enable"
+    },
+    "open_req": {
+      "address": "I2",
+      "label": "Open request"
+    },
+    "close_req": {
+      "address": "I3",
+      "label": "Close request"
+    },
+    "open_limit": {
+      "address": "I4",
+      "label": "Open limit"
+    },
+    "close_limit": {
+      "address": "I5",
+      "label": "Close limit"
+    },
+    "clear": {
+      "address": "I6",
+      "label": "Closing path clear"
+    }
+  },
+  "analog_inputs": {},
+  "digital_outputs": {
+    "open_cmd": {
+      "address": "Q1",
+      "label": "Open actuator command"
+    },
+    "close_cmd": {
+      "address": "Q2",
+      "label": "Close actuator command"
+    },
+    "alarm": {
+      "address": "Q3",
+      "label": "Travel timeout alarm"
+    }
+  },
+  "internal_relays": {
+    "phase_rearm": {
+      "address": "M1",
+      "retain": false
+    },
+    "phase_idle": {
+      "address": "M2",
+      "retain": false
+    },
+    "phase_opening": {
+      "address": "M3",
+      "retain": false
+    },
+    "phase_closing": {
+      "address": "M4",
+      "retain": false
+    },
+    "phase_fault": {
+      "address": "M5",
+      "retain": false
+    },
+    "any_phase": {
+      "address": "M6",
+      "retain": false
+    },
+    "bad_phase": {
+      "address": "M7",
+      "retain": false
+    },
+    "edge_1": {
+      "address": "M8",
+      "retain": false
+    },
+    "edge_2": {
+      "address": "M9",
+      "retain": false
+    },
+    "edge_3": {
+      "address": "MA",
+      "retain": false
+    },
+    "edge_4": {
+      "address": "MB",
+      "retain": false
+    },
+    "edge_5": {
+      "address": "MC",
+      "retain": false
+    },
+    "edge_6": {
+      "address": "MD",
+      "retain": false
+    },
+    "edge_7": {
+      "address": "ME",
+      "retain": false
+    },
+    "edge_8": {
+      "address": "MF",
+      "retain": false
+    },
+    "edge_9": {
+      "address": "MG",
+      "retain": false
+    },
+    "edge_10": {
+      "address": "MH",
+      "retain": false
+    },
+    "want_open_cmd": {
+      "address": "MJ",
+      "retain": false
+    },
+    "want_close_cmd": {
+      "address": "MK",
+      "retain": false
+    },
+    "want_alarm": {
+      "address": "ML",
+      "retain": false
+    },
+    "guard_edge_3": {
+      "address": "MN",
+      "retain": false
+    },
+    "guard_edge_10": {
+      "address": "MP",
+      "retain": false
+    }
+  },
+  "timers": {
+    "opening_limit": {
+      "address": "T1",
+      "mode": "A",
+      "presets_ms": [
+        5000
+      ],
+      "retain": false
+    },
+    "closing_limit": {
+      "address": "T2",
+      "mode": "A",
+      "presets_ms": [
+        5000
+      ],
+      "retain": false
+    }
+  },
+  "counters": {},
+  "networks": [
+    {"id":"tt_opening_limit","branches":[[{"signal":"enable","nc":false},{"signal":"phase_opening","nc":false}]],"coil":{"target":"opening_limit","action":"timer_command"}},
+    {"id":"tt_closing_limit","branches":[[{"signal":"enable","nc":false},{"signal":"phase_closing","nc":false}]],"coil":{"target":"closing_limit","action":"timer_command"}},
+    {"id":"edge_1","branches":[[{"signal":"enable","nc":false},{"signal":"phase_rearm","nc":false},{"signal":"open_req","nc":true},{"signal":"close_req","nc":true}]],"coil":{"target":"edge_1","action":"direct"}},
+    {"id":"edge_2","branches":[[{"signal":"enable","nc":false},{"signal":"phase_idle","nc":false},{"signal":"open_req","nc":false},{"signal":"close_req","nc":true},{"signal":"open_limit","nc":true}]],"coil":{"target":"edge_2","action":"direct"}},
+    {"id":"guard_edge_3","branches":[[{"signal":"close_req","nc":false},{"signal":"open_req","nc":true},{"signal":"close_limit","nc":true},{"signal":"clear","nc":false}]],"coil":{"target":"guard_edge_3","action":"direct"}},
+    {"id":"edge_3","branches":[[{"signal":"enable","nc":false},{"signal":"phase_idle","nc":false},{"signal":"guard_edge_3","nc":false}]],"coil":{"target":"edge_3","action":"direct"}},
+    {"id":"edge_4","branches":[[{"signal":"enable","nc":false},{"signal":"phase_opening","nc":false},{"signal":"open_limit","nc":false}]],"coil":{"target":"edge_4","action":"direct"}},
+    {"id":"edge_5","branches":[[{"signal":"enable","nc":false},{"signal":"phase_opening","nc":false},{"signal":"open_limit","nc":true},{"signal":"open_req","nc":true}]],"coil":{"target":"edge_5","action":"direct"}},
+    {"id":"edge_6","branches":[[{"signal":"enable","nc":false},{"signal":"phase_opening","nc":false},{"signal":"open_limit","nc":true},{"signal":"open_req","nc":false},{"signal":"opening_limit","nc":false}]],"coil":{"target":"edge_6","action":"direct"}},
+    {"id":"edge_7","branches":[[{"signal":"enable","nc":false},{"signal":"phase_closing","nc":false},{"signal":"clear","nc":true}]],"coil":{"target":"edge_7","action":"direct"}},
+    {"id":"edge_8","branches":[[{"signal":"enable","nc":false},{"signal":"phase_closing","nc":false},{"signal":"clear","nc":false},{"signal":"close_limit","nc":false}]],"coil":{"target":"edge_8","action":"direct"}},
+    {"id":"edge_9","branches":[[{"signal":"enable","nc":false},{"signal":"phase_closing","nc":false},{"signal":"clear","nc":false},{"signal":"close_limit","nc":true},{"signal":"close_req","nc":true}]],"coil":{"target":"edge_9","action":"direct"}},
+    {"id":"guard_edge_10","branches":[[{"signal":"clear","nc":false},{"signal":"close_limit","nc":true},{"signal":"close_req","nc":false}]],"coil":{"target":"guard_edge_10","action":"direct"}},
+    {"id":"edge_10","branches":[[{"signal":"enable","nc":false},{"signal":"phase_closing","nc":false},{"signal":"guard_edge_10","nc":false},{"signal":"closing_limit","nc":false}]],"coil":{"target":"edge_10","action":"direct"}},
+    {"id":"any_phase","branches":[[{"signal":"phase_rearm","nc":false}],[{"signal":"phase_idle","nc":false}],[{"signal":"phase_opening","nc":false}],[{"signal":"phase_closing","nc":false}],[{"signal":"phase_fault","nc":false}]],"coil":{"target":"any_phase","action":"direct"}},
+    {"id":"set_rearm","branches":[[{"signal":"edge_4","nc":false}],[{"signal":"edge_5","nc":false}],[{"signal":"edge_7","nc":false}],[{"signal":"edge_8","nc":false}],[{"signal":"edge_9","nc":false}],[{"signal":"enable","nc":false},{"signal":"any_phase","nc":true}]],"coil":{"target":"phase_rearm","action":"set"}},
+    {"id":"reset_rearm","branches":[[{"signal":"enable","nc":true}],[{"signal":"edge_1","nc":false}]],"coil":{"target":"phase_rearm","action":"reset"}},
+    {"id":"set_idle","branches":[[{"signal":"edge_1","nc":false}]],"coil":{"target":"phase_idle","action":"set"}},
+    {"id":"reset_idle","branches":[[{"signal":"enable","nc":true}],[{"signal":"edge_2","nc":false}],[{"signal":"edge_3","nc":false}]],"coil":{"target":"phase_idle","action":"reset"}},
+    {"id":"set_opening","branches":[[{"signal":"edge_2","nc":false}]],"coil":{"target":"phase_opening","action":"set"}},
+    {"id":"reset_opening","branches":[[{"signal":"enable","nc":true}],[{"signal":"edge_4","nc":false}],[{"signal":"edge_5","nc":false}],[{"signal":"edge_6","nc":false}]],"coil":{"target":"phase_opening","action":"reset"}},
+    {"id":"set_closing","branches":[[{"signal":"edge_3","nc":false}]],"coil":{"target":"phase_closing","action":"set"}},
+    {"id":"reset_closing","branches":[[{"signal":"enable","nc":true}],[{"signal":"edge_7","nc":false}],[{"signal":"edge_8","nc":false}],[{"signal":"edge_9","nc":false}],[{"signal":"edge_10","nc":false}]],"coil":{"target":"phase_closing","action":"reset"}},
+    {"id":"set_fault","branches":[[{"signal":"edge_6","nc":false}],[{"signal":"edge_10","nc":false}]],"coil":{"target":"phase_fault","action":"set"}},
+    {"id":"reset_fault","branches":[[{"signal":"enable","nc":true}]],"coil":{"target":"phase_fault","action":"reset"}},
+    {"id":"bad_phase","branches":[[{"signal":"phase_rearm","nc":false},{"signal":"phase_idle","nc":false}],[{"signal":"phase_rearm","nc":false},{"signal":"phase_opening","nc":false}],[{"signal":"phase_rearm","nc":false},{"signal":"phase_closing","nc":false}],[{"signal":"phase_rearm","nc":false},{"signal":"phase_fault","nc":false}],[{"signal":"phase_idle","nc":false},{"signal":"phase_opening","nc":false}],[{"signal":"phase_idle","nc":false},{"signal":"phase_closing","nc":false}],[{"signal":"phase_idle","nc":false},{"signal":"phase_fault","nc":false}],[{"signal":"phase_opening","nc":false},{"signal":"phase_closing","nc":false}],[{"signal":"phase_opening","nc":false},{"signal":"phase_fault","nc":false}],[{"signal":"phase_closing","nc":false},{"signal":"phase_fault","nc":false}]],"coil":{"target":"bad_phase","action":"direct"}},
+    {"id":"want_open_cmd","branches":[[{"signal":"enable","nc":false},{"signal":"bad_phase","nc":true},{"signal":"phase_opening","nc":false}]],"coil":{"target":"want_open_cmd","action":"direct"}},
+    {"id":"want_close_cmd","branches":[[{"signal":"enable","nc":false},{"signal":"bad_phase","nc":true},{"signal":"phase_closing","nc":false}]],"coil":{"target":"want_close_cmd","action":"direct"}},
+    {"id":"want_alarm","branches":[[{"signal":"enable","nc":false},{"signal":"bad_phase","nc":true},{"signal":"phase_fault","nc":false}]],"coil":{"target":"want_alarm","action":"direct"}},
+    {"id":"out_open_cmd","branches":[[{"signal":"want_open_cmd","nc":false},{"signal":"want_close_cmd","nc":true},{"signal":"want_alarm","nc":true}]],"coil":{"target":"open_cmd","action":"direct"}},
+    {"id":"out_close_cmd","branches":[[{"signal":"want_close_cmd","nc":false},{"signal":"want_open_cmd","nc":true},{"signal":"want_alarm","nc":true}]],"coil":{"target":"close_cmd","action":"direct"}},
+    {"id":"out_alarm","branches":[[{"signal":"want_alarm","nc":false},{"signal":"want_open_cmd","nc":true},{"signal":"want_close_cmd","nc":true}]],"coil":{"target":"alarm","action":"direct"}}
+  ],
+  "states": {
+    "rearm": {
+      "outputs": []
+    },
+    "idle": {
+      "outputs": []
+    },
+    "opening": {
+      "outputs": [
+        "open_cmd"
+      ]
+    },
+    "closing": {
+      "outputs": [
+        "close_cmd"
+      ]
+    },
+    "fault": {
+      "outputs": [
+        "alarm"
+      ]
+    }
+  },
+  "transitions": [
+    {"from":"rearm","to":"idle","when":{"open_req":false,"close_req":false}},
+    {"from":"idle","to":"opening","when":{"open_req":true,"close_req":false,"open_limit":false}},
+    {"from":"idle","to":"closing","when":{"close_req":true,"open_req":false,"close_limit":false,"clear":true}},
+    {"from":"opening","to":"rearm","when":{"open_limit":true}},
+    {"from":"opening","to":"rearm","when":{"open_limit":false,"open_req":false}},
+    {"from":"opening","to":"fault","when":{"open_limit":false,"open_req":true},"timer":"opening_limit"},
+    {"from":"closing","to":"rearm","when":{"clear":false}},
+    {"from":"closing","to":"rearm","when":{"clear":true,"close_limit":true}},
+    {"from":"closing","to":"rearm","when":{"clear":true,"close_limit":false,"close_req":false}},
+    {"from":"closing","to":"fault","when":{"clear":true,"close_limit":false,"close_req":true},"timer":"closing_limit"}
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "rearm",
+    "shutdown": "rearm",
+    "recovery": "rearm",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [
+      [
+        "open_cmd",
+        "close_cmd"
+      ],
+      [
+        "open_cmd",
+        "alarm"
+      ],
+      [
+        "close_cmd",
+        "alarm"
+      ]
+    ],
+    "forbidden_transitions": [],
+    "notes": [
+      "This gate model is for simulation. Independent trapping protection and contactor interlocks are required for a real gate."
+    ]
+  },
+  "scenarios": [
+    {"id":"obstruction","steps":[{"inputs":{"enable":true},"powered":true,"ms":0,"expect_state":"idle","expect_outputs":[]},{"inputs":{"enable":true,"close_req":true,"clear":true},"powered":true,"ms":0,"expect_state":"closing","expect_outputs":["close_cmd"]},{"inputs":{"enable":true,"close_req":true},"powered":true,"ms":0,"expect_state":"rearm","expect_outputs":[]},{"inputs":{"enable":true,"close_req":true,"clear":true},"powered":true,"ms":0,"expect_state":"rearm","expect_outputs":[]},{"inputs":{"enable":true},"powered":true,"ms":0,"expect_state":"idle","expect_outputs":[]}]},
+    {"id":"timeout","steps":[{"inputs":{"enable":true},"powered":true,"ms":0,"expect_state":"idle","expect_outputs":[]},{"inputs":{"enable":true,"open_req":true},"powered":true,"ms":4999,"expect_state":"opening","expect_outputs":["open_cmd"]},{"inputs":{"enable":true,"open_req":true},"powered":true,"ms":1,"expect_state":"fault","expect_outputs":["alarm"]},{"inputs":{},"powered":true,"ms":0,"expect_state":"rearm","expect_outputs":[]}]}
+  ],
+  "bom": [
+    {"item":"SR3B261BD","quantity":1,"purpose":"Reference controller for the offline assignment"},
+    {"item":"Open request","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Close request","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Open limit","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Close limit","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Closing path clear","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Open actuator command","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Close actuator command","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Travel timeout alarm","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Independent protection and interlock review","quantity":1,"purpose":"Engineering allowance. Ratings and suitability remain open."}
+  ]
+}

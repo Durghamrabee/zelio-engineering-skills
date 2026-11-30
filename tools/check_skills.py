@@ -6,6 +6,7 @@ import re
 SKILLS = {
     "core", "ladder", "timers", "counters", "hardware", "debug",
     "validation", "wiring", "documentation", "testing",
+    "fbd", "analog", "sequential", "communications", "troubleshooting", "panel-design",
 }
 PLAIN = re.compile(r"[A-Za-z][^\r\n]*")
 

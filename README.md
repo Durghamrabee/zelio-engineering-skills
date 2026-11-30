@@ -2,6 +2,8 @@
 
 Agent Skills for Schneider Zelio Logic SR2/SR3 and Zelio Soft 2, with an offline two-direction traffic-light design and a Python behavioral simulator. [العربية](README.ar.md)
 
+Version 0.3.0 adds twelve advanced design packages, five cataloged base modules, six specialist skills and engineering exports. [Hardware catalog](docs/hardware-catalog.md) · [Skills index](docs/skills.md) · [Advanced simulation](docs/advanced-simulation.md)
+
 | Skill | Scope |
 |---|---|
 | `zelio-core` | Project scoping, configuration and evidence |
@@ -28,10 +30,12 @@ python -m zelio validate examples/traffic-light/project.json
 python -m zelio simulate examples/traffic-light/project.json
 python -m zelio report examples/star-delta/engineering.json
 python -m zelio check-interlocks examples/forward-reverse/engineering.json
+python -m zelio list-hardware --extensions
+python -m zelio report examples/four-direction-traffic/engineering.json --section interlocks --format csv
 python -m unittest discover -s tests -v
 ```
 
-The original traffic simulation emits newline-delimited JSON. Version 2 emits structured diagnostics and scenario traces. Browse the [four example projects](examples/README.md), [CLI reference](docs/cli.md), [project schema](docs/project-schema.md), [architecture](docs/architecture.md) and [implementation report](docs/implementation-report.md).
+The original traffic simulation emits newline-delimited JSON. Version 2 emits structured diagnostics and scenario traces. Browse the [sixteen example projects](examples/README.md), [CLI reference](docs/cli.md), [project schema](docs/project-schema.md), [architecture](docs/architecture.md) and [implementation report](docs/implementation-report.md).
 
 ## Scope and license
 

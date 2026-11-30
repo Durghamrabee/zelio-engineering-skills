@@ -1,0 +1,116 @@
+{
+  "schema_version": 2,
+  "name": "Industrial ventilation control",
+  "hardware": {
+    "model": "SR2B121BD",
+    "communication": false,
+    "language": "FBD"
+  },
+  "requirements": [
+    "Use a hysteretic request and run-on on falling demand. Inhibit the modeled fan and alarm for invalid measurement."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "Master enable"
+    },
+    "sensor_ok": {
+      "address": "I2",
+      "label": "Air signal valid"
+    }
+  },
+  "analog_inputs": {
+    "air": {
+      "address": "IB",
+      "label": "Conditioned air-quality voltage"
+    }
+  },
+  "digital_outputs": {
+    "fan": {
+      "address": "Q1",
+      "label": "Ventilation fan command"
+    },
+    "alarm": {
+      "address": "Q2",
+      "label": "Ventilation sensor alarm"
+    }
+  },
+  "internal_relays": {},
+  "timers": {
+    "run_on": {
+      "address": "T1",
+      "mode": "C",
+      "presets_ms": [
+        2000
+      ],
+      "retain": false
+    }
+  },
+  "counters": {},
+  "networks": [],
+  "states": {
+    "idle": {
+      "outputs": []
+    },
+    "running": {
+      "outputs": [
+        "fan"
+      ]
+    },
+    "fault": {
+      "outputs": [
+        "alarm"
+      ]
+    }
+  },
+  "transitions": [
+    {"from":"idle","to":"running","when":{"sensor_ok":true,"fan_hold":true}},
+    {"from":"running","to":"idle","when":{"sensor_ok":true,"fan_hold":false}},
+    {"from":"idle","to":"fault","when":{"sensor_ok":false}},
+    {"from":"running","to":"fault","when":{"sensor_ok":false}}
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "idle",
+    "shutdown": "idle",
+    "recovery": "idle",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [
+      [
+        "fan",
+        "alarm"
+      ]
+    ],
+    "forbidden_transitions": [],
+    "notes": [
+      "The invalid-signal response is an example requirement only. Hazardous ventilation needs a separate risk-based design and proof of airflow."
+    ]
+  },
+  "scenarios": [
+    {"id":"off_delay","steps":[{"inputs":{"enable":true,"sensor_ok":true},"powered":true,"ms":0,"expect_state":"running","expect_outputs":["fan"],"analog_mv":{"air":6500}},{"inputs":{"enable":true,"sensor_ok":true},"powered":true,"ms":1999,"expect_state":"running","expect_outputs":["fan"],"analog_mv":{"air":5200}},{"inputs":{"enable":true,"sensor_ok":true},"powered":true,"ms":1,"expect_state":"idle","expect_outputs":[],"analog_mv":{"air":5200}}]},
+    {"id":"loss_of_power","steps":[{"inputs":{"enable":true,"sensor_ok":true},"powered":true,"ms":0,"expect_state":"running","expect_outputs":["fan"],"analog_mv":{"air":9000}},{"inputs":{"enable":true,"sensor_ok":true},"powered":false,"ms":0,"expect_state":"unpowered","expect_outputs":[]},{"inputs":{"enable":true,"sensor_ok":true},"powered":true,"ms":0,"expect_state":"idle","expect_outputs":[],"analog_mv":{"air":5200}}]}
+  ],
+  "bom": [
+    {"item":"SR2B121BD","quantity":1,"purpose":"Reference controller for the offline assignment"},
+    {"item":"Air signal valid","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Conditioned air-quality voltage","quantity":1,"purpose":"Conceptual conditioned signal source"},
+    {"item":"Ventilation fan command","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Ventilation sensor alarm","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Independent protection and interlock review","quantity":1,"purpose":"Engineering allowance. Ratings and suitability remain open."}
+  ],
+  "behavior": {
+    "comparators": {
+      "air_high": {
+        "input": "air",
+        "on_mv": 6500,
+        "off_mv": 5200
+      }
+    },
+    "timers": {
+      "fan_hold": {
+        "block": "run_on",
+        "command": "air_high"
+      }
+    }
+  }
+}

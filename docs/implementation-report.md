@@ -1,63 +1,46 @@
-# Engineering Validation Engine implementation report
+# Phase 3 implementation report
 
-Phase 2 targets v0.2.0 and starts from Phase 1 commit `ff4875a`. Development, simulation and tests ran locally on Windows with Python 3.11.9. No physical PLC was connected, and no native ZM2 file was generated.
+The Advanced Engineering Library extends v0.2.0 commit `a2c4ff4` and targets v0.3.0. The implementation, project testing and report generation ran locally. The repository's Python runtime still uses the standard library.
 
-## Phase 1 audit
+## Phase 2 audit and compatibility
 
-All six skills, the Python loader and model, and all 13 original tests were reviewed. The original tests are unchanged. The legacy project, loader API, traffic model API and default CLI output are still available.
+The audit reran all 39 tests before development and reviewed the hardware catalog, LD checks, state model, schema, CLI and sample projects. Phase 2 provided two base profiles, a structural LD subset, ideal-time state dwell, and an example-based assertion runner. It had no sampled analog or counter execution, separate input and output fault evidence, general reporting tables, or future native interface. Its FBD boundary was implicit. The existing v1/v2 project paths and CLI commands were kept. All Phase 2 tests and example JSON files are unchanged. Legacy traffic retains its text validation and 11-record NDJSON behavior.
 
-| Skill | Document check and audit result |
+The Phase 2 audit of the original six skills and its 92.2% baseline are available in the previous revision of this report at `a2c4ff4`.
+
+## Changes and evidence
+
+| Area | Implementation and verification |
 |---|---|
-| core | Model, extension and LD/FBD selection affect the editor's available functions. The v2 example adds explicit validation of the I/O schedule, LD declarations and state model. |
-| ladder | Confirmed five contact columns, the final action column and concurrent reset priority. Added the documented restriction on vertical links between lines 120 and 121. The engine's writer policy is intentionally narrower than native legacy compatibility. |
-| timers | Confirmed type A held-command timing, TT command and T contact. The guide's coil summary says RC for reset while the dedicated LD timer reset illustration and timing diagrams use RT. The skill follows RT and records the source of that interpretation. |
-| counters | Confirmed CC, RC, DC, TO/FROM reset and contact behavior, and the ordinary counter preset of 0–32,767. Fast Counter is a separate function outside this engine. |
-| hardware | Confirmed SR3B261BD base I1–IG and Q1–QA, including IB–IG shared analog terminals. The SR2B121BD terminal drawing identifies I1–I4 and IB–IE, with four relay outputs. |
-| debug | Confirmed offline Simulation and one-cycle refresh for transient observations. Monitoring and physical hardware were outside the test environment. |
+| Hardware catalog | Five verified bases, compact and modular, AC and DC, relay and transistor. Two digital expansion profiles, two SR3 communication profiles and EEPROM accessory evidence. Tested compatible allocations, address boundaries, cross-supply mismatches and language restrictions. [Source ledger](hardware-catalog.md) |
+| Offline behavior | Reused StateModel with held-input samples, timer events, hysteresis, counted pulses, digital/analog fault overrides and independent output observations. Tested exact boundaries, timer reset and release, counter saturation and retention, event precedence and conflict detection. [Model contract](advanced-simulation.md) |
+| Reports | Eight section types with JSON and Markdown, plus CSV for a single table. Default v2 output remains compatible. Verified every section is present and exercised CLI formatting, invalid selection and empty tables. [CLI](cli.md) |
+| Knowledge | Added FBD, analog, sequential, communications, troubleshooting and panel design skills. Each contains an offline workflow, example, limitations and official references. [Skills](skills.md) |
+| Advanced projects | Twelve design packages with I/O, functional and sequence specifications, logic worksheet, parameter and wiring notes, faults, interlocks, BOM and native verification checklists. All modeled scenarios pass. [Project library](../examples/README.md) |
+| Future MCP boundary | Reviewed upstream's three backends and isolated a typed offline request/evidence contract. Tested provenance and sample-time matching. No executable adapter, server invocation or binary generation. [Compatibility matrix](native-integration.md) |
 
-Phase 1 hardcoded the traffic state sequence and one hardware profile. Its JSON exposed only I/O remapping and whole-second timing. The worksheet and Python model were independent and lacked automated address, rung, writer, state-transition and interlock comparison checks. Tests confirmed ideal-time behavior and provided no native scan evidence. Phase 2 adds separate validators and a declarative behavioral simulator while preserving Phase 1.
-
-## Sources
-
-- [Schneider Programming Guide EIO0000002612.02](https://www.se.com/my/en/download/document/EIO0000002612/), especially LD network structure and rules (pp. 87–89), discrete I/O and relays (pp. 97–104), ordinary counters (pp. 107–111), timers (pp. 127–133), and Simulation Mode Toolbar.
-- [Schneider Applications Examples Guide EIO0000002600.01](https://www.se.com/us/en/download/document/EIO0000002600/), especially the offline example workflow (pp. 13–14) and the LD examples for I/O schedules, lighting and car park counting.
-- [Schneider Zelio catalog DIA3ED2111202EN](https://download.se.com/files?p_Doc_Ref=DIA3ED2111202EN), [SR2 terminal instruction sheet](https://download.se.com/files?p_Doc_Ref=1724026_01A55&p_File_Name=1724026_01A55-09.pdf&p_enDocType=Instruction+sheet), [SR2B121BD product data](https://shop.se.com/pro/ca/en/product/compact-smart-relay-zelio-logic-sr2-sr3-12-io-24v-dc-clock-display-4-relay-outputs/), [SR3B261BD product data](https://www.se.com/us/en/product/SR3B261BD/modular-smart-relay-zelio-logic-sr2-sr3-26-io-24v-dc-clock-display-10-relay-outputs/) and [Schneider shared-input FAQ](https://www.se.com/fr/fr/faqs/FA28613/).
-- [Agent Skills manifest specification](https://agentskills.io/specification).
-
-## Implemented and tested
+## Release checks
 
 | Check | Result |
-|---|---|
-| Unit suite | 39 passed, including all 13 Phase 1 tests and 26 new tests |
-| Example library | Four valid v2 projects, eight scenarios and 49 passing sampled assertions |
-| Skill manifests | All ten passed the repository's strict two-field manifest check |
-| CLI | All six commands exercised, including structured failures and legacy text and trace compatibility |
-| Python line coverage | 552 of 599 executable lines (92.2%) in `zelio/`, measured in-process using Python 3.11 `trace`. This excludes child process execution and does not measure branch or native LD coverage. |
+|---|---:|
+| Complete Python suite | 55 passed (39 preserved, 16 added) |
+| Original projects | 49 sampled assertions preserved across 8 scenarios |
+| Advanced projects | 96 sampled assertions passed across 24 scenarios |
+| All project assertions | 145 across 32 scenarios |
+| Skill manifests | 16 passed |
+| Python line coverage | 927 of 984 executable lines (94.2%) |
 
-Regression checks include shared and non-contiguous terminals, duplicate symbols and addresses, coil writer errors, 120/121 placement diagnostics, budget overruns, malformed timer and counter settings, conflicting state and direct-branch commands, missing independent exclusion evidence, unreachable states, overlapping guards, zero-time cycles, timer regressions and power recovery. A seeded 500-step comparison confirms v1/v2 behavioral agreement on the default traffic configuration across power and enable changes.
+Coverage uses the same in-process Python 3.11 `trace` executable-line methodology as Phase 2 for the `zelio/` tree. Child processes, branch coverage, LD/FBD execution and physical tests are outside that number.
 
-## Files and design decisions
+## Files and architectural decisions
 
-- `zelio/engineering/` adds the schema, structural checks, hardware and block validation, LD checks, state validation, simulation and shared diagnostics. `zelio/__main__.py` adds v2 CLI routing, and `zelio/__init__.py` records the release version.
-- `examples/traffic-light/engineering.json` extends the original example. `examples/{forward-reverse,star-delta,water-tank}/` adds three projects, their scenarios and I/O documentation.
-- `.agents/skills/` adds validation, wiring, documentation and testing and updates the six audited manifests.
-- `tests/test_engineering.py` adds regression tests. `tools/check_skills.py` validates all repo manifests.
-- `docs/architecture.md`, `docs/project-schema.md` and `docs/cli.md` describe the engine. Both READMEs and the changelog were updated.
+- `zelio/engineering/catalog.py`, `behavior.py`, `reports.py` and `native.py` add independent modules. The existing validators, simulation runner and CLI route the new options through the same pipeline. Optional fields extend the bundled v2 schema.
+- `examples/` adds twelve folders, each with `engineering.json` and a design README. LD designs use ordered networks. FBD designs use a conceptual block worksheet and retain the same behavioral state contract.
+- Six skill manifests live under `.agents/skills/`. `tools/check_skills.py` now includes all sixteen. `tests/test_advanced.py` holds the added tests.
+- Both READMEs, the changelog, schema, architecture and CLI documentation were updated. The catalog, behavioral contract, skills index and native compatibility matrix are new.
 
-The runtime uses the standard library. Diagnostics distinguish errors, warnings and native checks. Upper resource bounds come from documented profiles, and firmware-specific availability is left for editor verification. The behavioral simulator uses integer milliseconds and named state transitions. It does not execute LD, analog comparisons or counter coils.
+## Open engineering issues
 
-## Remaining evidence
+The hardware matrix covers specific configurations. Firmware allocation, electrical sizing, terminal commons, module combinations and native program placement require separate evidence. Static LD results depend on declared hazards and modeled branch relationships. FBD pin typing and compilation are outside the validator. Runtime block behavior is ideal and sample-based. Pulse retriggering, retained device states, exact native threshold behavior, scan ordering and transient output states require native comparison. The four-direction worksheet needs a page break before its parallel collision network.
 
-The four designs still require native ZelioSoft2 grid placement, configuration and per-scan trace comparison. Scan-sensitive concerns include internal relay update order, command races, consecutive timer behavior, power-cycle retention and output changes across intermediate states. The static interlock checker assesses declared pairs and directly comparable guard branches. It neither infers missing hazard declarations nor proves physical or certified interlocks. The Phase 1 [optional MCP repository](https://github.com/martinmangos/zeliosoft2-mcp) remains a documentation-only review and is outside the runtime and test suite.
-
-To repeat the release checks
-
-```text
-python -m unittest discover -s tests -v
-python tools/check_skills.py
-python -m zelio list-hardware
-python -m zelio report examples/traffic-light/engineering.json
-python -m zelio report examples/forward-reverse/engineering.json
-python -m zelio report examples/star-delta/engineering.json
-python -m zelio report examples/water-tank/engineering.json
-```
+The generator transfer design is conceptual and uses logical indications only. Actual loads, public roads, moving equipment and hazardous processes require independent protective design and hardware interlocks. No physical PLC, industrial equipment, native ZelioSoft2 session, MCP server or ZM2 file was used for this release.

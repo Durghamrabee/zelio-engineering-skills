@@ -1,0 +1,110 @@
+{
+  "schema_version": 2,
+  "name": "Generator transfer control concept",
+  "hardware": {
+    "model": "SR3B261BD",
+    "communication": false,
+    "language": "FBD"
+  },
+  "requirements": [
+    "Model exclusive source selections with a neutral dwell. Prefer utility when both availability tokens are present."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "Master enable"
+    },
+    "utility_ok": {
+      "address": "I2",
+      "label": "Utility availability token"
+    },
+    "alternate_ok": {
+      "address": "I3",
+      "label": "Alternate availability token"
+    }
+  },
+  "analog_inputs": {},
+  "digital_outputs": {
+    "utility": {
+      "address": "Q1",
+      "label": "Utility selection indication"
+    },
+    "alternate": {
+      "address": "Q2",
+      "label": "Alternate selection indication"
+    }
+  },
+  "internal_relays": {},
+  "timers": {
+    "selection_delay": {
+      "address": "T1",
+      "mode": "A",
+      "presets_ms": [
+        1000
+      ],
+      "retain": false
+    }
+  },
+  "counters": {},
+  "networks": [],
+  "states": {
+    "neutral": {
+      "outputs": []
+    },
+    "utility_selected": {
+      "outputs": [
+        "utility"
+      ]
+    },
+    "alternate_selected": {
+      "outputs": [
+        "alternate"
+      ]
+    }
+  },
+  "transitions": [
+    {"from":"neutral","to":"utility_selected","when":{"utility_ok":true},"timer":"selection_delay"},
+    {"from":"neutral","to":"alternate_selected","when":{"utility_ok":false,"alternate_ok":true},"timer":"selection_delay"},
+    {"from":"utility_selected","to":"neutral","when":{"utility_ok":false}},
+    {"from":"alternate_selected","to":"neutral","when":{"utility_ok":true}},
+    {"from":"alternate_selected","to":"neutral","when":{"utility_ok":false,"alternate_ok":false}}
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "neutral",
+    "shutdown": "neutral",
+    "recovery": "neutral",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [
+      [
+        "utility",
+        "alternate"
+      ]
+    ],
+    "forbidden_transitions": [
+      [
+        "utility_selected",
+        "alternate_selected"
+      ],
+      [
+        "alternate_selected",
+        "utility_selected"
+      ]
+    ],
+    "notes": [
+      "Conceptual offline model only. The outputs are selection indications. No generator start, switching equipment, electrical implementation or mains connection is specified."
+    ]
+  },
+  "scenarios": [
+    {"id":"neutral_transfer","steps":[{"inputs":{"enable":true,"utility_ok":true,"alternate_ok":true},"powered":true,"ms":1000,"expect_state":"utility_selected","expect_outputs":["utility"]},{"inputs":{"enable":true,"alternate_ok":true},"powered":true,"ms":999,"expect_state":"neutral","expect_outputs":[]},{"inputs":{"enable":true,"alternate_ok":true},"powered":true,"ms":1,"expect_state":"alternate_selected","expect_outputs":["alternate"]},{"inputs":{"enable":true,"utility_ok":true,"alternate_ok":true},"powered":true,"ms":0,"expect_state":"neutral","expect_outputs":[]}]},
+    {"id":"observed_conflict","steps":[{"inputs":{"enable":true,"alternate_ok":true},"powered":true,"ms":1000,"expect_state":"alternate_selected","expect_outputs":["alternate"],"faults":{"outputs":{"utility":true}},"expect_observed":["utility","alternate"],"expect_conflicts":[["utility","alternate"]]},{"inputs":{"enable":true},"powered":false,"ms":0,"expect_state":"unpowered","expect_outputs":[]},{"inputs":{"enable":true,"alternate_ok":true},"powered":true,"ms":0,"expect_state":"neutral","expect_outputs":[]}]}
+  ],
+  "bom": [
+    {"item":"SR3B261BD","quantity":1,"purpose":"Reference controller for the offline assignment"},
+    {"item":"Utility availability token","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Alternate availability token","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Utility selection indication","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Alternate selection indication","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Independent protection and interlock review","quantity":1,"purpose":"Engineering allowance. Ratings and suitability remain open."}
+  ]
+}

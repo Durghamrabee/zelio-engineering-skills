@@ -1,0 +1,239 @@
+{
+  "schema_version": 2,
+  "name": "Conveyor belt sequencing",
+  "hardware": {
+    "model": "SR3B262BD",
+    "communication": false
+  },
+  "requirements": [
+    "Start downstream before upstream, then clear downstream after an ordinary stop. An unhealthy signal overrides process delays."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "Master enable"
+    },
+    "demand": {
+      "address": "I2",
+      "label": "Run request"
+    },
+    "healthy": {
+      "address": "I3",
+      "label": "Line permissive"
+    }
+  },
+  "analog_inputs": {},
+  "digital_outputs": {
+    "downstream": {
+      "address": "Q1",
+      "label": "Downstream conveyor command"
+    },
+    "upstream": {
+      "address": "Q2",
+      "label": "Upstream conveyor command"
+    },
+    "alarm": {
+      "address": "Q3",
+      "label": "Line trip indication"
+    }
+  },
+  "internal_relays": {
+    "phase_idle": {
+      "address": "M1",
+      "retain": false
+    },
+    "phase_priming": {
+      "address": "M2",
+      "retain": false
+    },
+    "phase_running": {
+      "address": "M3",
+      "retain": false
+    },
+    "phase_purge": {
+      "address": "M4",
+      "retain": false
+    },
+    "phase_fault": {
+      "address": "M5",
+      "retain": false
+    },
+    "any_phase": {
+      "address": "M6",
+      "retain": false
+    },
+    "bad_phase": {
+      "address": "M7",
+      "retain": false
+    },
+    "edge_1": {
+      "address": "M8",
+      "retain": false
+    },
+    "edge_2": {
+      "address": "M9",
+      "retain": false
+    },
+    "edge_3": {
+      "address": "MA",
+      "retain": false
+    },
+    "edge_4": {
+      "address": "MB",
+      "retain": false
+    },
+    "edge_5": {
+      "address": "MC",
+      "retain": false
+    },
+    "edge_6": {
+      "address": "MD",
+      "retain": false
+    },
+    "edge_7": {
+      "address": "ME",
+      "retain": false
+    },
+    "edge_8": {
+      "address": "MF",
+      "retain": false
+    },
+    "edge_9": {
+      "address": "MG",
+      "retain": false
+    },
+    "want_downstream": {
+      "address": "MH",
+      "retain": false
+    },
+    "want_upstream": {
+      "address": "MJ",
+      "retain": false
+    },
+    "want_alarm": {
+      "address": "MK",
+      "retain": false
+    }
+  },
+  "timers": {
+    "prime": {
+      "address": "T1",
+      "mode": "A",
+      "presets_ms": [
+        1200
+      ],
+      "retain": false
+    },
+    "purge_delay": {
+      "address": "T2",
+      "mode": "A",
+      "presets_ms": [
+        1500
+      ],
+      "retain": false
+    }
+  },
+  "counters": {},
+  "networks": [
+    {"id":"tt_prime","branches":[[{"signal":"enable","nc":false},{"signal":"phase_priming","nc":false}]],"coil":{"target":"prime","action":"timer_command"}},
+    {"id":"tt_purge_delay","branches":[[{"signal":"enable","nc":false},{"signal":"phase_purge","nc":false}]],"coil":{"target":"purge_delay","action":"timer_command"}},
+    {"id":"edge_1","branches":[[{"signal":"enable","nc":false},{"signal":"phase_idle","nc":false},{"signal":"demand","nc":false},{"signal":"healthy","nc":false}]],"coil":{"target":"edge_1","action":"direct"}},
+    {"id":"edge_2","branches":[[{"signal":"enable","nc":false},{"signal":"phase_priming","nc":false},{"signal":"demand","nc":false},{"signal":"healthy","nc":false},{"signal":"prime","nc":false}]],"coil":{"target":"edge_2","action":"direct"}},
+    {"id":"edge_3","branches":[[{"signal":"enable","nc":false},{"signal":"phase_priming","nc":false},{"signal":"demand","nc":true},{"signal":"healthy","nc":false}]],"coil":{"target":"edge_3","action":"direct"}},
+    {"id":"edge_4","branches":[[{"signal":"enable","nc":false},{"signal":"phase_running","nc":false},{"signal":"demand","nc":true},{"signal":"healthy","nc":false}]],"coil":{"target":"edge_4","action":"direct"}},
+    {"id":"edge_5","branches":[[{"signal":"enable","nc":false},{"signal":"phase_purge","nc":false},{"signal":"healthy","nc":false},{"signal":"purge_delay","nc":false}]],"coil":{"target":"edge_5","action":"direct"}},
+    {"id":"edge_6","branches":[[{"signal":"enable","nc":false},{"signal":"phase_idle","nc":false},{"signal":"healthy","nc":true}]],"coil":{"target":"edge_6","action":"direct"}},
+    {"id":"edge_7","branches":[[{"signal":"enable","nc":false},{"signal":"phase_priming","nc":false},{"signal":"healthy","nc":true}]],"coil":{"target":"edge_7","action":"direct"}},
+    {"id":"edge_8","branches":[[{"signal":"enable","nc":false},{"signal":"phase_running","nc":false},{"signal":"healthy","nc":true}]],"coil":{"target":"edge_8","action":"direct"}},
+    {"id":"edge_9","branches":[[{"signal":"enable","nc":false},{"signal":"phase_purge","nc":false},{"signal":"healthy","nc":true}]],"coil":{"target":"edge_9","action":"direct"}},
+    {"id":"any_phase","branches":[[{"signal":"phase_idle","nc":false}],[{"signal":"phase_priming","nc":false}],[{"signal":"phase_running","nc":false}],[{"signal":"phase_purge","nc":false}],[{"signal":"phase_fault","nc":false}]],"coil":{"target":"any_phase","action":"direct"}},
+    {"id":"set_idle","branches":[[{"signal":"edge_5","nc":false}],[{"signal":"enable","nc":false},{"signal":"any_phase","nc":true}]],"coil":{"target":"phase_idle","action":"set"}},
+    {"id":"reset_idle","branches":[[{"signal":"enable","nc":true}],[{"signal":"edge_1","nc":false}],[{"signal":"edge_6","nc":false}]],"coil":{"target":"phase_idle","action":"reset"}},
+    {"id":"set_priming","branches":[[{"signal":"edge_1","nc":false}]],"coil":{"target":"phase_priming","action":"set"}},
+    {"id":"reset_priming","branches":[[{"signal":"enable","nc":true}],[{"signal":"edge_2","nc":false}],[{"signal":"edge_3","nc":false}],[{"signal":"edge_7","nc":false}]],"coil":{"target":"phase_priming","action":"reset"}},
+    {"id":"set_running","branches":[[{"signal":"edge_2","nc":false}]],"coil":{"target":"phase_running","action":"set"}},
+    {"id":"reset_running","branches":[[{"signal":"enable","nc":true}],[{"signal":"edge_4","nc":false}],[{"signal":"edge_8","nc":false}]],"coil":{"target":"phase_running","action":"reset"}},
+    {"id":"set_purge","branches":[[{"signal":"edge_3","nc":false}],[{"signal":"edge_4","nc":false}]],"coil":{"target":"phase_purge","action":"set"}},
+    {"id":"reset_purge","branches":[[{"signal":"enable","nc":true}],[{"signal":"edge_5","nc":false}],[{"signal":"edge_9","nc":false}]],"coil":{"target":"phase_purge","action":"reset"}},
+    {"id":"set_fault","branches":[[{"signal":"edge_6","nc":false}],[{"signal":"edge_7","nc":false}],[{"signal":"edge_8","nc":false}],[{"signal":"edge_9","nc":false}]],"coil":{"target":"phase_fault","action":"set"}},
+    {"id":"reset_fault","branches":[[{"signal":"enable","nc":true}]],"coil":{"target":"phase_fault","action":"reset"}},
+    {"id":"bad_phase","branches":[[{"signal":"phase_idle","nc":false},{"signal":"phase_priming","nc":false}],[{"signal":"phase_idle","nc":false},{"signal":"phase_running","nc":false}],[{"signal":"phase_idle","nc":false},{"signal":"phase_purge","nc":false}],[{"signal":"phase_idle","nc":false},{"signal":"phase_fault","nc":false}],[{"signal":"phase_priming","nc":false},{"signal":"phase_running","nc":false}],[{"signal":"phase_priming","nc":false},{"signal":"phase_purge","nc":false}],[{"signal":"phase_priming","nc":false},{"signal":"phase_fault","nc":false}],[{"signal":"phase_running","nc":false},{"signal":"phase_purge","nc":false}],[{"signal":"phase_running","nc":false},{"signal":"phase_fault","nc":false}],[{"signal":"phase_purge","nc":false},{"signal":"phase_fault","nc":false}]],"coil":{"target":"bad_phase","action":"direct"}},
+    {"id":"want_downstream","branches":[[{"signal":"enable","nc":false},{"signal":"bad_phase","nc":true},{"signal":"phase_priming","nc":false}],[{"signal":"enable","nc":false},{"signal":"bad_phase","nc":true},{"signal":"phase_running","nc":false}],[{"signal":"enable","nc":false},{"signal":"bad_phase","nc":true},{"signal":"phase_purge","nc":false}]],"coil":{"target":"want_downstream","action":"direct"}},
+    {"id":"want_upstream","branches":[[{"signal":"enable","nc":false},{"signal":"bad_phase","nc":true},{"signal":"phase_running","nc":false}]],"coil":{"target":"want_upstream","action":"direct"}},
+    {"id":"want_alarm","branches":[[{"signal":"enable","nc":false},{"signal":"bad_phase","nc":true},{"signal":"phase_fault","nc":false}]],"coil":{"target":"want_alarm","action":"direct"}},
+    {"id":"out_downstream","branches":[[{"signal":"want_downstream","nc":false},{"signal":"want_alarm","nc":true}]],"coil":{"target":"downstream","action":"direct"}},
+    {"id":"out_upstream","branches":[[{"signal":"want_upstream","nc":false},{"signal":"want_alarm","nc":true}]],"coil":{"target":"upstream","action":"direct"}},
+    {"id":"out_alarm","branches":[[{"signal":"want_alarm","nc":false},{"signal":"want_downstream","nc":true},{"signal":"want_upstream","nc":true}]],"coil":{"target":"alarm","action":"direct"}}
+  ],
+  "states": {
+    "idle": {
+      "outputs": []
+    },
+    "priming": {
+      "outputs": [
+        "downstream"
+      ]
+    },
+    "running": {
+      "outputs": [
+        "downstream",
+        "upstream"
+      ]
+    },
+    "purge": {
+      "outputs": [
+        "downstream"
+      ]
+    },
+    "fault": {
+      "outputs": [
+        "alarm"
+      ]
+    }
+  },
+  "transitions": [
+    {"from":"idle","to":"priming","when":{"demand":true,"healthy":true}},
+    {"from":"priming","to":"running","when":{"demand":true,"healthy":true},"timer":"prime"},
+    {"from":"priming","to":"purge","when":{"demand":false,"healthy":true}},
+    {"from":"running","to":"purge","when":{"demand":false,"healthy":true}},
+    {"from":"purge","to":"idle","when":{"healthy":true},"timer":"purge_delay"},
+    {"from":"idle","to":"fault","when":{"healthy":false}},
+    {"from":"priming","to":"fault","when":{"healthy":false}},
+    {"from":"running","to":"fault","when":{"healthy":false}},
+    {"from":"purge","to":"fault","when":{"healthy":false}}
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "idle",
+    "shutdown": "idle",
+    "recovery": "idle",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [
+      [
+        "downstream",
+        "alarm"
+      ],
+      [
+        "upstream",
+        "alarm"
+      ]
+    ],
+    "forbidden_transitions": [],
+    "notes": [
+      "This is process sequencing. Guards, emergency stops and hazardous-energy isolation require independent equipment."
+    ]
+  },
+  "scenarios": [
+    {"id":"start_and_purge","steps":[{"inputs":{"enable":true,"healthy":true,"demand":true},"powered":true,"ms":1199,"expect_state":"priming","expect_outputs":["downstream"]},{"inputs":{"enable":true,"healthy":true,"demand":true},"powered":true,"ms":1,"expect_state":"running","expect_outputs":["downstream","upstream"]},{"inputs":{"enable":true,"healthy":true},"powered":true,"ms":1499,"expect_state":"purge","expect_outputs":["downstream"]},{"inputs":{"enable":true,"healthy":true},"powered":true,"ms":1,"expect_state":"idle","expect_outputs":[]}]},
+    {"id":"trip","steps":[{"inputs":{"enable":true,"healthy":true,"demand":true},"powered":true,"ms":1200,"expect_state":"running","expect_outputs":["downstream","upstream"]},{"inputs":{"enable":true,"demand":true},"powered":true,"ms":0,"expect_state":"fault","expect_outputs":["alarm"]},{"inputs":{},"powered":true,"ms":0,"expect_state":"idle","expect_outputs":[]}]}
+  ],
+  "bom": [
+    {"item":"SR3B262BD","quantity":1,"purpose":"Reference controller for the offline assignment"},
+    {"item":"Run request","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Line permissive","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Downstream conveyor command","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Upstream conveyor command","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Line trip indication","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Independent protection and interlock review","quantity":1,"purpose":"Engineering allowance. Ratings and suitability remain open."}
+  ]
+}

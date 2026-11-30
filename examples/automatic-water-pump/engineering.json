@@ -1,0 +1,152 @@
+{
+  "schema_version": 2,
+  "name": "Automatic water pump control",
+  "hardware": {
+    "model": "SR2B121BD",
+    "communication": false
+  },
+  "requirements": [
+    "Start on demand with source permissive. Drop pump and latch alarm when source permission is lost."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "Master enable"
+    },
+    "demand": {
+      "address": "I2",
+      "label": "Pressure demand"
+    },
+    "source_ok": {
+      "address": "I3",
+      "label": "Source permissive"
+    }
+  },
+  "analog_inputs": {},
+  "digital_outputs": {
+    "pump": {
+      "address": "Q1",
+      "label": "Pump command"
+    },
+    "alarm": {
+      "address": "Q2",
+      "label": "Dry-source alarm"
+    }
+  },
+  "internal_relays": {
+    "phase_idle": {
+      "address": "M1",
+      "retain": false
+    },
+    "phase_running": {
+      "address": "M2",
+      "retain": false
+    },
+    "phase_fault": {
+      "address": "M3",
+      "retain": false
+    },
+    "any_phase": {
+      "address": "M4",
+      "retain": false
+    },
+    "bad_phase": {
+      "address": "M5",
+      "retain": false
+    },
+    "edge_1": {
+      "address": "M6",
+      "retain": false
+    },
+    "edge_2": {
+      "address": "M7",
+      "retain": false
+    },
+    "edge_3": {
+      "address": "M8",
+      "retain": false
+    },
+    "edge_4": {
+      "address": "M9",
+      "retain": false
+    },
+    "want_pump": {
+      "address": "MA",
+      "retain": false
+    },
+    "want_alarm": {
+      "address": "MB",
+      "retain": false
+    }
+  },
+  "timers": {},
+  "counters": {},
+  "networks": [
+    {"id":"edge_1","branches":[[{"signal":"enable","nc":false},{"signal":"phase_idle","nc":false},{"signal":"demand","nc":false},{"signal":"source_ok","nc":false}]],"coil":{"target":"edge_1","action":"direct"}},
+    {"id":"edge_2","branches":[[{"signal":"enable","nc":false},{"signal":"phase_idle","nc":false},{"signal":"demand","nc":false},{"signal":"source_ok","nc":true}]],"coil":{"target":"edge_2","action":"direct"}},
+    {"id":"edge_3","branches":[[{"signal":"enable","nc":false},{"signal":"phase_running","nc":false},{"signal":"source_ok","nc":true}]],"coil":{"target":"edge_3","action":"direct"}},
+    {"id":"edge_4","branches":[[{"signal":"enable","nc":false},{"signal":"phase_running","nc":false},{"signal":"source_ok","nc":false},{"signal":"demand","nc":true}]],"coil":{"target":"edge_4","action":"direct"}},
+    {"id":"any_phase","branches":[[{"signal":"phase_idle","nc":false}],[{"signal":"phase_running","nc":false}],[{"signal":"phase_fault","nc":false}]],"coil":{"target":"any_phase","action":"direct"}},
+    {"id":"set_idle","branches":[[{"signal":"edge_4","nc":false}],[{"signal":"enable","nc":false},{"signal":"any_phase","nc":true}]],"coil":{"target":"phase_idle","action":"set"}},
+    {"id":"reset_idle","branches":[[{"signal":"enable","nc":true}],[{"signal":"edge_1","nc":false}],[{"signal":"edge_2","nc":false}]],"coil":{"target":"phase_idle","action":"reset"}},
+    {"id":"set_running","branches":[[{"signal":"edge_1","nc":false}]],"coil":{"target":"phase_running","action":"set"}},
+    {"id":"reset_running","branches":[[{"signal":"enable","nc":true}],[{"signal":"edge_3","nc":false}],[{"signal":"edge_4","nc":false}]],"coil":{"target":"phase_running","action":"reset"}},
+    {"id":"set_fault","branches":[[{"signal":"edge_2","nc":false}],[{"signal":"edge_3","nc":false}]],"coil":{"target":"phase_fault","action":"set"}},
+    {"id":"reset_fault","branches":[[{"signal":"enable","nc":true}]],"coil":{"target":"phase_fault","action":"reset"}},
+    {"id":"bad_phase","branches":[[{"signal":"phase_idle","nc":false},{"signal":"phase_running","nc":false}],[{"signal":"phase_idle","nc":false},{"signal":"phase_fault","nc":false}],[{"signal":"phase_running","nc":false},{"signal":"phase_fault","nc":false}]],"coil":{"target":"bad_phase","action":"direct"}},
+    {"id":"want_pump","branches":[[{"signal":"enable","nc":false},{"signal":"bad_phase","nc":true},{"signal":"phase_running","nc":false}]],"coil":{"target":"want_pump","action":"direct"}},
+    {"id":"want_alarm","branches":[[{"signal":"enable","nc":false},{"signal":"bad_phase","nc":true},{"signal":"phase_fault","nc":false}]],"coil":{"target":"want_alarm","action":"direct"}},
+    {"id":"out_pump","branches":[[{"signal":"want_pump","nc":false},{"signal":"want_alarm","nc":true}]],"coil":{"target":"pump","action":"direct"}},
+    {"id":"out_alarm","branches":[[{"signal":"want_alarm","nc":false},{"signal":"want_pump","nc":true}]],"coil":{"target":"alarm","action":"direct"}}
+  ],
+  "states": {
+    "idle": {
+      "outputs": []
+    },
+    "running": {
+      "outputs": [
+        "pump"
+      ]
+    },
+    "fault": {
+      "outputs": [
+        "alarm"
+      ]
+    }
+  },
+  "transitions": [
+    {"from":"idle","to":"running","when":{"demand":true,"source_ok":true}},
+    {"from":"idle","to":"fault","when":{"demand":true,"source_ok":false}},
+    {"from":"running","to":"fault","when":{"source_ok":false}},
+    {"from":"running","to":"idle","when":{"source_ok":true,"demand":false}}
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "idle",
+    "shutdown": "idle",
+    "recovery": "idle",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [
+      [
+        "pump",
+        "alarm"
+      ]
+    ],
+    "forbidden_transitions": [],
+    "notes": [
+      "Dry-run and motor protection need independent devices. On power return, a valid held demand may start the model."
+    ]
+  },
+  "scenarios": [
+    {"id":"demand","steps":[{"inputs":{"enable":true,"demand":true,"source_ok":true},"powered":true,"ms":0,"expect_state":"running","expect_outputs":["pump"]},{"inputs":{"enable":true,"source_ok":true},"powered":true,"ms":0,"expect_state":"idle","expect_outputs":[]}]},
+    {"id":"dry_source","steps":[{"inputs":{"enable":true,"demand":true,"source_ok":true},"powered":true,"ms":0,"expect_state":"running","expect_outputs":["pump"]},{"inputs":{"enable":true,"demand":true,"source_ok":true},"powered":true,"ms":0,"expect_state":"fault","expect_outputs":["alarm"],"faults":{"digital":{"source_ok":false}}},{"inputs":{"enable":true,"demand":true,"source_ok":true},"powered":true,"ms":0,"expect_state":"fault","expect_outputs":["alarm"]},{"inputs":{},"powered":true,"ms":0,"expect_state":"idle","expect_outputs":[]}]}
+  ],
+  "bom": [
+    {"item":"SR2B121BD","quantity":1,"purpose":"Reference controller for the offline assignment"},
+    {"item":"Pressure demand","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Source permissive","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Pump command","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Dry-source alarm","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Independent protection and interlock review","quantity":1,"purpose":"Engineering allowance. Ratings and suitability remain open."}
+  ]
+}

@@ -1,0 +1,215 @@
+{
+  "schema_version": 2,
+  "name": "Duplex pump alternation",
+  "hardware": {
+    "model": "SR2B121BD",
+    "communication": false
+  },
+  "requirements": [
+    "Alternate lead after a completed demand. An unhealthy signal stops either pump and latches alarm without automatic failover."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "Master enable"
+    },
+    "demand": {
+      "address": "I2",
+      "label": "Common demand"
+    },
+    "healthy": {
+      "address": "I3",
+      "label": "Common equipment permissive"
+    }
+  },
+  "analog_inputs": {},
+  "digital_outputs": {
+    "pump_a": {
+      "address": "Q1",
+      "label": "Pump A command"
+    },
+    "pump_b": {
+      "address": "Q2",
+      "label": "Pump B command"
+    },
+    "alarm": {
+      "address": "Q3",
+      "label": "Common fault alarm"
+    }
+  },
+  "internal_relays": {
+    "phase_lead_a": {
+      "address": "M1",
+      "retain": false
+    },
+    "phase_a_running": {
+      "address": "M2",
+      "retain": false
+    },
+    "phase_lead_b": {
+      "address": "M3",
+      "retain": false
+    },
+    "phase_b_running": {
+      "address": "M4",
+      "retain": false
+    },
+    "phase_fault": {
+      "address": "M5",
+      "retain": false
+    },
+    "any_phase": {
+      "address": "M6",
+      "retain": false
+    },
+    "bad_phase": {
+      "address": "M7",
+      "retain": false
+    },
+    "edge_1": {
+      "address": "M8",
+      "retain": false
+    },
+    "edge_2": {
+      "address": "M9",
+      "retain": false
+    },
+    "edge_3": {
+      "address": "MA",
+      "retain": false
+    },
+    "edge_4": {
+      "address": "MB",
+      "retain": false
+    },
+    "edge_5": {
+      "address": "MC",
+      "retain": false
+    },
+    "edge_6": {
+      "address": "MD",
+      "retain": false
+    },
+    "edge_7": {
+      "address": "ME",
+      "retain": false
+    },
+    "edge_8": {
+      "address": "MF",
+      "retain": false
+    },
+    "want_pump_a": {
+      "address": "MG",
+      "retain": false
+    },
+    "want_pump_b": {
+      "address": "MH",
+      "retain": false
+    },
+    "want_alarm": {
+      "address": "MJ",
+      "retain": false
+    }
+  },
+  "timers": {},
+  "counters": {},
+  "networks": [
+    {"id":"edge_1","branches":[[{"signal":"enable","nc":false},{"signal":"phase_lead_a","nc":false},{"signal":"demand","nc":false},{"signal":"healthy","nc":false}]],"coil":{"target":"edge_1","action":"direct"}},
+    {"id":"edge_2","branches":[[{"signal":"enable","nc":false},{"signal":"phase_lead_b","nc":false},{"signal":"demand","nc":false},{"signal":"healthy","nc":false}]],"coil":{"target":"edge_2","action":"direct"}},
+    {"id":"edge_3","branches":[[{"signal":"enable","nc":false},{"signal":"phase_lead_a","nc":false},{"signal":"healthy","nc":true}]],"coil":{"target":"edge_3","action":"direct"}},
+    {"id":"edge_4","branches":[[{"signal":"enable","nc":false},{"signal":"phase_lead_b","nc":false},{"signal":"healthy","nc":true}]],"coil":{"target":"edge_4","action":"direct"}},
+    {"id":"edge_5","branches":[[{"signal":"enable","nc":false},{"signal":"phase_a_running","nc":false},{"signal":"demand","nc":true},{"signal":"healthy","nc":false}]],"coil":{"target":"edge_5","action":"direct"}},
+    {"id":"edge_6","branches":[[{"signal":"enable","nc":false},{"signal":"phase_b_running","nc":false},{"signal":"demand","nc":true},{"signal":"healthy","nc":false}]],"coil":{"target":"edge_6","action":"direct"}},
+    {"id":"edge_7","branches":[[{"signal":"enable","nc":false},{"signal":"phase_a_running","nc":false},{"signal":"healthy","nc":true}]],"coil":{"target":"edge_7","action":"direct"}},
+    {"id":"edge_8","branches":[[{"signal":"enable","nc":false},{"signal":"phase_b_running","nc":false},{"signal":"healthy","nc":true}]],"coil":{"target":"edge_8","action":"direct"}},
+    {"id":"any_phase","branches":[[{"signal":"phase_lead_a","nc":false}],[{"signal":"phase_a_running","nc":false}],[{"signal":"phase_lead_b","nc":false}],[{"signal":"phase_b_running","nc":false}],[{"signal":"phase_fault","nc":false}]],"coil":{"target":"any_phase","action":"direct"}},
+    {"id":"set_lead_a","branches":[[{"signal":"edge_6","nc":false}],[{"signal":"enable","nc":false},{"signal":"any_phase","nc":true}]],"coil":{"target":"phase_lead_a","action":"set"}},
+    {"id":"reset_lead_a","branches":[[{"signal":"enable","nc":true}],[{"signal":"edge_1","nc":false}],[{"signal":"edge_3","nc":false}]],"coil":{"target":"phase_lead_a","action":"reset"}},
+    {"id":"set_a_running","branches":[[{"signal":"edge_1","nc":false}]],"coil":{"target":"phase_a_running","action":"set"}},
+    {"id":"reset_a_running","branches":[[{"signal":"enable","nc":true}],[{"signal":"edge_5","nc":false}],[{"signal":"edge_7","nc":false}]],"coil":{"target":"phase_a_running","action":"reset"}},
+    {"id":"set_lead_b","branches":[[{"signal":"edge_5","nc":false}]],"coil":{"target":"phase_lead_b","action":"set"}},
+    {"id":"reset_lead_b","branches":[[{"signal":"enable","nc":true}],[{"signal":"edge_2","nc":false}],[{"signal":"edge_4","nc":false}]],"coil":{"target":"phase_lead_b","action":"reset"}},
+    {"id":"set_b_running","branches":[[{"signal":"edge_2","nc":false}]],"coil":{"target":"phase_b_running","action":"set"}},
+    {"id":"reset_b_running","branches":[[{"signal":"enable","nc":true}],[{"signal":"edge_6","nc":false}],[{"signal":"edge_8","nc":false}]],"coil":{"target":"phase_b_running","action":"reset"}},
+    {"id":"set_fault","branches":[[{"signal":"edge_3","nc":false}],[{"signal":"edge_4","nc":false}],[{"signal":"edge_7","nc":false}],[{"signal":"edge_8","nc":false}]],"coil":{"target":"phase_fault","action":"set"}},
+    {"id":"reset_fault","branches":[[{"signal":"enable","nc":true}]],"coil":{"target":"phase_fault","action":"reset"}},
+    {"id":"bad_phase","branches":[[{"signal":"phase_lead_a","nc":false},{"signal":"phase_a_running","nc":false}],[{"signal":"phase_lead_a","nc":false},{"signal":"phase_lead_b","nc":false}],[{"signal":"phase_lead_a","nc":false},{"signal":"phase_b_running","nc":false}],[{"signal":"phase_lead_a","nc":false},{"signal":"phase_fault","nc":false}],[{"signal":"phase_a_running","nc":false},{"signal":"phase_lead_b","nc":false}],[{"signal":"phase_a_running","nc":false},{"signal":"phase_b_running","nc":false}],[{"signal":"phase_a_running","nc":false},{"signal":"phase_fault","nc":false}],[{"signal":"phase_lead_b","nc":false},{"signal":"phase_b_running","nc":false}],[{"signal":"phase_lead_b","nc":false},{"signal":"phase_fault","nc":false}],[{"signal":"phase_b_running","nc":false},{"signal":"phase_fault","nc":false}]],"coil":{"target":"bad_phase","action":"direct"}},
+    {"id":"want_pump_a","branches":[[{"signal":"enable","nc":false},{"signal":"bad_phase","nc":true},{"signal":"phase_a_running","nc":false}]],"coil":{"target":"want_pump_a","action":"direct"}},
+    {"id":"want_pump_b","branches":[[{"signal":"enable","nc":false},{"signal":"bad_phase","nc":true},{"signal":"phase_b_running","nc":false}]],"coil":{"target":"want_pump_b","action":"direct"}},
+    {"id":"want_alarm","branches":[[{"signal":"enable","nc":false},{"signal":"bad_phase","nc":true},{"signal":"phase_fault","nc":false}]],"coil":{"target":"want_alarm","action":"direct"}},
+    {"id":"out_pump_a","branches":[[{"signal":"want_pump_a","nc":false},{"signal":"want_pump_b","nc":true},{"signal":"want_alarm","nc":true}]],"coil":{"target":"pump_a","action":"direct"}},
+    {"id":"out_pump_b","branches":[[{"signal":"want_pump_b","nc":false},{"signal":"want_pump_a","nc":true},{"signal":"want_alarm","nc":true}]],"coil":{"target":"pump_b","action":"direct"}},
+    {"id":"out_alarm","branches":[[{"signal":"want_alarm","nc":false},{"signal":"want_pump_a","nc":true},{"signal":"want_pump_b","nc":true}]],"coil":{"target":"alarm","action":"direct"}}
+  ],
+  "states": {
+    "lead_a": {
+      "outputs": []
+    },
+    "a_running": {
+      "outputs": [
+        "pump_a"
+      ]
+    },
+    "lead_b": {
+      "outputs": []
+    },
+    "b_running": {
+      "outputs": [
+        "pump_b"
+      ]
+    },
+    "fault": {
+      "outputs": [
+        "alarm"
+      ]
+    }
+  },
+  "transitions": [
+    {"from":"lead_a","to":"a_running","when":{"demand":true,"healthy":true}},
+    {"from":"lead_b","to":"b_running","when":{"demand":true,"healthy":true}},
+    {"from":"lead_a","to":"fault","when":{"healthy":false}},
+    {"from":"lead_b","to":"fault","when":{"healthy":false}},
+    {"from":"a_running","to":"lead_b","when":{"demand":false,"healthy":true}},
+    {"from":"b_running","to":"lead_a","when":{"demand":false,"healthy":true}},
+    {"from":"a_running","to":"fault","when":{"healthy":false}},
+    {"from":"b_running","to":"fault","when":{"healthy":false}}
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "lead_a",
+    "shutdown": "lead_a",
+    "recovery": "lead_a",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [
+      [
+        "pump_a",
+        "pump_b"
+      ],
+      [
+        "pump_a",
+        "alarm"
+      ],
+      [
+        "pump_b",
+        "alarm"
+      ]
+    ],
+    "forbidden_transitions": [],
+    "notes": [
+      "Lead A is restored on disable and simulated loss of power. Independent overload and dry-run protection are required."
+    ]
+  },
+  "scenarios": [
+    {"id":"alternate","steps":[{"inputs":{"enable":true,"healthy":true,"demand":true},"powered":true,"ms":0,"expect_state":"a_running","expect_outputs":["pump_a"]},{"inputs":{"enable":true,"healthy":true},"powered":true,"ms":0,"expect_state":"lead_b","expect_outputs":[]},{"inputs":{"enable":true,"healthy":true,"demand":true},"powered":true,"ms":0,"expect_state":"b_running","expect_outputs":["pump_b"]},{"inputs":{"enable":true,"healthy":true},"powered":true,"ms":0,"expect_state":"lead_a","expect_outputs":[]}]},
+    {"id":"trip_restart","steps":[{"inputs":{"enable":true,"healthy":true,"demand":true},"powered":true,"ms":0,"expect_state":"a_running","expect_outputs":["pump_a"]},{"inputs":{"enable":true,"demand":true},"powered":true,"ms":0,"expect_state":"fault","expect_outputs":["alarm"]},{"inputs":{"enable":true,"healthy":true,"demand":true},"powered":false,"ms":0,"expect_state":"unpowered","expect_outputs":[]},{"inputs":{"enable":true,"healthy":true,"demand":true},"powered":true,"ms":0,"expect_state":"a_running","expect_outputs":["pump_a"]}]}
+  ],
+  "bom": [
+    {"item":"SR2B121BD","quantity":1,"purpose":"Reference controller for the offline assignment"},
+    {"item":"Common demand","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Common equipment permissive","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Pump A command","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Pump B command","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Common fault alarm","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Independent protection and interlock review","quantity":1,"purpose":"Engineering allowance. Ratings and suitability remain open."}
+  ]
+}

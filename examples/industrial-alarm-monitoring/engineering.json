@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "name": "Industrial alarm monitoring",
+  "hardware": {
+    "model": "SR2B121BD",
+    "communication": false,
+    "language": "FBD"
+  },
+  "requirements": [
+    "Annunciate and latch on the third rising event. Acknowledge resets the modeled count and clears the indication."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "Master enable"
+    },
+    "event": {
+      "address": "I2",
+      "label": "Alarm event pulse"
+    },
+    "ack": {
+      "address": "I3",
+      "label": "Acknowledge and counter reset"
+    }
+  },
+  "analog_inputs": {},
+  "digital_outputs": {
+    "alarm": {
+      "address": "Q1",
+      "label": "Repeated-event annunciator"
+    }
+  },
+  "internal_relays": {},
+  "timers": {},
+  "counters": {
+    "events": {
+      "address": "C1",
+      "mode": "TO",
+      "preset": 3,
+      "retain": false
+    }
+  },
+  "networks": [],
+  "states": {
+    "normal": {
+      "outputs": []
+    },
+    "latched": {
+      "outputs": [
+        "alarm"
+      ]
+    }
+  },
+  "transitions": [
+    {"from":"normal","to":"latched","when":{"repeat_event":true,"ack":false}},
+    {"from":"latched","to":"normal","when":{"ack":true}}
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "normal",
+    "shutdown": "normal",
+    "recovery": "normal",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [],
+    "forbidden_transitions": [],
+    "notes": [
+      "This alarm example is an operator indication. It does not replace a protective trip channel or independent monitoring."
+    ]
+  },
+  "scenarios": [
+    {"id":"third_event","steps":[{"inputs":{"enable":true,"event":true},"powered":true,"ms":0,"expect_state":"normal","expect_outputs":[],"expect_signals":{"repeat_event_count":1}},{"inputs":{"enable":true,"event":true},"powered":true,"ms":1200,"expect_state":"normal","expect_outputs":[],"expect_signals":{"repeat_event_count":1}},{"inputs":{"enable":true},"powered":true,"ms":0,"expect_state":"normal","expect_outputs":[]},{"inputs":{"enable":true,"event":true},"powered":true,"ms":0,"expect_state":"normal","expect_outputs":[],"expect_signals":{"repeat_event_count":2}},{"inputs":{"enable":true},"powered":true,"ms":0,"expect_state":"normal","expect_outputs":[]},{"inputs":{"enable":true,"event":true},"powered":true,"ms":0,"expect_state":"latched","expect_outputs":["alarm"],"expect_signals":{"repeat_event":true,"repeat_event_count":3}},{"inputs":{"enable":true,"ack":true,"event":true},"powered":true,"ms":0,"expect_state":"normal","expect_outputs":[],"expect_signals":{"repeat_event_count":0}}]},
+    {"id":"reset_on_power","steps":[{"inputs":{"enable":true,"event":true},"powered":true,"ms":0,"expect_state":"normal","expect_outputs":[]},{"inputs":{"enable":true},"powered":false,"ms":0,"expect_state":"unpowered","expect_outputs":[]},{"inputs":{"enable":true},"powered":true,"ms":0,"expect_state":"normal","expect_outputs":[],"expect_signals":{"repeat_event_count":0}}]}
+  ],
+  "bom": [
+    {"item":"SR2B121BD","quantity":1,"purpose":"Reference controller for the offline assignment"},
+    {"item":"Alarm event pulse","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Acknowledge and counter reset","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Repeated-event annunciator","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Independent protection and interlock review","quantity":1,"purpose":"Engineering allowance. Ratings and suitability remain open."}
+  ],
+  "behavior": {
+    "counters": {
+      "repeat_event": {
+        "block": "events",
+        "pulse": "event",
+        "reset": "ack"
+      }
+    }
+  }
+}

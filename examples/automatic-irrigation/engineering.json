@@ -1,0 +1,92 @@
+{
+  "schema_version": 2,
+  "name": "Automatic irrigation",
+  "hardware": {
+    "model": "SR2B121BD",
+    "communication": false,
+    "language": "FBD"
+  },
+  "requirements": [
+    "Permit the zone valve during a three-second demonstration pulse while the dry permissive is true. A held start signal must not repeatedly start a new pulse."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "Master enable"
+    },
+    "trigger": {
+      "address": "I2",
+      "label": "Irrigation start pulse"
+    },
+    "dry": {
+      "address": "I3",
+      "label": "Soil dry permissive"
+    }
+  },
+  "analog_inputs": {},
+  "digital_outputs": {
+    "valve": {
+      "address": "Q1",
+      "label": "Zone valve command"
+    }
+  },
+  "internal_relays": {},
+  "timers": {
+    "zone_time": {
+      "address": "T1",
+      "mode": "B",
+      "presets_ms": [
+        3000
+      ],
+      "retain": false
+    }
+  },
+  "counters": {},
+  "networks": [],
+  "states": {
+    "idle": {
+      "outputs": []
+    },
+    "watering": {
+      "outputs": [
+        "valve"
+      ]
+    }
+  },
+  "transitions": [
+    {"from":"idle","to":"watering","when":{"dry":true,"zone_active":true}},
+    {"from":"watering","to":"idle","when":{"zone_active":false}},
+    {"from":"watering","to":"idle","when":{"zone_active":true,"dry":false}}
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "idle",
+    "shutdown": "idle",
+    "recovery": "idle",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [],
+    "forbidden_transitions": [],
+    "notes": [
+      "This model may resume watering within an active pulse if the dry permissive returns. A real installation needs independent water containment and shutdown provisions."
+    ]
+  },
+  "scenarios": [
+    {"id":"bounded_pulse","steps":[{"inputs":{"enable":true,"dry":true,"trigger":true},"powered":true,"ms":2999,"expect_state":"watering","expect_outputs":["valve"]},{"inputs":{"enable":true,"dry":true,"trigger":true},"powered":true,"ms":1,"expect_state":"idle","expect_outputs":[]},{"inputs":{"enable":true,"dry":true,"trigger":true},"powered":true,"ms":3000,"expect_state":"idle","expect_outputs":[]},{"inputs":{"enable":true,"dry":true},"powered":true,"ms":0,"expect_state":"idle","expect_outputs":[]},{"inputs":{"enable":true,"dry":true,"trigger":true},"powered":true,"ms":0,"expect_state":"watering","expect_outputs":["valve"]}]},
+    {"id":"wet_override","steps":[{"inputs":{"enable":true,"dry":true,"trigger":true},"powered":true,"ms":0,"expect_state":"watering","expect_outputs":["valve"]},{"inputs":{"enable":true,"trigger":true},"powered":true,"ms":0,"expect_state":"idle","expect_outputs":[]},{"inputs":{"enable":true,"dry":true,"trigger":true},"powered":false,"ms":0,"expect_state":"unpowered","expect_outputs":[]},{"inputs":{"enable":true,"dry":true},"powered":true,"ms":0,"expect_state":"idle","expect_outputs":[]}]}
+  ],
+  "bom": [
+    {"item":"SR2B121BD","quantity":1,"purpose":"Reference controller for the offline assignment"},
+    {"item":"Irrigation start pulse","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Soil dry permissive","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Zone valve command","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Independent protection and interlock review","quantity":1,"purpose":"Engineering allowance. Ratings and suitability remain open."}
+  ],
+  "behavior": {
+    "timers": {
+      "zone_active": {
+        "block": "zone_time",
+        "command": "trigger"
+      }
+    }
+  }
+}

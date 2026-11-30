@@ -8,6 +8,8 @@ from pathlib import Path
 from . import __version__
 from .engineering.engine import analyze
 from .engineering.hardware import PROFILES, SECTIONS
+from .engineering.catalog import EXT_SHEET, GUIDE, IO_EXTENSIONS, MEMORY, MODBUS_FAQ, NETWORK_EXTENSIONS
+from .engineering.reports import SECTIONS_REPORT, render, tables
 from .spec import load_project, unique_object
 from .traffic import Traffic
 
@@ -46,6 +48,9 @@ def legacy(args):
 
 def engineering(args, project):
     findings, trace = analyze(project)
+    if args.command == "report" and (args.section is not None or args.format is not None):
+        print(render(tables(project, findings, trace), args.section or "all", args.format or "json"))
+        return 0 if findings.valid else 2
     result = {"valid": findings.valid, "issues": [asdict(issue) for issue in findings]}
     if args.command == "check-interlocks":
         codes = {"missing_interlock", "state_output_conflict", "ladder_output_conflict", "interlock_scan"}
@@ -70,17 +75,32 @@ def main():
     parser.add_argument("command", choices=COMMANDS)
     parser.add_argument("project", nargs="?", type=Path)
     parser.add_argument("--json", action="store_true", help="JSON status for legacy validate; v2 always emits JSON")
+    parser.add_argument("--format", choices=("json", "markdown", "csv"))
+    parser.add_argument("--section", choices=("all", *SECTIONS_REPORT))
+    parser.add_argument("--extensions", action="store_true", help="Show expansion and network profiles")
     args = parser.parse_args()
+    if (args.format or args.section) and args.command != "report":
+        parser.error("--format and --section apply to report")
+    if args.extensions and args.command != "list-hardware":
+        parser.error("--extensions applies to list-hardware")
+    if args.format == "csv" and args.section in (None, "all"):
+        parser.error("CSV requires a single --section")
     if args.command == "list-hardware":
         if args.project:
             parser.error("list-hardware does not take a project")
-        emit({name: asdict(profile) for name, profile in PROFILES.items()})
+        if args.extensions:
+            emit({"io": IO_EXTENSIONS, "network": NETWORK_EXTENSIONS, "memory": MEMORY,
+                  "sources": [EXT_SHEET, GUIDE, MODBUS_FAQ]})
+        else:
+            emit({name: asdict(profile) for name, profile in PROFILES.items()})
         return 0
     if not args.project:
         parser.error(f"{args.command} requires a project path")
     try:
         project = json.loads(args.project.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
         if isinstance(project, dict) and project.get("schema_version") == 1:
+            if args.section or args.format:
+                parser.error("Section reports require a v2 project")
             return legacy(args)
         return engineering(args, project)
     except (OSError, ValueError, RecursionError) as error:

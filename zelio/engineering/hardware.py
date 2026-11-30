@@ -1,36 +1,12 @@
 """Catalog-backed base-module addresses and documented upper bounds."""
 
 from collections import Counter
-from dataclasses import dataclass
+from .catalog import NETWORK_EXTENSIONS, PROFILES, addresses, terminal_limits
 
-GUIDE = "https://www.se.com/my/en/download/document/EIO0000002612/"
-CATALOG = "https://download.se.com/files?p_Doc_Ref=DIA3ED2111202EN"
 SUFFIXES = "123456789ABCDEFGHJKLNPQRSTUV"
 TIMER_PRESETS = {mode: 1 for mode in ("A", "a", "B", "C", "W", "D", "PD", "T")}
 TIMER_PRESETS.update({"AC": 2, "L": 2, "I": 2})
 SECTIONS = ("digital_inputs", "analog_inputs", "digital_outputs", "internal_relays", "timers", "counters")
-
-
-@dataclass(frozen=True)
-class Profile:
-    digital_inputs: tuple
-    analog_inputs: tuple
-    digital_outputs: tuple
-    max_lines: int
-    source: str
-
-
-def addresses(prefix, suffixes):
-    return tuple(prefix + suffix for suffix in suffixes)
-
-
-PROFILES = {
-    "SR2B121BD": Profile(addresses("I", "1234BCDE"), addresses("I", "BCDE"),
-                         addresses("Q", "1234"), 240, CATALOG),
-    "SR3B261BD": Profile(addresses("I", "123456789ABCDEFG"), addresses("I", "BCDEFG"),
-                         addresses("Q", "123456789A"), 240,
-                         "https://www.se.com/us/en/product/SR3B261BD/modular-smart-relay-zelio-logic-sr2-sr3-26-io-24v-dc-clock-display-10-relay-outputs/"),
-}
 
 
 def check(project, findings):
@@ -44,15 +20,15 @@ def check(project, findings):
     if hardware["communication"]:
         findings.add("native", "communication_compatibility", "$.hardware.communication",
                      "Confirm SR2COM01 compatibility with the selected configuration.")
+    check_configuration(hardware, profile, findings)
     suffixes = SUFFIXES[:16] if hardware["communication"] else SUFFIXES
     relay_kinds = "M" if hardware["communication"] else "MN"
-    limits = {
+    limits = {} if hardware.get("language") == "FBD" else {
         "internal_relays": tuple(a for k in relay_kinds for a in addresses(k, SUFFIXES)),
         "timers": addresses("T", suffixes),
         "counters": addresses("C", suffixes),
     }
-    if profile:
-        limits.update({key: getattr(profile, key) for key in SECTIONS[:3]})
+    limits.update(terminal_limits(hardware))
     signal_names = set()
     digital_addresses = {point["address"] for point in project["digital_inputs"].values()}
     for section in SECTIONS:
@@ -75,7 +51,7 @@ def check(project, findings):
                 findings.add("error", "shared_input", path, f"{address} already allocated as digital")
     if project["analog_inputs"]:
         findings.add("native", "analog_configuration", "$.analog_inputs",
-                     "Confirm analog channel configuration. This LD subset has no comparator execution.")
+                     "Confirm native analog channel mode, scaling and comparator implementation.")
     check_parameters(project, findings)
 
 
@@ -95,3 +71,24 @@ def check_parameters(project, findings):
         if counter["preset"] == 0:
             findings.add("warning", "zero_counter_preset", f"$.counters.{name}",
                          "Check the counter contact at initial value and after reset.")
+
+
+def check_configuration(hardware, profile, findings):
+    language = hardware.get("language", "LD")
+    if profile and language == "FBD" and profile.max_fbd_lines is None:
+        findings.add("error", "hardware_language", "$.hardware.language", "This base is documented for LD only")
+    for key, supported in (("io_extension", profile.io_extensions if profile else ()),
+                           ("network_extension", profile.network_extensions if profile else ())):
+        selection = hardware.get(key)
+        if selection is not None and selection not in supported:
+            findings.add("error", "hardware_extension", f"$.hardware.{key}", "Combination outside verified catalog")
+        elif selection is not None:
+            findings.add("native", "extension_configuration", f"$.hardware.{key}",
+                         "Verify firmware, placement and combination in native configuration")
+    network = hardware.get("network_extension")
+    if network in NETWORK_EXTENSIONS and language not in NETWORK_EXTENSIONS[network]["languages"]:
+        findings.add("error", "network_language", "$.hardware.network_extension",
+                     "Selected network profile is outside the supported language subset")
+    if network and hardware["communication"]:
+        findings.add("native", "communication_combination", "$.hardware",
+                     "Combined communication hardware is outside the verified configuration matrix")

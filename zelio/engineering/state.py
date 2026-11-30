@@ -4,12 +4,14 @@ from collections import Counter, defaultdict, deque
 from itertools import combinations
 
 from .ladder import compatible
+from .behavior import check_sample, defined_signals
 
 
 def check(project, findings):
     safety = project["safety"]
     states = project["states"]
     inputs = project["digital_inputs"]
+    guard_symbols = inputs.keys() | defined_signals(project)
     outputs = project["digital_outputs"]
     timers = project["timers"]
     enable = safety["enable"]
@@ -54,7 +56,7 @@ def check(project, findings):
             continue
         if source == target or (source, target) in forbidden:
             findings.add("error", "invalid_transition", path, "Self-transition or forbidden edge")
-        if guard.keys() - inputs.keys() or guard.get(enable) is False:
+        if guard.keys() - guard_symbols or guard.get(enable) is False:
             findings.add("error", "invalid_guard", path, "Guard needs declared inputs and must permit enable")
         if timer_name is not None:
             timer = timers.get(timer_name)
@@ -110,6 +112,7 @@ def check_scenarios(project, findings):
             findings.add("error", "duplicate_scenario", path, "Duplicate scenario ID")
         used_ids.add(scenario["id"])
         for j, step in enumerate(scenario["steps"]):
+            check_sample(project, step, f"{path}.steps[{j}]", findings)
             if (step["inputs"].keys() - project["digital_inputs"].keys()
                     or step["expect_state"] not in (project["states"].keys() | {"unpowered"})
                     or set(step["expect_outputs"]) - project["digital_outputs"].keys()):

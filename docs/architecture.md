@@ -2,6 +2,8 @@
 
 The v1 parser and traffic simulator remain in `zelio/spec.py` and `zelio/traffic.py`. The CLI selects that path for the legacy schema, preserving its validation message and 11-record default NDJSON trace. The two schema versions have different contracts.
 
+Phase 3 extends v2 in place. `catalog.py` holds independently sourced reference data, `behavior.py` preprocesses sampled input blocks and fault observations through the existing state model, and `reports.py` renders structured table views without changing the default report. The optional `native.py` protocol is independent of validation and has no backend. See [advanced simulation](advanced-simulation.md) and [native integration](native-integration.md).
+
 For v2, `zelio/engineering/structure.py` applies the structural keywords used by the bundled Draft 2020-12 schema. It uses the Python standard library. The engine does not implement arbitrary JSON Schema. The parser rejects duplicate JSON keys and requires integer literals for integer fields.
 
 1. `hardware.py` checks base-terminal address sets, unique allocations, shared analog terminals, resource budgets and block parameters.
@@ -15,5 +17,5 @@ For v2, `zelio/engineering/structure.py` applies the structural keywords used by
 - The LD representation is one coil per network, with a parallel list of complete series branches and one estimated row per branch. The grid join between lines 120 and 121 is flagged for native review. Native placement and optimization can change the actual budget.
 - A set/reset pair has distinct actions and is allowed. Repeated same-action writers and other mixed relay actions violate this project's single-writer policy. That policy is stricter than the compatibility behaviors described by Schneider.
 - The behavioral model and LD declarations are separate artifacts in the same project. A native trace comparison is required to establish equivalence, including phase-bit writes, timer input and output sampling, reset priority and retained state. This repository contains no native program files.
-- The hardware catalog deliberately covers SR2B121BD and SR3B261BD base modules. Shared analog channels can be scheduled, while analog comparison and counter execution are outside the behavioral simulator. The SR2COM01 flag applies documented capacity ceilings and emits a native compatibility check. Firmware-specific lower limits are not inferred.
+- The [hardware catalog](hardware-catalog.md) covers five base modules and verified extension subsets. Shared analog channels can be scheduled and modeled through sampled thresholds. The SR2COM01 flag applies documented LD capacity ceilings and emits a native compatibility check. Firmware-specific lower limits are not inferred.
 - The engine validates declared conflicting pairs. Command exclusion gives no evidence of a certified safety function, actual contact position, welded contacts, phase behavior of a load, or safe field wiring.

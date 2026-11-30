@@ -1,0 +1,14 @@
+# Zelio Codex skills
+
+The original project, LD, timer, counter, hardware, debug, validation, wiring, documentation and testing skills remain under `.agents/skills/`. Phase 3 adds the following workflow guides.
+
+| Skill | Use |
+|---|---|
+| `zelio-fbd` | Choose documented FBD block and port types, then validate a worksheet |
+| `zelio-analog` | Allocate shared inputs, define thresholds and verify hysteresis |
+| `zelio-sequential` | Review states, LD transition requests and FBD SFC worksheets |
+| `zelio-communications` | Check documented modules and language-specific data access in an offline design |
+| `zelio-troubleshooting` | Localize divergence across command and observed simulated output |
+| `zelio-panel-design` | Review exact I/O interfaces, conceptual materials and independent protections |
+
+Open Codex from the repository root and invoke a skill by name, such as `$zelio-fbd`. Run `python tools/check_skills.py` to verify all repository manifests. The skill files link to official Schneider sources and distinguish model checks from native execution evidence.

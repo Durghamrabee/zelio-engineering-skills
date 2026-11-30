@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "name": "Temperature monitoring",
+  "hardware": {
+    "model": "SR2B121BD",
+    "communication": false,
+    "language": "FBD"
+  },
+  "requirements": [
+    "Raise a high-temperature indication at the upper voltage threshold and clear at the lower threshold. Display a distinct latched validity fault."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "Master enable"
+    },
+    "valid": {
+      "address": "I2",
+      "label": "Transmitter validity contact"
+    }
+  },
+  "analog_inputs": {
+    "temp": {
+      "address": "IB",
+      "label": "Conditioned temperature voltage"
+    }
+  },
+  "digital_outputs": {
+    "high_alarm": {
+      "address": "Q1",
+      "label": "High temperature alarm"
+    },
+    "sensor_alarm": {
+      "address": "Q2",
+      "label": "Sensor fault alarm"
+    }
+  },
+  "internal_relays": {},
+  "timers": {},
+  "counters": {},
+  "networks": [],
+  "states": {
+    "normal": {
+      "outputs": []
+    },
+    "hot": {
+      "outputs": [
+        "high_alarm"
+      ]
+    },
+    "fault": {
+      "outputs": [
+        "sensor_alarm"
+      ]
+    }
+  },
+  "transitions": [
+    {"from":"normal","to":"hot","when":{"valid":true,"too_hot":true}},
+    {"from":"hot","to":"normal","when":{"valid":true,"too_hot":false}},
+    {"from":"normal","to":"fault","when":{"valid":false}},
+    {"from":"hot","to":"fault","when":{"valid":false}}
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "normal",
+    "shutdown": "normal",
+    "recovery": "normal",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [
+      [
+        "high_alarm",
+        "sensor_alarm"
+      ]
+    ],
+    "forbidden_transitions": [],
+    "notes": [
+      "Voltage is a test proxy. Traceable calibration and an independent high-temperature limiter must be specified for a real hazard."
+    ]
+  },
+  "scenarios": [
+    {"id":"thresholds","steps":[{"inputs":{"enable":true,"valid":true},"powered":true,"ms":0,"expect_state":"normal","expect_outputs":[],"analog_mv":{"temp":7199}},{"inputs":{"enable":true,"valid":true},"powered":true,"ms":0,"expect_state":"hot","expect_outputs":["high_alarm"],"analog_mv":{"temp":7200}},{"inputs":{"enable":true,"valid":true},"powered":true,"ms":0,"expect_state":"hot","expect_outputs":["high_alarm"],"analog_mv":{"temp":6801}},{"inputs":{"enable":true,"valid":true},"powered":true,"ms":0,"expect_state":"normal","expect_outputs":[],"analog_mv":{"temp":6800}}]},
+    {"id":"sensor_fault","steps":[{"inputs":{"enable":true,"valid":true},"powered":true,"ms":0,"expect_state":"hot","expect_outputs":["high_alarm"],"analog_mv":{"temp":5000},"faults":{"analog_mv":{"temp":9000}}},{"inputs":{"enable":true},"powered":true,"ms":0,"expect_state":"fault","expect_outputs":["sensor_alarm"]},{"inputs":{},"powered":true,"ms":0,"expect_state":"normal","expect_outputs":[]}]}
+  ],
+  "bom": [
+    {"item":"SR2B121BD","quantity":1,"purpose":"Reference controller for the offline assignment"},
+    {"item":"Transmitter validity contact","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Conditioned temperature voltage","quantity":1,"purpose":"Conceptual conditioned signal source"},
+    {"item":"High temperature alarm","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Sensor fault alarm","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Independent protection and interlock review","quantity":1,"purpose":"Engineering allowance. Ratings and suitability remain open."}
+  ],
+  "behavior": {
+    "comparators": {
+      "too_hot": {
+        "input": "temp",
+        "on_mv": 7200,
+        "off_mv": 6800
+      }
+    }
+  }
+}

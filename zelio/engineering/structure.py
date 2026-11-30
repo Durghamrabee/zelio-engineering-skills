@@ -9,6 +9,10 @@ TYPES = {"object": dict, "array": list, "integer": int, "string": str, "boolean"
 
 
 def check_shape(value, schema, path, findings):
+    if "anyOf" in schema:
+        if not any(type(value) is TYPES[option["type"]] for option in schema["anyOf"]):
+            findings.add("error", "schema", path, "Expected a Boolean or integer")
+        return
     if "$ref" in schema:
         schema = SCHEMA["$defs"][schema["$ref"].split("/")[-1]]
     kind = schema.get("type")

@@ -1,6 +1,6 @@
 # مهارات هندسة Zelio
 
-عشر مهارات لوكيل Codex مخصصة لوحدات Schneider Zelio Logic SR2/SR3 وبرنامج Zelio Soft 2. يتضمن الإصدار 0.2.0 محرك تحقق محلياً ومكتبة من أربعة مشاريع تعليمية. [English](README.md)
+ست عشرة مهارة لوكيل Codex مخصصة لوحدات Schneider Zelio Logic SR2/SR3 وبرنامج Zelio Soft 2. يضيف الإصدار 0.3.0 اثني عشر مشروعاً تعليمياً متقدماً إلى الأمثلة الأربعة الأصلية، ويدعم تقارير بصيغ JSON وMarkdown وCSV. [English](README.md)
 
 | المهارة | الاستخدام |
 |---|---|
@@ -28,9 +28,13 @@ python -m zelio validate examples/traffic-light/project.json
 python -m zelio simulate examples/traffic-light/project.json
 python -m zelio report examples/star-delta/engineering.json
 python -m zelio check-interlocks examples/forward-reverse/engineering.json
+python -m zelio list-hardware --extensions
+python -m zelio report examples/four-direction-traffic/engineering.json --section interlocks --format csv
 python -m unittest discover -s tests -v
 ```
 
 يتضمن المثال مدخلاً واحداً للتمكين وستة مخرجات. عند تعطيل التمكين مع توفر الطاقة تظهر الإشارتان الحمراوان في المحاكاة. عند فقدان الطاقة تنطفئ جميع المخرجات. يبدأ التسلسل بعد عودة الطاقة بفترة إضاءة حمراء للاتجاهين. راجع [جدول المدخلات والمخرجات ومخطط LD وحالات الاختبار](examples/traffic-light/README.md) و[تقرير التنفيذ](docs/implementation-report.md).
 
 تشمل [مكتبة الأمثلة](examples/README.md) إشارات المرور، وعكس اتجاه المحرك، وبدء التشغيل نجمة–مثلث، والتحكم في مستوى الخزان. يميّز الإصدار الجديد بين الأخطاء والتحذيرات وفحوص ZelioSoft2 المطلوبة. راجع [دليل الأوامر](docs/cli.md) و[مخطط المشروع](docs/project-schema.md). محاكاة بايثون مخصصة لأوامر التحكم وتبقى مطابقة تنفيذ LD في ZelioSoft2 بحاجة إلى تحقق مستقل. تخضع المساهمات الأصلية لترخيص [MIT](LICENSE).
+
+راجع [كتالوج الأجهزة](docs/hardware-catalog.md) و[فهرس المهارات](docs/skills.md) و[دليل المحاكاة المتقدمة](docs/advanced-simulation.md) لنمذجة القياسات التناظرية والتخلفية والعدادات والأعطال. مشروع التحويل بين مصادر التغذية نموذج مفاهيمي فقط. تظل الحماية الكهربائية المستقلة والتشابكات المادية ضرورية في أي تصميم ميداني.

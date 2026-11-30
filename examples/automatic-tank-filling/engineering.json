@@ -1,0 +1,101 @@
+{
+  "schema_version": 2,
+  "name": "Automatic tank filling",
+  "hardware": {
+    "model": "SR2B121BD",
+    "communication": false,
+    "language": "FBD"
+  },
+  "requirements": [
+    "Switch filling on at low level and off at high level, retaining demand inside the band. Latch invalid-signal fault until disable."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "Master enable"
+    },
+    "sensor_ok": {
+      "address": "I2",
+      "label": "Level signal valid"
+    }
+  },
+  "analog_inputs": {
+    "level": {
+      "address": "IB",
+      "label": "Conditioned level voltage"
+    }
+  },
+  "digital_outputs": {
+    "valve": {
+      "address": "Q1",
+      "label": "Fill valve command"
+    },
+    "alarm": {
+      "address": "Q2",
+      "label": "Invalid level alarm"
+    }
+  },
+  "internal_relays": {},
+  "timers": {},
+  "counters": {},
+  "networks": [],
+  "states": {
+    "idle": {
+      "outputs": []
+    },
+    "filling": {
+      "outputs": [
+        "valve"
+      ]
+    },
+    "fault": {
+      "outputs": [
+        "alarm"
+      ]
+    }
+  },
+  "transitions": [
+    {"from":"idle","to":"filling","when":{"sensor_ok":true,"level_met":false}},
+    {"from":"filling","to":"idle","when":{"sensor_ok":true,"level_met":true}},
+    {"from":"idle","to":"fault","when":{"sensor_ok":false}},
+    {"from":"filling","to":"fault","when":{"sensor_ok":false}}
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "idle",
+    "shutdown": "idle",
+    "recovery": "idle",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [
+      [
+        "valve",
+        "alarm"
+      ]
+    ],
+    "forbidden_transitions": [],
+    "notes": [
+      "Use independent overflow protection and verify the valve's de-energized behavior."
+    ]
+  },
+  "scenarios": [
+    {"id":"level_band","steps":[{"inputs":{"enable":true,"sensor_ok":true},"powered":true,"ms":0,"expect_state":"idle","expect_outputs":[],"analog_mv":{"level":8000}},{"inputs":{"enable":true,"sensor_ok":true},"powered":true,"ms":0,"expect_state":"idle","expect_outputs":[],"analog_mv":{"level":5000}},{"inputs":{"enable":true,"sensor_ok":true},"powered":true,"ms":0,"expect_state":"filling","expect_outputs":["valve"],"analog_mv":{"level":3000}},{"inputs":{"enable":true,"sensor_ok":true},"powered":true,"ms":0,"expect_state":"filling","expect_outputs":["valve"],"analog_mv":{"level":7999}},{"inputs":{"enable":true,"sensor_ok":true},"powered":true,"ms":0,"expect_state":"idle","expect_outputs":[],"analog_mv":{"level":8000}}]},
+    {"id":"invalid_signal","steps":[{"inputs":{"enable":true,"sensor_ok":true},"powered":true,"ms":0,"expect_state":"filling","expect_outputs":["valve"],"analog_mv":{"level":2000}},{"inputs":{"enable":true},"powered":true,"ms":0,"expect_state":"fault","expect_outputs":["alarm"],"faults":{"analog_mv":{"level":9000}}},{"inputs":{},"powered":true,"ms":0,"expect_state":"idle","expect_outputs":[]}]}
+  ],
+  "bom": [
+    {"item":"SR2B121BD","quantity":1,"purpose":"Reference controller for the offline assignment"},
+    {"item":"Level signal valid","quantity":1,"purpose":"Logic input source or simulated switch"},
+    {"item":"Conditioned level voltage","quantity":1,"purpose":"Conceptual conditioned signal source"},
+    {"item":"Fill valve command","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Invalid level alarm","quantity":1,"purpose":"Logical indication or command interface"},
+    {"item":"Independent protection and interlock review","quantity":1,"purpose":"Engineering allowance. Ratings and suitability remain open."}
+  ],
+  "behavior": {
+    "comparators": {
+      "level_met": {
+        "input": "level",
+        "on_mv": 8000,
+        "off_mv": 3000
+      }
+    }
+  }
+}
