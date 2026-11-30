@@ -1,5 +1,7 @@
 # Phase 4 implementation report
 
+The [Phase 5 advanced native ladder report](native-phase5.md) records the SR3B261BD verification and the outstanding v0.5.0 release gate.
+
 For the v0.4.1 release and observed real editor results, see the [Phase 4.1 stabilization report](native-stabilization.md). The rest of this document records v0.4.0.
 
 Native ZelioSoft2 Integration v0.4.0 extends v0.3.0 commit `af7d43e`. The native CLI and its mock and offline checks are ready. No real ZelioSoft2 integration run was completed.

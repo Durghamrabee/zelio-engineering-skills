@@ -1,0 +1,1187 @@
+{
+  "smoke": {
+    "project": "tests/fixtures/native-sr3-smoke.json",
+    "scenario": "verify",
+    "stimulus_overlay": null,
+    "editor_version": "5.4.3.0",
+    "project_sha256": "10b5ab46199552f9815f11818842cafe4ab20765c30f77bba814002e0be74037",
+    "artifact_sha256": "ad3b1a271e38172ef8e82ae9fa77f237055f4894db5cff3e4e326250549be1a0",
+    "local_run": "native-runs/run-n0li4ty2",
+    "samples": [
+      {
+        "ms": 500,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          609,
+          1125,
+          1640
+        ],
+        "match": true,
+        "screenshot": "sample-001.png"
+      },
+      {
+        "ms": 1000,
+        "expected_state": "lit",
+        "expected_outputs": [
+          "lamp"
+        ],
+        "observed_outputs": [
+          "lamp"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          2812,
+          3312,
+          4406
+        ],
+        "match": true,
+        "screenshot": "sample-002.png"
+      },
+      {
+        "ms": 1500,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          5531,
+          6031,
+          6484
+        ],
+        "match": true,
+        "screenshot": "sample-003.png"
+      }
+    ]
+  },
+  "parallel": {
+    "project": "tests/fixtures/native-sr3-parallel.json",
+    "scenario": "verify",
+    "stimulus_overlay": null,
+    "editor_version": "5.4.3.0",
+    "project_sha256": "5999bdddeb566b5739ffd9f3dfe3ba8941c0ae78af3578444c30c14ba7b96dfd",
+    "artifact_sha256": "0132edac33e951b22ae9b220bb0044938e26776fb057f9d9e803bf641b7ab806",
+    "local_run": "native-runs/run-5p_bafte",
+    "samples": [
+      {
+        "ms": 500,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          2218,
+          2734,
+          3531
+        ],
+        "match": true,
+        "screenshot": "sample-001.png"
+      },
+      {
+        "ms": 1000,
+        "expected_state": "lit",
+        "expected_outputs": [
+          "lamp"
+        ],
+        "observed_outputs": [
+          "lamp"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          4578,
+          5093,
+          6109
+        ],
+        "match": true,
+        "screenshot": "sample-002.png"
+      },
+      {
+        "ms": 1500,
+        "expected_state": "lit",
+        "expected_outputs": [
+          "lamp"
+        ],
+        "observed_outputs": [
+          "lamp"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          8156,
+          8672,
+          9125
+        ],
+        "match": true,
+        "screenshot": "sample-003.png"
+      },
+      {
+        "ms": 2000,
+        "expected_state": "lit",
+        "expected_outputs": [
+          "lamp"
+        ],
+        "observed_outputs": [
+          "lamp"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          10156,
+          10672,
+          11125
+        ],
+        "match": true,
+        "screenshot": "sample-004.png"
+      },
+      {
+        "ms": 2500,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          13265,
+          13765,
+          14578
+        ],
+        "match": true,
+        "screenshot": "sample-005.png"
+      },
+      {
+        "ms": 3000,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          16593,
+          17109,
+          18250
+        ],
+        "match": true,
+        "screenshot": "sample-006.png"
+      }
+    ]
+  },
+  "timer": {
+    "project": "tests/fixtures/native-sr3-timer.json",
+    "scenario": "verify",
+    "stimulus_overlay": null,
+    "editor_version": "5.4.3.0",
+    "project_sha256": "d76e3b4f8686fb8aefe4f24ac2a997e02f630ce7a774a2f21bbf52d822cf457c",
+    "artifact_sha256": "98e09b97bef257ca633c6622a52a8f046938c6e6f17100b8902f4671baa9e055",
+    "local_run": "native-runs/run-o2x21hzd",
+    "samples": [
+      {
+        "ms": 0,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          2125,
+          2125,
+          2656
+        ],
+        "match": true,
+        "screenshot": "sample-001.png"
+      },
+      {
+        "ms": 500,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          3844,
+          4344,
+          4797
+        ],
+        "match": true,
+        "screenshot": "sample-002.png"
+      },
+      {
+        "ms": 5700,
+        "expected_state": "lit",
+        "expected_outputs": [
+          "lamp"
+        ],
+        "observed_outputs": [
+          "lamp"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          4844,
+          10062,
+          10766
+        ],
+        "match": true,
+        "screenshot": "sample-003.png"
+      },
+      {
+        "ms": 6200,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          11781,
+          12297,
+          13437
+        ],
+        "match": true,
+        "screenshot": "sample-004.png"
+      },
+      {
+        "ms": 6700,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          14437,
+          14953,
+          16000
+        ],
+        "match": true,
+        "screenshot": "sample-005.png"
+      }
+    ]
+  },
+  "counter": {
+    "project": "tests/fixtures/native-sr3-counter.json",
+    "scenario": "verify",
+    "stimulus_overlay": null,
+    "editor_version": "5.4.3.0",
+    "project_sha256": "ca063ad0298bfa247fa91438f57619bc0a2ffd247d2e622759887975127fa813",
+    "artifact_sha256": "98de7d2f632669aedb7373df15b7f6bfc0479e8314a0577dba66b3a8d6248e38",
+    "local_run": "native-runs/run-08tsblca",
+    "samples": [
+      {
+        "ms": 500,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          3250,
+          3765,
+          4562
+        ],
+        "match": true,
+        "screenshot": "sample-001.png"
+      },
+      {
+        "ms": 1000,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          5578,
+          6094,
+          7140
+        ],
+        "match": true,
+        "screenshot": "sample-002.png"
+      },
+      {
+        "ms": 1500,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          8140,
+          8656,
+          9719
+        ],
+        "match": true,
+        "screenshot": "sample-003.png"
+      },
+      {
+        "ms": 2000,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          9750,
+          10265,
+          11312
+        ],
+        "match": true,
+        "screenshot": "sample-004.png"
+      },
+      {
+        "ms": 2500,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          12328,
+          12844,
+          13875
+        ],
+        "match": true,
+        "screenshot": "sample-005.png"
+      },
+      {
+        "ms": 3000,
+        "expected_state": "lit",
+        "expected_outputs": [
+          "lamp"
+        ],
+        "observed_outputs": [
+          "lamp"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          14890,
+          15406,
+          16062
+        ],
+        "match": true,
+        "screenshot": "sample-006.png"
+      },
+      {
+        "ms": 3500,
+        "expected_state": "lit",
+        "expected_outputs": [
+          "lamp"
+        ],
+        "observed_outputs": [
+          "lamp"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          17078,
+          17594,
+          18719
+        ],
+        "match": true,
+        "screenshot": "sample-007.png"
+      },
+      {
+        "ms": 4000,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          19734,
+          20250,
+          21234
+        ],
+        "match": true,
+        "screenshot": "sample-008.png"
+      }
+    ]
+  },
+  "ports": {
+    "project": "tests/fixtures/native-sr3-ports.json",
+    "scenario": "verify",
+    "stimulus_overlay": null,
+    "editor_version": "5.4.3.0",
+    "project_sha256": "14bdaae39145f5b021f2998f8fd80151cba1791b5ecc11629f637b705ff6d3a9",
+    "artifact_sha256": "e12042bff1d44dca18a03f81bbf04e3d50681ab40865f8ac8f1c783aa08c63d7",
+    "local_run": "native-runs/run-ga9zlgkj",
+    "samples": [
+      {
+        "ms": 500,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          1187,
+          1687,
+          2172
+        ],
+        "match": true,
+        "screenshot": "sample-001.png"
+      },
+      {
+        "ms": 1000,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          3203,
+          3719,
+          4422
+        ],
+        "match": true,
+        "screenshot": "sample-002.png"
+      },
+      {
+        "ms": 1500,
+        "expected_state": "lit",
+        "expected_outputs": [
+          "lamp"
+        ],
+        "observed_outputs": [
+          "lamp"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          5578,
+          6094,
+          6703
+        ],
+        "match": true,
+        "screenshot": "sample-003.png"
+      },
+      {
+        "ms": 2000,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          7875,
+          8375,
+          8922
+        ],
+        "match": true,
+        "screenshot": "sample-004.png"
+      }
+    ]
+  },
+  "latch": {
+    "project": "tests/fixtures/native-sr3-latch.json",
+    "scenario": "verify",
+    "stimulus_overlay": null,
+    "editor_version": "5.4.3.0",
+    "project_sha256": "ab5ea14d5e54c43fff7b27c8b6156849590c46dbcb7e16cd17c1b5283c919b3f",
+    "artifact_sha256": "b9c6e0eacb9853c2226381c422ab2a145311f0c4fc76c685dbfa70f29993b431",
+    "local_run": "native-runs/run-ep3odbo1",
+    "samples": [
+      {
+        "ms": 500,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          1594,
+          2110,
+          2656
+        ],
+        "match": true,
+        "screenshot": "sample-001.png"
+      },
+      {
+        "ms": 1000,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          3688,
+          4203,
+          4875
+        ],
+        "match": true,
+        "screenshot": "sample-002.png"
+      },
+      {
+        "ms": 1500,
+        "expected_state": "lit",
+        "expected_outputs": [
+          "lamp"
+        ],
+        "observed_outputs": [
+          "lamp"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          6344,
+          6860,
+          7547
+        ],
+        "match": true,
+        "screenshot": "sample-003.png"
+      },
+      {
+        "ms": 2000,
+        "expected_state": "lit",
+        "expected_outputs": [
+          "lamp"
+        ],
+        "observed_outputs": [
+          "lamp"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          8828,
+          9344,
+          9891
+        ],
+        "match": true,
+        "screenshot": "sample-004.png"
+      },
+      {
+        "ms": 2500,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          11094,
+          11610,
+          12125
+        ],
+        "match": true,
+        "screenshot": "sample-005.png"
+      },
+      {
+        "ms": 3000,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          13141,
+          13656,
+          14172
+        ],
+        "match": true,
+        "screenshot": "sample-006.png"
+      }
+    ]
+  },
+  "timer_sampling": {
+    "project": "tests/fixtures/native-sr3-timer.json",
+    "scenario": "timing_samples",
+    "stimulus_overlay": "tests/fixtures/native-sr3-timer-samples.json",
+    "editor_version": "5.4.3.0",
+    "project_sha256": "9f9f9c6af4181a6a74ce03815a00643af40d7aa952ec8d617d490ca334ff46fd",
+    "artifact_sha256": "98e09b97bef257ca633c6622a52a8f046938c6e6f17100b8902f4671baa9e055",
+    "local_run": "native-runs/run-6wf1pk47",
+    "samples": [
+      {
+        "ms": 0,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          1609,
+          1609,
+          2141
+        ],
+        "match": true,
+        "screenshot": "sample-001.png"
+      },
+      {
+        "ms": 800,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          3219,
+          4031,
+          4844
+        ],
+        "match": true,
+        "screenshot": "sample-002.png"
+      },
+      {
+        "ms": 2200,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          3219,
+          5422,
+          5953
+        ],
+        "match": true,
+        "screenshot": "sample-003.png"
+      },
+      {
+        "ms": 3600,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          3219,
+          6828,
+          7594
+        ],
+        "match": true,
+        "screenshot": "sample-004.png"
+      },
+      {
+        "ms": 5100,
+        "expected_state": "lit",
+        "expected_outputs": [
+          "lamp"
+        ],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          3219,
+          8328,
+          8781
+        ],
+        "match": false,
+        "screenshot": "sample-005.png"
+      },
+      {
+        "ms": 6100,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          9906,
+          10906,
+          11438
+        ],
+        "match": true,
+        "screenshot": "sample-006.png"
+      },
+      {
+        "ms": 7100,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          12484,
+          13500,
+          14047
+        ],
+        "match": true,
+        "screenshot": "sample-007.png"
+      }
+    ]
+  },
+  "traffic": {
+    "project": "examples/traffic-light/engineering.json",
+    "scenario": "native_cycle_restart",
+    "stimulus_overlay": "tests/fixtures/native-traffic-scenario.json",
+    "editor_version": "5.4.3.0",
+    "project_sha256": "2cdd02da52e86a3a26abb7819c13ae3b3b2a77f6180b981e2702b7ce720d70a1",
+    "artifact_sha256": "1ff0d600cc03500dbf6a30f2febca0fdbb3afa1970dc2daaaac3b2fb94c05e3e",
+    "local_run": "native-runs/run-7_lpohil",
+    "samples": [
+      {
+        "ms": 0,
+        "expected_state": "disabled",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          547,
+          547,
+          1203
+        ],
+        "match": false,
+        "screenshot": "sample-001.png"
+      },
+      {
+        "ms": 2100,
+        "expected_state": "a_green",
+        "expected_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          3062,
+          5187,
+          6328
+        ],
+        "match": true,
+        "screenshot": "sample-002.png"
+      },
+      {
+        "ms": 12100,
+        "expected_state": "a_yellow",
+        "expected_outputs": [
+          "a_yellow",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          3062,
+          15187,
+          16359
+        ],
+        "match": false,
+        "screenshot": "sample-003.png"
+      },
+      {
+        "ms": 15100,
+        "expected_state": "clear_to_b",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          3062,
+          18172,
+          19328
+        ],
+        "match": false,
+        "screenshot": "sample-004.png"
+      },
+      {
+        "ms": 17100,
+        "expected_state": "b_green",
+        "expected_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_yellow"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          3062,
+          20156,
+          21328
+        ],
+        "match": false,
+        "screenshot": "sample-005.png"
+      },
+      {
+        "ms": 27100,
+        "expected_state": "b_yellow",
+        "expected_outputs": [
+          "a_red",
+          "b_yellow"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          3062,
+          30172,
+          31187
+        ],
+        "match": false,
+        "screenshot": "sample-006.png"
+      },
+      {
+        "ms": 30100,
+        "expected_state": "startup",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          3062,
+          33172,
+          34281
+        ],
+        "match": false,
+        "screenshot": "sample-007.png"
+      },
+      {
+        "ms": 32100,
+        "expected_state": "a_green",
+        "expected_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          3062,
+          35172,
+          36343
+        ],
+        "match": false,
+        "screenshot": "sample-008.png"
+      },
+      {
+        "ms": 32100,
+        "expected_state": "disabled",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          37562,
+          37562,
+          38234
+        ],
+        "match": false,
+        "screenshot": "sample-009.png"
+      },
+      {
+        "ms": 33100,
+        "expected_state": "startup",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          39515,
+          40531,
+          41765
+        ],
+        "match": false,
+        "screenshot": "sample-010.png"
+      },
+      {
+        "ms": 34200,
+        "expected_state": "a_green",
+        "expected_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          39515,
+          41812,
+          42750
+        ],
+        "match": true,
+        "screenshot": "sample-011.png"
+      }
+    ]
+  },
+  "traffic_margin": {
+    "project": "examples/traffic-light/engineering.json",
+    "scenario": "traffic_margin_check",
+    "stimulus_overlay": "tests/fixtures/native-sr3-traffic-margin.json",
+    "editor_version": "5.4.3.0",
+    "project_sha256": "ce00fd06a0eac84e242cb6e7b00603b03d242c391e237870bc0a95851a8d74a2",
+    "artifact_sha256": "1ff0d600cc03500dbf6a30f2febca0fdbb3afa1970dc2daaaac3b2fb94c05e3e",
+    "local_run": "native-runs/run-toj3s48a",
+    "samples": [
+      {
+        "ms": 1300,
+        "expected_state": "disabled",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          828,
+          2141,
+          2813
+        ],
+        "match": true,
+        "screenshot": "sample-001.png"
+      },
+      {
+        "ms": 4800,
+        "expected_state": "a_green",
+        "expected_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          4844,
+          8360,
+          9485
+        ],
+        "match": true,
+        "screenshot": "sample-002.png"
+      },
+      {
+        "ms": 14500,
+        "expected_state": "a_yellow",
+        "expected_outputs": [
+          "a_yellow",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          4844,
+          18047,
+          19219
+        ],
+        "match": false,
+        "screenshot": "sample-003.png"
+      },
+      {
+        "ms": 17200,
+        "expected_state": "clear_to_b",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_yellow"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          4844,
+          20750,
+          21969
+        ],
+        "match": false,
+        "screenshot": "sample-004.png"
+      },
+      {
+        "ms": 20400,
+        "expected_state": "b_green",
+        "expected_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          4844,
+          23938,
+          25157
+        ],
+        "match": false,
+        "screenshot": "sample-005.png"
+      },
+      {
+        "ms": 29400,
+        "expected_state": "b_yellow",
+        "expected_outputs": [
+          "a_red",
+          "b_yellow"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          4844,
+          32953,
+          34157
+        ],
+        "match": false,
+        "screenshot": "sample-006.png"
+      },
+      {
+        "ms": 32200,
+        "expected_state": "startup",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          4844,
+          35750,
+          36891
+        ],
+        "match": false,
+        "screenshot": "sample-007.png"
+      },
+      {
+        "ms": 33500,
+        "expected_state": "disabled",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          38172,
+          39469,
+          40063
+        ],
+        "match": true,
+        "screenshot": "sample-008.png"
+      },
+      {
+        "ms": 33600,
+        "expected_state": "disabled",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          38172,
+          40094,
+          40703
+        ],
+        "match": true,
+        "screenshot": "sample-009.png"
+      },
+      {
+        "ms": 34000,
+        "expected_state": "startup",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          43063,
+          43469,
+          44953
+        ],
+        "match": false,
+        "screenshot": "sample-010.png"
+      },
+      {
+        "ms": 37000,
+        "expected_state": "a_green",
+        "expected_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "input_discrepancies": {},
+        "conflicts": [],
+        "observation_ms": [
+          43063,
+          46485,
+          47797
+        ],
+        "match": true,
+        "screenshot": "sample-011.png"
+      }
+    ]
+  }
+}

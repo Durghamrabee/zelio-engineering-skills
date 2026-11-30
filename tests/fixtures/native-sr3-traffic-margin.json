@@ -1,0 +1,137 @@
+{
+  "id": "traffic_margin_check",
+  "steps": [
+    {
+      "inputs": {
+        "enable": false
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "disabled",
+      "expect_outputs": [
+        "a_red",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 3500,
+      "expect_state": "a_green",
+      "expect_outputs": [
+        "a_green",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 9700,
+      "expect_state": "a_yellow",
+      "expect_outputs": [
+        "a_yellow",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 2700,
+      "expect_state": "clear_to_b",
+      "expect_outputs": [
+        "a_red",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 3200,
+      "expect_state": "b_green",
+      "expect_outputs": [
+        "a_red",
+        "b_green"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 9000,
+      "expect_state": "b_yellow",
+      "expect_outputs": [
+        "a_red",
+        "b_yellow"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 2800,
+      "expect_state": "startup",
+      "expect_outputs": [
+        "a_red",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": false
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "disabled",
+      "expect_outputs": [
+        "a_red",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": false
+      },
+      "powered": true,
+      "ms": 100,
+      "expect_state": "disabled",
+      "expect_outputs": [
+        "a_red",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 400,
+      "expect_state": "startup",
+      "expect_outputs": [
+        "a_red",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 3000,
+      "expect_state": "a_green",
+      "expect_outputs": [
+        "a_green",
+        "b_red"
+      ]
+    }
+  ]
+}

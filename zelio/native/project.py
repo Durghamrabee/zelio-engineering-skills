@@ -4,14 +4,11 @@ import hashlib
 import json
 from pathlib import Path
 
+from .ladder import ACTIONS, TARGETS, address_parts, compile_rows
 from zelio.engineering.engine import analyze
 from zelio.spec import unique_object
 
 from .environment import NativeError
-
-TEMPLATE = {"SR2A101FU": "SR2B121BD_motor.zm2"}
-CAPACITY = {"I": 6, "IB": 0, "Q": 4}
-
 
 def read_project(path, stimulus=None):
     data = path.read_bytes()
@@ -38,7 +35,8 @@ def plan(project):
         key in hardware for key in ("io_extension", "network_extension")
     ):
         blockers.append("Only base LD projects without communications options can be generated")
-    if model not in TEMPLATE:
+    target = TARGETS.get(model)
+    if target is None or target.reference_sha256:
         blockers.append(f"No reviewed template candidate for {model}")
     if any(project[key] for key in ("analog_inputs", "timers", "counters")) or project.get("behavior"):
         blockers.append("Analog, timer and counter translation is outside the reviewed generation subset")
@@ -54,21 +52,42 @@ def plan(project):
     if any(address[0] not in "IQM" or (address[0] != "I" and not address[1:].isdigit())
            for address in symbols.values()):
         blockers.append("Use reviewed I, Q and numeric M addresses")
-    rows = []
-    if not blockers:
-        def suffix(name):
-            address = symbols[name][1:]
-            return int(address) if address.isdigit() else address
+    return {"model": model, "template_candidate": target.template_name if target and not target.reference_sha256 else None,
+            "eligible": not blockers, "blockers": blockers,
+            "rows": [] if blockers else compile_rows(project, symbols)}
 
-        for net in project["networks"]:
-            coil = net["coil"]
-            rows.append({
-                "contacts": [[index, symbols[item["signal"]][0], suffix(item["signal"]), item["nc"]]
-                             for index, item in enumerate(net["branches"][0], 1)],
-                "coil": [symbols[coil["target"]][0], suffix(coil["target"]), coil["action"]],
-            })
-    return {"model": model, "template_candidate": TEMPLATE.get(model),
-            "eligible": not blockers, "blockers": blockers, "rows": rows}
+
+def reference_plan(project, template):
+    model = project["hardware"]["model"]
+    target = TARGETS.get(model)
+    with template.open("rb") as stream:
+        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    if target is None or digest != target.reference_sha256:
+        raise NativeError("template_mismatch", "Reference does not match this model's verified blank template digest")
+    hardware = project["hardware"]
+    if (hardware.get("language", "LD") != "LD" or hardware["communication"]
+            or {"io_extension", "network_extension"} & hardware.keys()):
+        raise NativeError("unsupported_project", "The reference supports base LD without communications")
+    if project["analog_inputs"] or not project["networks"]:
+        raise NativeError("unsupported_project", "Expected discrete-only LD networks")
+    if any(timer["mode"] != "A" or timer["retain"] for timer in project["timers"].values()):
+        raise NativeError("unsupported_project", "Only non-retained type A timer presets are supported")
+    if any(counter["mode"] != "TO" or counter["retain"] or counter["preset"] <= 0
+           for counter in project["counters"].values()):
+        raise NativeError("unsupported_project", "Only non-retained TO counters with positive presets are supported")
+    if any(relay["retain"] for relay in project["internal_relays"].values()):
+        raise NativeError("unsupported_project", "Retained relays are unsupported")
+    if any(net["coil"]["action"] not in ACTIONS for net in project["networks"]):
+        raise NativeError("unsupported_project", "At least one coil action is outside the reference profile")
+    sections = ("digital_inputs", "digital_outputs", "internal_relays", "timers", "counters")
+    symbols = {name: point["address"] for section in sections for name, point in project[section].items()}
+    return {"model": model, "eligible": True, "blockers": [], "template_candidate": target.template_name,
+            "reference_sha256": digest, "rows": compile_rows(project, symbols),
+            "timing_status": "experimental" if project["timers"] else "no_native_timers",
+            "timers": {address_parts(timer["address"])[1]: timer["presets_ms"][0] / 1000
+                       for timer in project["timers"].values()},
+            "counters": {address_parts(counter["address"])[1]: counter["preset"]
+                         for counter in project["counters"].values()}}
 
 
 def specification(adapter, directory, proposed):
@@ -77,7 +96,21 @@ def specification(adapter, directory, proposed):
     template = proposed["template_candidate"]
     capacities = adapter.hardware().get(template, {})
     observed = {"I": capacities.get("I"), "IB": capacities.get("IB", 0), "Q": capacities.get("Q")}
-    if any(type(observed[key]) is not int or observed[key] != count for key, count in CAPACITY.items()):
-        raise NativeError("template_mismatch", "Candidate template lacks the expected SR2A101FU terminal signature")
+    target = TARGETS[proposed["model"]]
+    if any(type(observed[key]) is not int or observed[key] != count
+           for key, count in zip(("I", "IB", "Q"), target.capacity)):
+        raise NativeError("template_mismatch", f"Candidate template lacks the expected {target.model} inventory signature")
+    if target.reference_sha256 and any(capacities.get(bank) != 28 for bank in ("M", "N", "T", "C")):
+        raise NativeError("template_mismatch", "Reference inventory lacks the expected LD resource banks")
     path = Path(directory) / "templates" / template
-    return {"rows": proposed["rows"], "template_path": str(path)}
+    return {"rows": proposed["rows"], "template_path": str(path),
+            **{key: proposed[key] for key in ("timers", "counters") if proposed.get(key)}}
+
+
+def stage_reference(source, directory, proposed):
+    data = source.read_bytes()
+    if hashlib.sha256(data).hexdigest() != proposed["reference_sha256"]:
+        raise NativeError("template_mismatch", "Reference changed during staging")
+    destination = directory / "templates" / proposed["template_candidate"]
+    with destination.open("xb") as stream:
+        stream.write(data)

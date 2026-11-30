@@ -40,6 +40,8 @@ Advanced traces show commanded and observed outputs, declared observed conflicts
 
 ## Native commands
 
+The unreleased SR3B261BD path accepts `--template reference-projects/blank.zm2` for inspect and generate. Dry-run shows the lowered rows and timing status. Real timed generation also requires `--experimental-timing`. For sampled diagnostic runs, `native simulate --schedule absolute` schedules successive unchanged-input samples from the last input update. [Phase 5 limitations](native-phase5.md)
+
 Use `native simulate --screenshots` to record both simulated discrete I/O panels after each sampled read. File names are included in the evidence JSON. Screenshot capture adds wall-clock overhead and does not change the scheduled holds.
 
 ```text

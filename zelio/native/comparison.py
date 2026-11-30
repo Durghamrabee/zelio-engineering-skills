@@ -18,26 +18,36 @@ def scenario_inputs(project, scenario_id):
         for step in scenario["steps"]]
 
 
-def capture(adapter, plan, screenshots=None):
+def capture(adapter, plan, screenshots=None, *, absolute=False):
     adapter.require("set_input", "read_io")
     if screenshots is not None:
         adapter.require("screenshot")
     rows = []
     previous = {}
     origin = monotonic()
+    applied = origin
+    deadline = origin
     for step in plan:
         for address, value in step["inputs"].items():
             if previous.get(address) is not value:
                 adapter.set_input(address, value)
+        if not absolute or previous != step["inputs"]:
+            applied = monotonic()
+            deadline = applied
         previous = step["inputs"]
-        applied = monotonic()
-        sleep(step["hold_ms"] / 1000)
+        deadline += step["hold_ms"] / 1000
+        if absolute:
+            sleep(max(0, deadline - monotonic()))
+        else:
+            sleep(step["hold_ms"] / 1000)
         before = monotonic()
         data = adapter.read_io()
         after = monotonic()
         row = {"hold_ms": step["hold_ms"], "applied_ms": round((applied - origin) * 1000),
                "read_started_ms": round((before - origin) * 1000),
                "read_finished_ms": round((after - origin) * 1000), **data}
+        if absolute:
+            row["target_ms"] = round((deadline - origin) * 1000)
         if screenshots is not None:
             filename = f"sample-{len(rows) + 1:03}.png"
             adapter.screenshot(screenshots / filename)
@@ -61,6 +71,8 @@ def compare(project, digest, scenario_id, offline, evidence):
     addresses = {name: point["address"] for name, point in project["digital_outputs"].items()}
     samples = []
     previous_end = 0
+    previous_inputs = None
+    anchor = group_elapsed = 0
     for row, stimulus, expected in zip(observed, plan, offline):
         if not isinstance(row, dict) or type(row.get("hold_ms")) is not int or row["hold_ms"] != stimulus["hold_ms"]:
             raise NativeError("invalid_evidence", "Evidence hold time differs from the stimulus schedule")
@@ -69,9 +81,22 @@ def compare(project, digest, scenario_id, offline, evidence):
                for values in (inputs, outputs)):
             raise NativeError("invalid_evidence", "I/O evidence must be Boolean maps")
         timing = [row.get(key) for key in ("applied_ms", "read_started_ms", "read_finished_ms")]
-        if (any(type(value) is not int for value in timing) or not previous_end <= timing[0] <= timing[1] <= timing[2]
-                or timing[1] - timing[0] < stimulus["hold_ms"] - 1):
+        if (any(type(value) is not int for value in timing)
+                or not 0 <= timing[0] <= timing[1] <= timing[2] or timing[1] < previous_end):
             raise NativeError("invalid_evidence", "Observation window is missing or inconsistent")
+        if "target_ms" in row:
+            if previous_inputs != stimulus["inputs"]:
+                if timing[0] < previous_end:
+                    raise NativeError("invalid_evidence", "Input application precedes the prior observation")
+                anchor, group_elapsed = timing[0], 0
+            group_elapsed += stimulus["hold_ms"]
+            target = row["target_ms"]
+            if (type(target) is not int or timing[0] != anchor
+                    or abs(target - anchor - group_elapsed) > 1 or timing[2] < target - 1):
+                raise NativeError("invalid_evidence", "Absolute target is inconsistent with the input schedule")
+        elif timing[0] < previous_end or timing[1] - timing[0] < stimulus["hold_ms"] - 1:
+            raise NativeError("invalid_evidence", "Observation window is missing or inconsistent")
+        previous_inputs = stimulus["inputs"]
         previous_end = timing[2]
         missing = sorted(set(addresses.values()) - outputs.keys())
         active = {name for name, address in addresses.items() if outputs.get(address)}
@@ -92,6 +117,8 @@ def compare(project, digest, scenario_id, offline, evidence):
             "sample_delay_ms": timing[1] - expected["ms"],
             "match": not missing and not differences and not conflicts and active == expected_active,
         })
+        if "target_ms" in row:
+            samples[-1]["target_lateness_ms"] = timing[1] - row["target_ms"]
     return {"samples_match": all(row["match"] for row in samples), "samples": samples,
             "evidence_origin": evidence.get("origin", "supplied"),
             "expected_timers": project["timers"],

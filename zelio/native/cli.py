@@ -15,7 +15,7 @@ from zelio.spec import unique_object
 from .adapter import TOOLS, approved_session, artifact_path
 from .comparison import capture, compare, scenario_inputs
 from .environment import NativeError, doctor
-from .project import plan, read_project, specification
+from .project import plan, read_project, reference_plan, specification, stage_reference
 
 
 def local_path(path):
@@ -59,12 +59,19 @@ def parser_for_native():
             p.add_argument("evidence", type=Path)
         if name == "simulate":
             p.add_argument("--screenshots", action="store_true", help="Capture a PNG after each observed sample")
+            p.add_argument("--schedule", choices=("hold", "absolute"), default="hold",
+                           help="Schedule unchanged-input samples from the last input update")
         if name == "capabilities":
             p.add_argument("--probe", choices=tuple(TOOLS))
         if name == "inspect":
             p.add_argument("project", type=Path, nargs="?", help="Engineering project JSON")
             p.add_argument("--zm2", type=Path, help="Inspect native file metadata without opening")
             p.add_argument("--validate-builder", action="store_true")
+        if name in {"inspect", "generate"}:
+            p.add_argument("--template", type=Path, help="Private verified editor-authored blank reference")
+        if name == "generate":
+            p.add_argument("--experimental-timing", action="store_true",
+                           help="Acknowledge unresolved native timing for timer projects")
     return parser
 
 
@@ -107,7 +114,7 @@ def invoke(args, state):
                     result["templates"] = adapter.hardware()
         return result, 0
     if command == "inspect":
-        if (args.project is None) == (args.zm2 is None) or (args.zm2 and args.validate_builder):
+        if (args.project is None) == (args.zm2 is None) or (args.zm2 and (args.validate_builder or args.template)):
             raise NativeError("inspect_source", "Choose an engineering project or --zm2 metadata inspection")
         if args.zm2:
             artifact = artifact_path(local_path(args.zm2), ".zm2")
@@ -124,18 +131,26 @@ def invoke(args, state):
         result = compare(project, digest, args.scenario, rows, evidence)
         return result, 0 if result["samples_match"] else 3
     if command in {"inspect", "generate"}:
-        proposed = plan(project)
+        template = local_path(args.template)
+        proposed = reference_plan(project, artifact_path(template, ".zm2")) if template else plan(project)
         if (command == "inspect" and not args.validate_builder) or getattr(args, "dry_run", False):
             return {"project_sha256": digest, "external_execution": False, **proposed}, 0
         if not proposed["eligible"]:
             raise NativeError("unsupported_project", "; ".join(proposed["blockers"]))
+        if command == "generate" and proposed.get("timing_status") == "experimental" and not args.experimental_timing:
+            raise NativeError("experimental_timing", "Timed reference generation requires --experimental-timing")
         begin()
         with session("builder") as (adapter, _):
+            if template:
+                stage_reference(template, adapter.workspace, proposed)
             spec = specification(adapter, adapter.workspace, proposed)
             if command == "inspect":
                 return {"project_sha256": digest, "builder_validation": adapter.validate(spec)}, 0
             result = adapter.generate(spec, state["run"] / "generated.zm2")
         result["project_sha256"] = digest
+        if template:
+            result["reference_sha256"] = proposed["reference_sha256"]
+            result["timing_status"] = proposed["timing_status"]
         if doctor(upstream, exe)["backends"]["desktop"]["locally_available"]:
             try:
                 with session("desktop") as (adapter, environment):
@@ -180,8 +195,12 @@ def invoke(args, state):
             return adapter.read_io(), 0
         if command == "screenshot":
             return adapter.screenshot(state["run"] / "simulation.png"), 0
-        samples = (capture(adapter, stimulus, screenshots=state["run"]) if args.screenshots
-                   else capture(adapter, stimulus))
+        options = {}
+        if args.screenshots:
+            options["screenshots"] = state["run"]
+        if args.schedule == "absolute":
+            options["absolute"] = True
+        samples = capture(adapter, stimulus, **options)
         evidence = {"origin": "local_hidden_desktop_mcp", "project_sha256": digest,
                     "artifact_sha256": hashlib.sha256(staged.read_bytes()).hexdigest(),
                     "scenario": args.scenario, "model": project["hardware"]["model"],

@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Added private SR3B261BD reference staging, reusable symbolic row lowering and absolute sample targets.
+- Verified SR3B261BD discrete, relay, latch, lowered parallel and basic counter fixtures in ZelioSoft2. Timed generation is experimental.
+- Recorded the generated traffic run and its unresolved difference from Python. The v0.5.0 release is held.
+
 ## 0.4.1 — 2026-11-30
 
 - Require MCP Python SDK 1.x for the pinned FastMCP backend.

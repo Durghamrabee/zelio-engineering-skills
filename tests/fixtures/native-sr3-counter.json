@@ -1,0 +1,232 @@
+{
+  "schema_version": 2,
+  "name": "Native sr3-counter",
+  "hardware": {
+    "model": "SR3B261BD",
+    "communication": false
+  },
+  "requirements": [
+    "Verify the generated ladder in the offline editor."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "enable"
+    },
+    "pulse": {
+      "address": "I2",
+      "label": "pulse"
+    },
+    "reset": {
+      "address": "I3",
+      "label": "reset"
+    }
+  },
+  "analog_inputs": {},
+  "digital_outputs": {
+    "lamp": {
+      "address": "Q1",
+      "label": "Lamp"
+    }
+  },
+  "internal_relays": {},
+  "timers": {},
+  "counters": {
+    "block": {
+      "address": "C1",
+      "mode": "TO",
+      "preset": 2,
+      "retain": false
+    }
+  },
+  "networks": [
+    {
+      "id": "row_1",
+      "branches": [
+        [
+          {
+            "signal": "enable",
+            "nc": false
+          },
+          {
+            "signal": "pulse",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "block",
+        "action": "count"
+      }
+    },
+    {
+      "id": "row_2",
+      "branches": [
+        [
+          {
+            "signal": "reset",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "block",
+        "action": "counter_reset"
+      }
+    },
+    {
+      "id": "row_3",
+      "branches": [
+        [
+          {
+            "signal": "enable",
+            "nc": false
+          },
+          {
+            "signal": "block",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "lamp",
+        "action": "direct"
+      }
+    }
+  ],
+  "states": {
+    "idle": {
+      "outputs": []
+    },
+    "lit": {
+      "outputs": [
+        "lamp"
+      ]
+    }
+  },
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "lit",
+      "when": {
+        "done": true
+      }
+    },
+    {
+      "from": "lit",
+      "to": "idle",
+      "when": {
+        "done": false
+      }
+    }
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "idle",
+    "shutdown": "idle",
+    "recovery": "idle",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [],
+    "forbidden_transitions": [],
+    "notes": [
+      "Simulation only."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "verify",
+      "steps": [
+        {
+          "inputs": {
+            "enable": true,
+            "reset": true
+          },
+          "powered": true,
+          "ms": 500,
+          "expect_state": "idle",
+          "expect_outputs": []
+        },
+        {
+          "inputs": {
+            "enable": true
+          },
+          "powered": true,
+          "ms": 500,
+          "expect_state": "idle",
+          "expect_outputs": []
+        },
+        {
+          "inputs": {
+            "enable": true,
+            "pulse": true
+          },
+          "powered": true,
+          "ms": 500,
+          "expect_state": "idle",
+          "expect_outputs": []
+        },
+        {
+          "inputs": {
+            "enable": true,
+            "pulse": true
+          },
+          "powered": true,
+          "ms": 500,
+          "expect_state": "idle",
+          "expect_outputs": []
+        },
+        {
+          "inputs": {
+            "enable": true
+          },
+          "powered": true,
+          "ms": 500,
+          "expect_state": "idle",
+          "expect_outputs": []
+        },
+        {
+          "inputs": {
+            "enable": true,
+            "pulse": true
+          },
+          "powered": true,
+          "ms": 500,
+          "expect_state": "lit",
+          "expect_outputs": [
+            "lamp"
+          ]
+        },
+        {
+          "inputs": {
+            "enable": true
+          },
+          "powered": true,
+          "ms": 500,
+          "expect_state": "lit",
+          "expect_outputs": [
+            "lamp"
+          ]
+        },
+        {
+          "inputs": {
+            "enable": true,
+            "reset": true
+          },
+          "powered": true,
+          "ms": 500,
+          "expect_state": "idle",
+          "expect_outputs": []
+        }
+      ]
+    }
+  ],
+  "behavior": {
+    "counters": {
+      "done": {
+        "block": "block",
+        "pulse": "pulse",
+        "reset": "reset"
+      }
+    }
+  }
+}

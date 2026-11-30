@@ -1,0 +1,77 @@
+{
+  "id": "timing_samples",
+  "steps": [
+    {
+      "inputs": {
+        "enable": true,
+        "drive": false
+      },
+      "powered": true,
+      "ms": 0,
+      "expect_state": "idle",
+      "expect_outputs": []
+    },
+    {
+      "inputs": {
+        "enable": true,
+        "drive": true
+      },
+      "powered": true,
+      "ms": 800,
+      "expect_state": "idle",
+      "expect_outputs": []
+    },
+    {
+      "inputs": {
+        "enable": true,
+        "drive": true
+      },
+      "powered": true,
+      "ms": 1400,
+      "expect_state": "idle",
+      "expect_outputs": []
+    },
+    {
+      "inputs": {
+        "enable": true,
+        "drive": true
+      },
+      "powered": true,
+      "ms": 1400,
+      "expect_state": "idle",
+      "expect_outputs": []
+    },
+    {
+      "inputs": {
+        "enable": true,
+        "drive": true
+      },
+      "powered": true,
+      "ms": 1500,
+      "expect_state": "lit",
+      "expect_outputs": [
+        "lamp"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true,
+        "drive": false
+      },
+      "powered": true,
+      "ms": 1000,
+      "expect_state": "idle",
+      "expect_outputs": []
+    },
+    {
+      "inputs": {
+        "enable": true,
+        "drive": true
+      },
+      "powered": true,
+      "ms": 1000,
+      "expect_state": "idle",
+      "expect_outputs": []
+    }
+  ]
+}

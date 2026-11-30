@@ -98,6 +98,14 @@ def install():
                 title = {"Entradas DIG": "Discrete inputs", "Salidas DIG": "Discrete outputs"}.get(title, title)
             return super()._find_dig_panel(title)
 
+        @staticmethod
+        def _names_for_count(prefix, count):
+            if prefix == "I" and count == 16:
+                return ["I" + suffix for suffix in "123456789ABCDEFG"]
+            if prefix == "Q" and count == 10:
+                return ["Q" + suffix for suffix in "123456789A"]
+            return original_class._names_for_count(prefix, count)
+
         def screenshot(self, hwnd, save_path):
             if not self.running or hwnd != self.main_hwnd:
                 return super().screenshot(hwnd, save_path)
@@ -115,4 +123,5 @@ def install():
             image.save(save_path, format="PNG")
             return save_path
 
+    original_class = upstream.HiddenDesktopSession
     upstream.HiddenDesktopSession = Desktop
