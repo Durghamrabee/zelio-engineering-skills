@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 0.7.0 development
+
+- Add a separate versioned FBD graph schema, typed wiring and hardware validation, sampled simulation and SVG rendering.
+- Add 15 modeled FBD blocks, five hardware endpoint kinds, eight offline example graphs and an evidence-graded block inventory.
+- Report unsupported native FBD capabilities explicitly. Keep stable and the native preview tag unchanged.
+
 ### 0.6.0 development
 
 - Add 34 standard offline hardware profiles, separate special-reference evidence, expansion terminal maps and lifecycle records.

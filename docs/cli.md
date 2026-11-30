@@ -96,3 +96,19 @@ python -m zelio hardware versions
 - `native-status [MODEL]` returns separate evidence levels for each model. `versions` reports stable, native preview and development metadata. The existing `--version` continues to report the stable release.
 
 Configuration or validation failure, an unknown reference or an empty recommendation result returns exit status 2. A successful command returns 0. Review nominal supply, load, firmware, and native observations independently of the offline result.
+
+## FBD engineering commands
+
+```powershell
+python -m zelio fbd list-blocks
+python -m zelio fbd inspect-block TIMER_AC
+python -m zelio fbd validate fbd-examples/boolean/project.json
+python -m zelio fbd simulate fbd-examples/ventilation/project.json --scenario verify
+python -m zelio fbd diagram fbd-examples/temperature/project.json --output temperature.svg
+python -m zelio fbd report fbd-examples/alarm/project.json
+python -m zelio fbd compatibility fbd-examples/boolean/project.json SR3B101BD
+```
+
+The FBD commands read the [separate graph format](fbd-ir.md). Validation reports schema, port, connection, dependency and hardware findings. Simulation compares declared expected outputs, returns per-sample results, and does not start software or hardware. Reports include links by source endpoint, mapped I/O, execution order, resources and scenario results. Compatibility checks the specified base against the graph's existing addresses and expansions.
+
+Commands return JSON except for SVG emitted by a successful `diagram`. With `--output` the SVG is written to a fresh file and existing paths are preserved. Exit status 2 signals invalid input, an unsupported block or configuration, an assertion failure, or an output-path error. See [supported blocks](fbd-catalog.md) and [native FBD limits](native-fbd-feasibility.md).

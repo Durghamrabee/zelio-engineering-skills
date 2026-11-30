@@ -1,5 +1,15 @@
 # Implementation reports
 
+## Phase 7 offline FBD engine
+
+Development advances to v0.7.0.dev0 after validating the separate FBD graph schema, every implemented block, hardware terminal and type checks, conflict and cycle diagnostics, timer and counter boundaries, deterministic SVGs and all eight example scenarios. This is an offline development gate. The stable version and experimental LD tag remain unchanged.
+
+The block inventory records 60 documented entries, 42 of them identified in the installed SR2B121FU palette. Fifteen blocks have typed offline execution and five endpoint types have hardware-backed mapping. The other 40 entries retain their official names and section references. Their full port, parameter, memory and resource profiles remain incomplete. LD and FBD remain separate representations. FBD execution compiles immediate links into a deterministic order, reads explicitly declared feedback from the prior sample, applies hardware-specific I/O restrictions, and clears modeled state when powered off. Unsupported combinations fail explicitly. [Block catalog](fbd-catalog.md) · [Graph schema and semantics](fbd-ir.md)
+
+The eight FBD examples add 44 passing assertions with committed deterministic SVGs and native checklists. The default suite passed 101 tests and skipped three opt-in cases. The approved LD native suite passed 33 tests and skipped its optional traffic case. All 20 existing skills and 16 original projects remain, with the 36 base references, 34 offline profiles, 22 module records, 145 original project assertions, 11 traffic overlay assertions, 707 native traffic observations and seven original hashes preserved. [FBD examples](../fbd-examples/README.md) · [Native traffic evidence](native-phase5d-evidence.json)
+
+The native probe opened an unsaved editor worksheet, inspected its palette and made no controller connection. Native FBD generation, semantic inspection, and validated simulation remain unsupported. The feasibility guide lists exact editor-authored reference requests and unresolved block semantics. No proprietary native project, template or screenshot was added. [Native FBD feasibility](native-fbd-feasibility.md)
+
 ## Phase 6 hardware engine
 
 The installed ZelioSoft2 5.4.3.0 catalog and Schneider reference tables identify 34 standard SR2/SR3 bases. Two additional special references have documented identities only. The expanded catalog contains 22 module/accessory records. Coverage is 34/34 standard bases for implemented, tested offline terminal profiles. Native generation was tested for two bases and simulation was observed for three, including a limited manual-only SR3B262BD observation. Of the standard bases, 32 have no tested generator and 31 have no native simulation evidence. [Catalog and measurement scope](hardware-catalog.md) · [Native compatibility matrix](native-compatibility.md)

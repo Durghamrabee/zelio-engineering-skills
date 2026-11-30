@@ -8,13 +8,13 @@ SCHEMA = json.loads(Path(__file__).with_name("project.schema.json").read_text(en
 TYPES = {"object": dict, "array": list, "integer": int, "string": str, "boolean": bool}
 
 
-def check_shape(value, schema, path, findings):
+def check_shape(value, schema, path, findings, *, root=SCHEMA):
     if "anyOf" in schema:
         if not any(type(value) is TYPES[option["type"]] for option in schema["anyOf"]):
             findings.add("error", "schema", path, "Expected a Boolean or integer")
         return
     if "$ref" in schema:
-        schema = SCHEMA["$defs"][schema["$ref"].split("/")[-1]]
+        schema = root["$defs"][schema["$ref"].split("/")[-1]]
     kind = schema.get("type")
     if kind and type(value) is not TYPES[kind]:
         findings.add("error", "schema", path, f"Expected {kind}")
@@ -31,18 +31,18 @@ def check_shape(value, schema, path, findings):
         for key, item in value.items():
             child = f"{path}.{key}"
             if "propertyNames" in schema:
-                check_shape(key, schema["propertyNames"], child, findings)
+                check_shape(key, schema["propertyNames"], child, findings, root=root)
             if key in properties:
-                check_shape(item, properties[key], child, findings)
+                check_shape(item, properties[key], child, findings, root=root)
             elif extra is False:
                 findings.add("error", "schema", child, "Unexpected field")
             else:
-                check_shape(item, extra, child, findings)
+                check_shape(item, extra, child, findings, root=root)
     elif kind == "array":
         if not schema.get("minItems", 0) <= len(value) <= schema.get("maxItems", len(value)):
             findings.add("error", "schema", path, "Invalid number of items")
         for index, item in enumerate(value):
-            check_shape(item, schema["items"], f"{path}[{index}]", findings)
+            check_shape(item, schema["items"], f"{path}[{index}]", findings, root=root)
         if schema.get("uniqueItems") and len({json.dumps(item, sort_keys=True) for item in value}) != len(value):
             findings.add("error", "schema", path, "Duplicate items")
     elif kind == "string":

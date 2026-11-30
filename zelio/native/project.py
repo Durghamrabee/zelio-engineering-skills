@@ -13,6 +13,8 @@ from .environment import NativeError
 def read_project(path, stimulus=None):
     data = path.read_bytes()
     project = json.loads(data, object_pairs_hook=unique_object)
+    if isinstance(project, dict) and "fbd_version" in project:
+        raise NativeError("unsupported_native_fbd", "The reviewed native backend has no FBD graph capability")
     digest = hashlib.sha256(data).hexdigest()
     if stimulus is not None:
         if not isinstance(project, dict) or "scenarios" not in project:

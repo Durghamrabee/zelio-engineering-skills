@@ -1,0 +1,138 @@
+{
+  "fbd_version": 1,
+  "name": "Water tank level control",
+  "description": "Latch filling at the low switch and cancel it at the high switch or disable. High wins on contradictory requests.",
+  "hardware": {
+    "model": "SR2B121BD"
+  },
+  "inputs": {
+    "enable": {
+      "address": "I1",
+      "type": "bool"
+    },
+    "low": {
+      "address": "I2",
+      "type": "bool"
+    },
+    "high": {
+      "address": "I3",
+      "type": "bool"
+    }
+  },
+  "outputs": {
+    "fill": {
+      "address": "Q1",
+      "type": "bool",
+      "source": "memory.q"
+    }
+  },
+  "nodes": [
+    {
+      "id": "disabled",
+      "block": "NOT",
+      "inputs": {
+        "a": "enable.value"
+      }
+    },
+    {
+      "id": "start",
+      "block": "AND",
+      "inputs": {
+        "a": "enable.value",
+        "b": "low.value"
+      }
+    },
+    {
+      "id": "stop",
+      "block": "OR",
+      "inputs": {
+        "a": "disabled.q",
+        "b": "high.value"
+      }
+    },
+    {
+      "id": "memory",
+      "block": "SET_RESET",
+      "inputs": {
+        "set": "start.q",
+        "reset": "stop.q"
+      },
+      "parameters": {
+        "priority": "reset"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "verify",
+      "steps": [
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": false,
+            "low": true,
+            "high": false
+          },
+          "expect": {
+            "fill": false
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": true,
+            "low": true,
+            "high": false
+          },
+          "expect": {
+            "fill": true
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": true,
+            "low": false,
+            "high": false
+          },
+          "expect": {
+            "fill": true
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": true,
+            "low": true,
+            "high": true
+          },
+          "expect": {
+            "fill": false
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": true,
+            "low": true,
+            "high": false
+          },
+          "expect": {
+            "fill": true
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": false,
+            "low": true,
+            "high": false
+          },
+          "expect": {
+            "fill": false
+          }
+        }
+      ]
+    }
+  ]
+}

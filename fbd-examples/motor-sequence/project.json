@@ -1,0 +1,112 @@
+{
+  "fbd_version": 1,
+  "name": "Motor sequencing",
+  "description": "Command the lead motor while enabled. Command the follower after lead confirmation has been held for two sampled seconds.",
+  "hardware": {
+    "model": "SR2B121BD"
+  },
+  "inputs": {
+    "enable": {
+      "address": "I1",
+      "type": "bool"
+    },
+    "lead_ok": {
+      "address": "I2",
+      "type": "bool"
+    }
+  },
+  "outputs": {
+    "lead": {
+      "address": "Q1",
+      "type": "bool",
+      "source": "enable.value"
+    },
+    "follower": {
+      "address": "Q2",
+      "type": "bool",
+      "source": "delay.q"
+    }
+  },
+  "nodes": [
+    {
+      "id": "qualify",
+      "block": "AND",
+      "inputs": {
+        "a": "enable.value",
+        "b": "lead_ok.value"
+      }
+    },
+    {
+      "id": "delay",
+      "block": "TIMER_AC",
+      "inputs": {
+        "command": "qualify.q"
+      },
+      "parameters": {
+        "delay_ms": 2000
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "verify",
+      "steps": [
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": true,
+            "lead_ok": false
+          },
+          "expect": {
+            "lead": true,
+            "follower": false
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": true,
+            "lead_ok": true
+          },
+          "expect": {
+            "lead": true,
+            "follower": false
+          }
+        },
+        {
+          "ms": 1999,
+          "inputs": {
+            "enable": true,
+            "lead_ok": true
+          },
+          "expect": {
+            "lead": true,
+            "follower": false
+          }
+        },
+        {
+          "ms": 1,
+          "inputs": {
+            "enable": true,
+            "lead_ok": true
+          },
+          "expect": {
+            "lead": true,
+            "follower": true
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": false,
+            "lead_ok": true
+          },
+          "expect": {
+            "lead": false,
+            "follower": false
+          }
+        }
+      ]
+    }
+  ]
+}

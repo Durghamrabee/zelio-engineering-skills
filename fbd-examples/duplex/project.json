@@ -1,0 +1,162 @@
+{
+  "fbd_version": 1,
+  "name": "Duplex pump alternation",
+  "description": "Alternate the selected pump at each new enabled demand. Drop both outputs on disable.",
+  "hardware": {
+    "model": "SR2B121BD"
+  },
+  "inputs": {
+    "enable": {
+      "address": "I1",
+      "type": "bool"
+    },
+    "demand": {
+      "address": "I2",
+      "type": "bool"
+    }
+  },
+  "outputs": {
+    "pump_a": {
+      "address": "Q1",
+      "type": "bool",
+      "source": "run_a.q"
+    },
+    "pump_b": {
+      "address": "Q2",
+      "type": "bool",
+      "source": "run_b.q"
+    }
+  },
+  "nodes": [
+    {
+      "id": "running",
+      "block": "AND",
+      "inputs": {
+        "a": "enable.value",
+        "b": "demand.value"
+      }
+    },
+    {
+      "id": "disabled",
+      "block": "NOT",
+      "inputs": {
+        "a": "enable.value"
+      }
+    },
+    {
+      "id": "select",
+      "block": "BISTABLE",
+      "inputs": {
+        "command": "running.q",
+        "reset": "disabled.q"
+      }
+    },
+    {
+      "id": "a_selected",
+      "block": "NOT",
+      "inputs": {
+        "a": "select.q"
+      }
+    },
+    {
+      "id": "run_a",
+      "block": "AND",
+      "inputs": {
+        "a": "running.q",
+        "b": "a_selected.q"
+      }
+    },
+    {
+      "id": "run_b",
+      "block": "AND",
+      "inputs": {
+        "a": "running.q",
+        "b": "select.q"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "verify",
+      "steps": [
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": false,
+            "demand": false
+          },
+          "expect": {
+            "pump_a": false,
+            "pump_b": false
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": true,
+            "demand": true
+          },
+          "expect": {
+            "pump_a": false,
+            "pump_b": true
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": true,
+            "demand": true
+          },
+          "expect": {
+            "pump_a": false,
+            "pump_b": true
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": true,
+            "demand": false
+          },
+          "expect": {
+            "pump_a": false,
+            "pump_b": false
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": true,
+            "demand": true
+          },
+          "expect": {
+            "pump_a": true,
+            "pump_b": false
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": false,
+            "demand": true
+          },
+          "expect": {
+            "pump_a": false,
+            "pump_b": false
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": true,
+            "demand": true
+          },
+          "expect": {
+            "pump_a": false,
+            "pump_b": true
+          }
+        }
+      ]
+    }
+  ]
+}

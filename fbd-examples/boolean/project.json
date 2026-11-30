@@ -1,0 +1,89 @@
+{
+  "fbd_version": 1,
+  "name": "Boolean logic demonstration",
+  "description": "Command the lamp when request is active and inhibit is clear.",
+  "hardware": {
+    "model": "SR2B121BD"
+  },
+  "inputs": {
+    "request": {
+      "address": "I1",
+      "type": "bool"
+    },
+    "inhibit": {
+      "address": "I2",
+      "type": "bool"
+    }
+  },
+  "outputs": {
+    "lamp": {
+      "address": "Q1",
+      "type": "bool",
+      "source": "permit.q"
+    }
+  },
+  "nodes": [
+    {
+      "id": "clear",
+      "block": "NOT",
+      "inputs": {
+        "a": "inhibit.value"
+      }
+    },
+    {
+      "id": "permit",
+      "block": "AND",
+      "inputs": {
+        "a": "request.value",
+        "b": "clear.q"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "verify",
+      "steps": [
+        {
+          "ms": 0,
+          "inputs": {
+            "request": false,
+            "inhibit": false
+          },
+          "expect": {
+            "lamp": false
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "request": false,
+            "inhibit": true
+          },
+          "expect": {
+            "lamp": false
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "request": true,
+            "inhibit": false
+          },
+          "expect": {
+            "lamp": true
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "request": true,
+            "inhibit": true
+          },
+          "expect": {
+            "lamp": false
+          }
+        }
+      ]
+    }
+  ]
+}

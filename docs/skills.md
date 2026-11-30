@@ -20,3 +20,5 @@ Open Codex from the repository root and invoke a skill by name, such as `$zelio-
 ## Hardware workflows
 
 Phase 6 extends the existing hardware, wiring and communications skills. Their guidance covers selection, read-only migration and expansion compatibility with the same tools and sources. The existing 20 manifests remain the supported set. [Hardware catalog](hardware-catalog.md) · [CLI reference](cli.md)
+
+Phase 7 extends `zelio-fbd` with typed graph validation, sampled simulation, SVG diagrams and native evidence boundaries. The existing skill covers the integrated workflow. [FBD catalog](fbd-catalog.md) · [Graph format](fbd-ir.md)

@@ -1,0 +1,112 @@
+{
+  "fbd_version": 1,
+  "name": "Timed ventilation control",
+  "description": "Start the ventilation command after an enabled demand has held for one sampled second. Stop immediately on disable.",
+  "hardware": {
+    "model": "SR2B121BD"
+  },
+  "inputs": {
+    "enable": {
+      "address": "I1",
+      "type": "bool"
+    },
+    "demand": {
+      "address": "I2",
+      "type": "bool"
+    }
+  },
+  "outputs": {
+    "fan": {
+      "address": "Q1",
+      "type": "bool",
+      "source": "timer.q"
+    }
+  },
+  "nodes": [
+    {
+      "id": "requested",
+      "block": "AND",
+      "inputs": {
+        "a": "enable.value",
+        "b": "demand.value"
+      }
+    },
+    {
+      "id": "timer",
+      "block": "TIMER_AC",
+      "inputs": {
+        "command": "requested.q"
+      },
+      "parameters": {
+        "delay_ms": 1000
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "verify",
+      "steps": [
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": true,
+            "demand": true
+          },
+          "expect": {
+            "fan": false
+          }
+        },
+        {
+          "ms": 999,
+          "inputs": {
+            "enable": true,
+            "demand": true
+          },
+          "expect": {
+            "fan": false
+          }
+        },
+        {
+          "ms": 1,
+          "inputs": {
+            "enable": true,
+            "demand": true
+          },
+          "expect": {
+            "fan": true
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": false,
+            "demand": true
+          },
+          "expect": {
+            "fan": false
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": true,
+            "demand": true
+          },
+          "expect": {
+            "fan": false
+          }
+        },
+        {
+          "ms": 1000,
+          "inputs": {
+            "enable": true,
+            "demand": true
+          },
+          "expect": {
+            "fan": true
+          }
+        }
+      ]
+    }
+  ]
+}

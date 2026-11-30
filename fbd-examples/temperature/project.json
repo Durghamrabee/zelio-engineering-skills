@@ -1,0 +1,107 @@
+{
+  "fbd_version": 1,
+  "name": "Temperature monitoring with hysteresis",
+  "description": "Raise the command above 150 raw ADC counts and clear it below 100. Retain the current alarm at both equalities.",
+  "hardware": {
+    "model": "SR2B121BD"
+  },
+  "inputs": {
+    "temperature": {
+      "address": "IB",
+      "type": "i16"
+    }
+  },
+  "outputs": {
+    "alarm": {
+      "address": "Q1",
+      "type": "bool",
+      "source": "band.q"
+    }
+  },
+  "nodes": [
+    {
+      "id": "lo",
+      "block": "NUM",
+      "parameters": {
+        "value": 100
+      }
+    },
+    {
+      "id": "hi",
+      "block": "NUM",
+      "parameters": {
+        "value": 150
+      }
+    },
+    {
+      "id": "band",
+      "block": "TRIGGER",
+      "inputs": {
+        "value": "temperature.value",
+        "off": "lo.q",
+        "on": "hi.q"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "verify",
+      "steps": [
+        {
+          "ms": 0,
+          "inputs": {
+            "temperature": 80
+          },
+          "expect": {
+            "alarm": false
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "temperature": 150
+          },
+          "expect": {
+            "alarm": false
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "temperature": 151
+          },
+          "expect": {
+            "alarm": true
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "temperature": 150
+          },
+          "expect": {
+            "alarm": true
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "temperature": 100
+          },
+          "expect": {
+            "alarm": true
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "temperature": 99
+          },
+          "expect": {
+            "alarm": false
+          }
+        }
+      ]
+    }
+  ]
+}

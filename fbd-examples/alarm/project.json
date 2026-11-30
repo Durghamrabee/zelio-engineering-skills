@@ -1,0 +1,150 @@
+{
+  "fbd_version": 1,
+  "name": "Alarm monitoring",
+  "description": "Latch the alarm until acknowledged after the fault clears. A second output indicates two sampled fault rising edges.",
+  "hardware": {
+    "model": "SR2B121BD"
+  },
+  "inputs": {
+    "fault": {
+      "address": "I1",
+      "type": "bool"
+    },
+    "ack": {
+      "address": "I2",
+      "type": "bool"
+    },
+    "clear_count": {
+      "address": "I3",
+      "type": "bool"
+    }
+  },
+  "outputs": {
+    "alarm": {
+      "address": "Q1",
+      "type": "bool",
+      "source": "latch.q"
+    },
+    "repeat": {
+      "address": "Q2",
+      "type": "bool",
+      "source": "history.q"
+    }
+  },
+  "nodes": [
+    {
+      "id": "latch",
+      "block": "SET_RESET",
+      "inputs": {
+        "set": "fault.value",
+        "reset": "ack.value"
+      },
+      "parameters": {
+        "priority": "set"
+      }
+    },
+    {
+      "id": "one",
+      "block": "NUM",
+      "parameters": {
+        "value": 1
+      }
+    },
+    {
+      "id": "threshold",
+      "block": "ADD_SUB",
+      "inputs": {
+        "a": "one.q",
+        "b": "one.q"
+      }
+    },
+    {
+      "id": "history",
+      "block": "UP_DOWN_COUNT",
+      "inputs": {
+        "up": "fault.value",
+        "reset": "clear_count.value",
+        "preset": "threshold.q"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "verify",
+      "steps": [
+        {
+          "ms": 0,
+          "inputs": {
+            "fault": false,
+            "ack": false,
+            "clear_count": false
+          },
+          "expect": {
+            "alarm": false,
+            "repeat": false
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "fault": true,
+            "ack": true,
+            "clear_count": false
+          },
+          "expect": {
+            "alarm": true,
+            "repeat": false
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "fault": false,
+            "ack": false,
+            "clear_count": false
+          },
+          "expect": {
+            "alarm": true,
+            "repeat": false
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "fault": true,
+            "ack": false,
+            "clear_count": false
+          },
+          "expect": {
+            "alarm": true,
+            "repeat": true
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "fault": false,
+            "ack": true,
+            "clear_count": false
+          },
+          "expect": {
+            "alarm": false,
+            "repeat": true
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "fault": false,
+            "ack": false,
+            "clear_count": true
+          },
+          "expect": {
+            "alarm": false,
+            "repeat": false
+          }
+        }
+      ]
+    }
+  ]
+}

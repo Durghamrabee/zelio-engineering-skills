@@ -1,0 +1,123 @@
+{
+  "fbd_version": 1,
+  "name": "Automatic irrigation",
+  "description": "Allow watering only when enabled, dry and rain is absent. The dryness cutoff is raw ADC count 90.",
+  "hardware": {
+    "model": "SR2B121BD"
+  },
+  "inputs": {
+    "enable": {
+      "address": "I1",
+      "type": "bool"
+    },
+    "rain": {
+      "address": "I2",
+      "type": "bool"
+    },
+    "moisture": {
+      "address": "IB",
+      "type": "i16"
+    }
+  },
+  "outputs": {
+    "water": {
+      "address": "Q1",
+      "type": "bool",
+      "source": "water_ok.q"
+    }
+  },
+  "nodes": [
+    {
+      "id": "cutoff",
+      "block": "NUM",
+      "parameters": {
+        "value": 90
+      }
+    },
+    {
+      "id": "dry",
+      "block": "COMPARE",
+      "inputs": {
+        "a": "moisture.value",
+        "b": "cutoff.q"
+      },
+      "parameters": {
+        "operator": "lt"
+      }
+    },
+    {
+      "id": "no_rain",
+      "block": "NOT",
+      "inputs": {
+        "a": "rain.value"
+      }
+    },
+    {
+      "id": "permissive",
+      "block": "AND",
+      "inputs": {
+        "a": "enable.value",
+        "b": "no_rain.q"
+      }
+    },
+    {
+      "id": "water_ok",
+      "block": "AND",
+      "inputs": {
+        "a": "dry.q",
+        "b": "permissive.q"
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "verify",
+      "steps": [
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": true,
+            "rain": false,
+            "moisture": 89
+          },
+          "expect": {
+            "water": true
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": true,
+            "rain": false,
+            "moisture": 90
+          },
+          "expect": {
+            "water": false
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": true,
+            "rain": true,
+            "moisture": 89
+          },
+          "expect": {
+            "water": false
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "enable": false,
+            "rain": false,
+            "moisture": 89
+          },
+          "expect": {
+            "water": false
+          }
+        }
+      ]
+    }
+  ]
+}

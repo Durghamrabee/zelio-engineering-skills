@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Latest stable | v0.4.1 | Stable CLI and SR2A101FU native discrete verification |
 | Experimental native preview | v0.5.0-rc.1 | Phase 5D baseline at `429357a` |
-| Development | v0.6.0.dev0 | Phase 6 source-backed offline hardware engine |
+| Development | v0.7.0.dev0 | Phase 7 offline FBD engineering on the Phase 6 hardware catalog |
 
 The experimental release candidate preserves the original SR2 generation and simulation subset, the private SR3B261BD template path and the discrete, relay, set/reset, lowered parallel and basic counter tests. Type A native generation remains experimental. The SR3B261BD traffic candidate produced 707 sampled observations across two complete observed cycles and the initial restart checks. A separate follow-up confirmed settled disable and fresh restart from each of the six phases. The observations do not establish exact timing, continuous interlocking or full native compatibility. The populated manual reference is an incompatible SR3B262BD application. [Phase 5D report](native-phase5d.md) · [Phase 5D evidence](native-phase5d-evidence.json)
 
@@ -17,6 +17,8 @@ The experimental release candidate preserves the original SR2 generation and sim
 | SR2B121BSP001 and SR2B121FUSP007 | Identity only | No | Unavailable | Unsupported | Unverified |
 
 Use `python -m zelio hardware native-status` for the individual machine-readable matrix. A documented module or editor selector entry carries no native file-format inference. No proprietary template is distributed.
+
+FBD graph generation, semantic project inspection and validated FBD simulation are unsupported by the reviewed backend. The installed FBD palette was observed in an unsaved worksheet. See the [native FBD feasibility assessment](native-fbd-feasibility.md) for the manual reference set.
 
 ## Engineering backlog for native acceptance
 

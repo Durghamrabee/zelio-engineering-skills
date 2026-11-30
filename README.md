@@ -6,6 +6,8 @@ Agent Skills for Schneider Zelio Logic SR2/SR3 and Zelio Soft 2, with an offline
 
 Phase 6 development adds 34 tested offline base profiles and model comparison, expansion checks, hardware recommendations and read-only migration analysis. Start with `python -m zelio hardware list` or `python -m zelio hardware --help`. [Hardware catalog](docs/hardware-catalog.md) · [CLI reference](docs/cli.md) · [Implementation report](docs/implementation-report.md)
 
+Phase 7 development adds typed FBD graphs, offline simulation, and SVG diagrams. The eight FBD examples include test scenarios and native verification checklists. Start with `python -m zelio fbd list-blocks`. [FBD catalog](docs/fbd-catalog.md) · [FBD examples](fbd-examples/README.md)
+
 | Skill | Scope |
 |---|---|
 | `zelio-core` | Project scoping, configuration and evidence |

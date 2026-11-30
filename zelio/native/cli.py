@@ -106,6 +106,7 @@ def invoke(args, state):
         return doctor(upstream, exe), 0
     if command == "capabilities":
         result = {"environment": doctor(upstream, exe), "allowlisted_tools": TOOLS, "probed": False}
+        result["native_fbd"] = {"generation": False, "semantic_inspection": False, "validated_simulation": False}
         if args.probe:
             begin()
             with session(args.probe) as (adapter, _):
