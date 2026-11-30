@@ -42,3 +42,7 @@ All matching terminal lists come from Schneider instruction sheets. The catalog 
 - **Two cartridges.** SR2MEM01 is cataloged for firmware up to 2.4 and SR2MEM02 for 3.0 and later. The catalog excludes the cartridges with SR2COM01. No extra logic memory or retention behavior is inferred. The legacy project flag for SR2COM01 retains its conservative address bank and program ceiling checks. [Schneider catalog, pp. 12, 20 and 35](https://www.se.com/sa/en/download/document/DIA3ED2111202EN/)
 
 These checks support offline engineering. Verify load category, electrical ratings, electrical protection, and proposed replacements against the exact product and installation. [Native support matrix](native-compatibility.md)
+
+### Phase 8 module evidence
+
+The installed selector corroborates all 12 discrete options, SR3XT43BD and both SR3 network module choices on the inspected SR3 26-I/O configurations, plus SR2COM01. The expansion listing includes supply and terminal maps, electrical sources, and separate selector, offline and native evidence flags for all 22 module/accessory records. The SR3XT141 thermal current values are upper catalog ratings. They do not size any particular relay load. [Industrial configuration](industrial-engine.md) · [Selector probe and native limits](native-expansion-feasibility.md)

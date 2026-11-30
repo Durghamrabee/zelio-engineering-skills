@@ -1,5 +1,15 @@
 # Implementation reports
 
+## Phase 8 industrial expansion and process-word engine
+
+The offline development gate covers validated module and memory configurations, electrical and resource bounds, exact LD and FBD address mapping, analog scales and failures, typed register permissions, mock timeouts and errors, example assertions, and regression preservation. All criteria passed, advancing development to v0.8.0.dev0. Stable and the existing experimental tag remain unchanged.
+
+The installed 5.4.3.0 selector corroborated 16 of the 22 module/accessory records across the inspected SR3 bases. The others retain their official catalog evidence and scope. The new configuration and communication formats use separate version keys. Existing project schemas remain compatible. The configuration checker binds and reports either existing project format and can propose read-only LD migration. The analog engine models exact source-backed electrical spans and ideal quantization, including current-loop scaling, Pt100, voltage outputs, hysteresis and fault states. The process-word mock provides separate LD serial implicit I/O and FBD serial or Ethernet permissions, encoding and supervision. It has no live transport. [Industrial engine](industrial-engine.md) · [Hardware catalog](hardware-catalog.md)
+
+The default suite passed 112 tests and skipped three opt-in cases. The approved native LD regression passed 33 tests and skipped the legacy optional traffic case. The eight industrial examples passed 36 checks including LD and FBD integration samples. The 20 skills, 16 original engineering projects, eight FBD projects, 200 previous assertions, 36/34/22 hardware inventory, 60/15/5 FBD inventory, 707 native observations and seven reference hashes remain intact. [Industrial examples](../industrial-examples/README.md)
+
+The selector audit used unsaved local editor sessions. Native generation, semantic inspection and validated simulation for expanded projects remain unsupported. The exact manual file list is documented. Frame-level and clock/status verification, additional LD implicit maps, electrical accuracy, and native scans remain open. No physical controller, industrial network, program transfer or proprietary file redistribution was used. [Native feasibility and reference requirements](native-expansion-feasibility.md)
+
 ## Phase 7 offline FBD engine
 
 Development advances to v0.7.0.dev0 after validating the separate FBD graph schema, every implemented block, hardware terminal and type checks, conflict and cycle diagnostics, timer and counter boundaries, deterministic SVGs and all eight example scenarios. This is an offline development gate. The stable version and experimental LD tag remain unchanged.

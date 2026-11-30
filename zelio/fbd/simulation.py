@@ -121,6 +121,6 @@ def evaluate_sample(graph, sample, states, previous):
         values.update({f"{name}.{port}": value for port, value in result.items()})
     outputs = {name: values[point["source"]] for name, point in graph.project["outputs"].items()}
     for name, point in graph.project["outputs"].items():
-        if point["type"] != BOOL and not 0 <= outputs[name] <= 1023:
+        if point["type"] != BOOL and name not in graph.word_outputs and not 0 <= outputs[name] <= 1023:
             raise ValueError(f"{name}: analog output outside the modeled 0–1023 range")
     return outputs, values

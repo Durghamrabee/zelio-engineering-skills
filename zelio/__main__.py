@@ -14,7 +14,8 @@ from .engineering.reports import SECTIONS_REPORT, render, tables
 from .spec import load_project, unique_object
 from .traffic import Traffic
 
-COMMANDS = ("validate", "simulate", "inspect", "report", "list-hardware", "check-interlocks", "hardware", "fbd")
+COMMANDS = ("validate", "simulate", "inspect", "report", "list-hardware", "check-interlocks",
+            "hardware", "fbd", "expansion", "communication")
 
 
 def emit(value):
@@ -71,6 +72,10 @@ def engineering(args, project):
 
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] in ("expansion", "communication"):
+        from .industrial.cli import main as industrial_main
+
+        return industrial_main(sys.argv[1], sys.argv[2:])
     if len(sys.argv) > 1 and sys.argv[1] == "fbd":
         from .fbd.cli import main as fbd_main
 
@@ -92,7 +97,7 @@ def main():
     parser.add_argument("--section", choices=("all", *SECTIONS_REPORT))
     parser.add_argument("--extensions", action="store_true", help="Show expansion and network profiles")
     args = parser.parse_args()
-    if args.command in ("hardware", "fbd"):
+    if args.command in ("hardware", "fbd", "expansion", "communication"):
         parser.error(f"Put {args.command} before its subcommand and options")
     if (args.format or args.section) and args.command != "report":
         parser.error("--format and --section apply to report")

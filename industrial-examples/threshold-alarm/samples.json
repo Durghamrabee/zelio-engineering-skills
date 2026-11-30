@@ -1,0 +1,75 @@
+{
+  "steps": [
+    {
+      "inputs": {
+        "measurement": 5000
+      },
+      "outputs": {},
+      "expect": {
+        "inputs": {
+          "measurement": {
+            "alarm": false
+          }
+        },
+        "outputs": {}
+      }
+    },
+    {
+      "inputs": {
+        "measurement": 8000
+      },
+      "outputs": {},
+      "expect": {
+        "inputs": {
+          "measurement": {
+            "alarm": true
+          }
+        },
+        "outputs": {}
+      }
+    },
+    {
+      "inputs": {
+        "measurement": 6500
+      },
+      "outputs": {},
+      "expect": {
+        "inputs": {
+          "measurement": {
+            "alarm": true
+          }
+        },
+        "outputs": {}
+      }
+    },
+    {
+      "inputs": {
+        "measurement": 5900
+      },
+      "outputs": {},
+      "expect": {
+        "inputs": {
+          "measurement": {
+            "alarm": false
+          }
+        },
+        "outputs": {}
+      }
+    },
+    {
+      "inputs": {
+        "measurement": null
+      },
+      "outputs": {},
+      "expect": {
+        "inputs": {
+          "measurement": {
+            "valid": false,
+            "alarm": true
+          }
+        },
+        "outputs": {}
+      }
+    }
+  ]
+}

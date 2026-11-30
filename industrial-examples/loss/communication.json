@@ -1,0 +1,70 @@
+{
+  "communication_version": 1,
+  "configuration": {
+    "config_version": 1,
+    "name": "Loss and recovery",
+    "base": "SR3B261BD",
+    "language": "FBD",
+    "supply": "24 V DC",
+    "network_extension": "SR3NET01BD"
+  },
+  "timeout_ms": 100,
+  "stale_ms": 200,
+  "tcp": {
+    "address": "192.0.2.20"
+  },
+  "registers": {},
+  "events": [
+    {
+      "op": "publish",
+      "at_ms": 0,
+      "address": 20,
+      "value": 5,
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "op": "read",
+      "at_ms": 0,
+      "address": 20,
+      "expect": {
+        "stale": false
+      }
+    },
+    {
+      "op": "link",
+      "at_ms": 50,
+      "value": false,
+      "expect": {
+        "online": false
+      }
+    },
+    {
+      "op": "read",
+      "at_ms": 100,
+      "address": 20,
+      "expect": {
+        "error": "timeout",
+        "stale": true
+      }
+    },
+    {
+      "op": "link",
+      "at_ms": 220,
+      "value": true,
+      "expect": {
+        "stale": true
+      }
+    },
+    {
+      "op": "read",
+      "at_ms": 230,
+      "address": 20,
+      "expect": {
+        "stale": false,
+        "value": 5
+      }
+    }
+  ]
+}

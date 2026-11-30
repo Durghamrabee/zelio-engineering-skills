@@ -1,0 +1,20 @@
+{
+  "config_version": 1,
+  "name": "Analog threshold alarm",
+  "base": "SR3B261BD",
+  "language": "LD",
+  "supply": "24 V DC",
+  "allocations": {
+    "analog_inputs": {
+      "measurement": {
+        "address": "IB",
+        "mode": "voltage",
+        "threshold": {
+          "on": 7000,
+          "off": 6000,
+          "fault_active": true
+        }
+      }
+    }
+  }
+}

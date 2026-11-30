@@ -19,3 +19,7 @@ Use `python -m zelio fbd list-blocks` to separate tested offline blocks from doc
 
 - [EIO0000002612.02, programming in FBD and FBD language elements](https://www.se.com/my/en/download/document/EIO0000002612/)
 - [EIO0000002600.01, applications in FBD](https://www.se.com/us/en/download/document/EIO0000002600/)
+
+## Expansion and process-word mappings
+
+Use `expansion validate CONFIG --project PROJECT` to test a complete FBD combination. SR3XT43BD analog points use IH/IJ and QB/QC in the graph. Compatible network extensions add signed J1XT1–J4XT1 input and O1XT1–O4XT1 output endpoints in the offline graph. The companion communication mock remains separate from FBD evaluation and native verification.

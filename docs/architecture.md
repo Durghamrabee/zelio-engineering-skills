@@ -31,3 +31,7 @@ Digital inputs include physically shared analog-capable terminals. Recommendatio
 ## Phase 7 FBD graph pipeline
 
 `zelio/fbd/catalog.py` defines the evidence-graded block vocabulary. `graph.py` validates against the separate `fbd_version: 1` schema, expands the Phase 6 hardware configuration and compiles typed links into an immediate evaluation order plus previous-sample edges. `simulation.py` evaluates that graph against scenario expectations. `diagram.py` renders the compiled graph as deterministic SVG. The existing LD validator and v2 state worksheet path retain their original semantics. Native project readers reject the FBD graph format before starting the reviewed backend. [FBD graph format](fbd-ir.md)
+
+## Phase 8 industrial engine
+
+`zelio/industrial/configuration.py` uses the Phase 6 capability projection and adds exact supply, cartridge firmware, allocation and resource checks to a separate versioned record. `analog.py` maps source-backed electrical spans to deterministic codes and engineering scales. `registers.py` holds distinct serial LD implicit and FBD application maps. FBD consumes the latter as typed sample endpoints. `communication.py` evaluates mock transactions and client freshness with virtual time and no transport. `integration.py` binds either existing project format to a proposed configuration without writing it. [Industrial engine](industrial-engine.md)

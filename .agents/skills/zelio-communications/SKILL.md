@@ -19,3 +19,7 @@ Example: for a 24 V DC SR3B261BD with Modbus serial, map the needed points from 
 ## Configuration evidence
 
 Use `python -m zelio hardware expansion MODEL --network-extension MODULE --language FBD` to check the known combination and module order. Inspect exact communication references with `hardware inspect` and use `hardware recommend` to filter configurations by the required network module or SR2COM01. Treat modem and Ethernet or serial network configuration as separate cases. Confirm firmware and application protocol behavior separately.
+
+## Process-word mock
+
+Use `communication register-map MODULE --language LD|FBD` and `communication simulate SPEC` for local tests. The documented SR3B261BD LD words at offsets 20–23 are read-only terminal images. FBD uses signed J/O exchange endpoints. Check serial and Ethernet permissions separately. The mock tests faults and freshness without a transport.

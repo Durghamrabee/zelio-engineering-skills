@@ -1,0 +1,48 @@
+{
+  "steps": [
+    {
+      "inputs": {
+        "temperature": -25
+      },
+      "outputs": {},
+      "expect": {
+        "inputs": {
+          "temperature": {
+            "valid": true,
+            "code": 0
+          }
+        },
+        "outputs": {}
+      }
+    },
+    {
+      "inputs": {
+        "temperature": 125
+      },
+      "outputs": {},
+      "expect": {
+        "inputs": {
+          "temperature": {
+            "valid": true,
+            "code": 1023
+          }
+        },
+        "outputs": {}
+      }
+    },
+    {
+      "inputs": {
+        "temperature": 126
+      },
+      "outputs": {},
+      "expect": {
+        "inputs": {
+          "temperature": {
+            "valid": false
+          }
+        },
+        "outputs": {}
+      }
+    }
+  ]
+}

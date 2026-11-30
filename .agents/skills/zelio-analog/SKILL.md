@@ -15,3 +15,7 @@ Example: temperature monitoring sets at 7200 mV and clears at 6800 mV in the off
 
 - [EIO0000002612.02, LD Analog Comparators and FBD language elements](https://www.se.com/my/en/download/document/EIO0000002612/)
 - [DIA3ED2111202EN v4.0, device characteristics and wiring](https://www.se.com/uk/en/download/document/DIA3ED2111202EN/)
+
+## Electrical scaling and faults
+
+Use `python -m zelio expansion map-io CONFIG` to inspect the selected signal ranges and resolution. `expansion simulate CONFIG SAMPLES` exercises engineering spans, hysteresis, invalid samples and voltage output codes. SR3XT43BD supports voltage and current on IH and IJ, and three-wire Pt100 only on IJ. Verify current-loop compliance, wiring, calibration and safety functions independently.

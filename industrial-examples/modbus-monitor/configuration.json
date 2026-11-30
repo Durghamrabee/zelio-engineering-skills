@@ -1,0 +1,8 @@
+{
+  "config_version": 1,
+  "name": "Serial exchange",
+  "base": "SR3B261BD",
+  "language": "FBD",
+  "supply": "24 V DC",
+  "network_extension": "SR3MBU01BD"
+}

@@ -1,0 +1,56 @@
+{
+  "fbd_version": 1,
+  "name": "FBD word mirror",
+  "hardware": {
+    "model": "SR3B261BD",
+    "network_extension": "SR3NET01BD"
+  },
+  "inputs": {
+    "request": {
+      "type": "i16",
+      "address": "J1XT1"
+    }
+  },
+  "outputs": {
+    "status": {
+      "type": "i16",
+      "address": "O1XT1",
+      "source": "request.value"
+    }
+  },
+  "nodes": [],
+  "scenarios": [
+    {
+      "id": "verify",
+      "steps": [
+        {
+          "ms": 0,
+          "inputs": {
+            "request": -32768
+          },
+          "expect": {
+            "status": -32768
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "request": -1
+          },
+          "expect": {
+            "status": -1
+          }
+        },
+        {
+          "ms": 0,
+          "inputs": {
+            "request": 32767
+          },
+          "expect": {
+            "status": 32767
+          }
+        }
+      ]
+    }
+  ]
+}

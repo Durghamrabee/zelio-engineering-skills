@@ -1,0 +1,24 @@
+{
+  "config_version": 1,
+  "name": "Expanded LD command",
+  "base": "SR3B261BD",
+  "language": "LD",
+  "supply": "24 V DC",
+  "io_extension": "SR3XT61BD",
+  "resources": {
+    "ld_rows": 1
+  },
+  "allocations": {
+    "digital_inputs": {
+      "enable": {
+        "address": "IH"
+      }
+    },
+    "digital_outputs": {
+      "lamp": {
+        "address": "QB",
+        "output_type": "relay"
+      }
+    }
+  }
+}

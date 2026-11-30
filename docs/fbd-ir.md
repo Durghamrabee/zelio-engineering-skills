@@ -4,6 +4,8 @@ The schema is [zelio/fbd/project.schema.json](../zelio/fbd/project.schema.json).
 
 A graph declares a name, optional description, a hardware base and optional I/O/network extensions. Input mappings name the terminal and type. Outputs additionally name their driver. Nodes name a catalog key, carry exact `parameters`, and connect each input pin to a source such as `enable.value` or `delay.q`. A Boolean and signed integer port cannot be wired together. Unconnected required ports, missing references and unsupported IDs fail validation.
 
+With a supported FBD network extension, i16 mappings can use J1XT1–J4XT1 as input endpoints and O1XT1–O4XT1 as output endpoints. These are signed graph samples. Native exchanges and timing require separate evidence. [Industrial process-word model](industrial-engine.md)
+
 ```json
 {
   "fbd_version": 1,

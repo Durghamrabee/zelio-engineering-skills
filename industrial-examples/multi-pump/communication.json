@@ -1,0 +1,87 @@
+{
+  "communication_version": 1,
+  "configuration": {
+    "config_version": 1,
+    "name": "Pump image",
+    "base": "SR3B261BD",
+    "language": "LD",
+    "supply": "24 V DC",
+    "io_extension": "SR3XT61BD",
+    "network_extension": "SR3MBU01BD",
+    "allocations": {
+      "digital_inputs": {
+        "run_a": {
+          "address": "I1"
+        },
+        "run_b": {
+          "address": "IH"
+        }
+      },
+      "digital_outputs": {
+        "lead": {
+          "address": "Q1"
+        },
+        "lag": {
+          "address": "QB"
+        }
+      }
+    }
+  },
+  "timeout_ms": 100,
+  "stale_ms": 200,
+  "serial": {
+    "address": 1,
+    "baud": 19200,
+    "wires": 2,
+    "frame": "RTU",
+    "parity": "even"
+  },
+  "registers": {},
+  "events": [
+    {
+      "op": "snapshot",
+      "at_ms": 0,
+      "value": {
+        "I1": true,
+        "IH": true,
+        "Q1": true,
+        "QB": false
+      },
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "op": "read",
+      "at_ms": 1,
+      "address": 20,
+      "expect": {
+        "value": 1
+      }
+    },
+    {
+      "op": "read",
+      "at_ms": 2,
+      "address": 21,
+      "expect": {
+        "value": 1
+      }
+    },
+    {
+      "op": "read",
+      "at_ms": 3,
+      "address": 22,
+      "expect": {
+        "value": 1
+      }
+    },
+    {
+      "op": "read",
+      "at_ms": 4,
+      "address": 23,
+      "expect": {
+        "value": 0
+      }
+    }
+  ]
+}

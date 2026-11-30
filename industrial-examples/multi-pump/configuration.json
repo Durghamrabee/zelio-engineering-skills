@@ -1,0 +1,27 @@
+{
+  "config_version": 1,
+  "name": "Pump image",
+  "base": "SR3B261BD",
+  "language": "LD",
+  "supply": "24 V DC",
+  "io_extension": "SR3XT61BD",
+  "network_extension": "SR3MBU01BD",
+  "allocations": {
+    "digital_inputs": {
+      "run_a": {
+        "address": "I1"
+      },
+      "run_b": {
+        "address": "IH"
+      }
+    },
+    "digital_outputs": {
+      "lead": {
+        "address": "Q1"
+      },
+      "lag": {
+        "address": "QB"
+      }
+    }
+  }
+}

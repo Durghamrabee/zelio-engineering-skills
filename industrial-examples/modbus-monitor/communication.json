@@ -1,0 +1,61 @@
+{
+  "communication_version": 1,
+  "configuration": {
+    "config_version": 1,
+    "name": "Serial exchange",
+    "base": "SR3B261BD",
+    "language": "FBD",
+    "supply": "24 V DC",
+    "network_extension": "SR3MBU01BD"
+  },
+  "timeout_ms": 100,
+  "stale_ms": 200,
+  "serial": {
+    "address": 1,
+    "baud": 19200,
+    "wires": 2,
+    "frame": "RTU",
+    "parity": "even"
+  },
+  "registers": {
+    "request": {
+      "address": 16,
+      "type": "i16",
+      "access": "w"
+    },
+    "reply": {
+      "address": 20,
+      "type": "i16",
+      "access": "r"
+    }
+  },
+  "events": [
+    {
+      "op": "write",
+      "at_ms": 0,
+      "address": 16,
+      "value": -128,
+      "expect": {
+        "ok": true,
+        "encoded": "ff80"
+      }
+    },
+    {
+      "op": "publish",
+      "at_ms": 2,
+      "address": 20,
+      "value": -128,
+      "expect": {
+        "ok": true
+      }
+    },
+    {
+      "op": "read",
+      "at_ms": 3,
+      "address": 20,
+      "expect": {
+        "value": -128
+      }
+    }
+  ]
+}

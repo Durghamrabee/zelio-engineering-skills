@@ -8,6 +8,7 @@ from pathlib import Path
 from zelio.engineering.hardware_engine import expanded
 from zelio.engineering.issues import Findings
 from zelio.engineering.structure import check_shape
+from zelio.industrial.registers import graph_ports
 
 from .catalog import BLOCKS, BOOL, parameter_errors, value_matches
 
@@ -20,11 +21,14 @@ class Graph:
     order: tuple[str, ...]
     nodes: dict[str, dict]
     input_maxima: dict[str, int]
+    word_outputs: frozenset[str]
 
 
 def mapping(project, hardware, findings):
     modes = {"inputs": ("digital_inputs", "analog_inputs"), "outputs": ("digital_outputs", "analog_output_terminals")}
-    inputs = {}
+    public_inputs, public_outputs = graph_ports(project["hardware"].get("network_extension"))
+    public_words = {"inputs": public_inputs, "outputs": public_outputs}
+    inputs, word_outputs = {}, set()
     for section, (digital, analog) in modes.items():
         used = set()
         for name, point in project[section].items():
@@ -32,14 +36,17 @@ def mapping(project, hardware, findings):
             address = point["address"]
             terminals = hardware["terminals"].get(digital, ()) if point["type"] == BOOL else (
                 hardware["terminals"].get(analog, ()) if section == "inputs" else hardware[analog])
-            if address not in terminals:
+            is_word = point["type"] != BOOL and address in public_words[section]
+            if address not in terminals and not is_word:
                 findings.add("error", "hardware_address", path, f"{address} is unavailable for {point['type']}")
             if address in used:
                 findings.add("error", "duplicate_address", path, f"{address} already assigned")
             used.add(address)
-            if section == "inputs" and point["type"] != BOOL:
+            if section == "inputs" and point["type"] != BOOL and not is_word:
                 inputs[name] = 1023 if address in ("IH", "IJ") else 255
-    return inputs
+            if section == "outputs" and is_word:
+                word_outputs.add(name)
+    return inputs, frozenset(word_outputs)
 
 
 def compile_graph(project, *, model=None):
@@ -59,7 +66,7 @@ def compile_graph(project, *, model=None):
         findings.add("error", "hardware", "$.hardware", error)
     if not hardware["compatible"]:
         return None, findings
-    input_maxima = mapping(project, hardware, findings)
+    input_maxima, word_outputs = mapping(project, hardware, findings)
     limit = hardware["resource_limits"]["fbd_blocks_upper_bound"]
     if len(project["nodes"]) > limit:
         findings.add("error", "resource_limit", "$.nodes", f"Node count exceeds documented ceiling {limit}")
@@ -68,7 +75,8 @@ def compile_graph(project, *, model=None):
     if not project["outputs"]:
         findings.add("warning", "no_outputs", "$.outputs", "No physical command is observable")
     if configuration.get("network_extension"):
-        findings.add("native", "network_not_modeled", "$.hardware", "Network ports and protocol are outside this IR")
+        findings.add("native", "network_configuration", "$.hardware",
+                     "Network words are signed offline sample endpoints. Native transport and scan behavior need verification.")
 
     nodes = {}
     types = {f"{name}.value": point["type"] for name, point in project["inputs"].items()}
@@ -134,11 +142,11 @@ def compile_graph(project, *, model=None):
     except CycleError as error:
         findings.add("error", "dependency_cycle", "$.nodes", "Immediate cycle: " + " -> ".join(error.args[1]))
         order = ()
-    check_scenarios(project, input_maxima, findings)
-    return (Graph(project, order, nodes, input_maxima) if findings.valid else None), findings
+    check_scenarios(project, input_maxima, word_outputs, findings)
+    return (Graph(project, order, nodes, input_maxima, word_outputs) if findings.valid else None), findings
 
 
-def check_scenarios(project, maxima, findings):
+def check_scenarios(project, maxima, word_outputs, findings):
     scenario_ids = set()
     for scenario in project.get("scenarios", ()):
         name = scenario["id"]
@@ -154,6 +162,7 @@ def check_scenarios(project, maxima, findings):
                 for key, value in sample[field].items():
                     if key not in expected:
                         continue
-                    maximum = maxima.get(key) if field == "inputs" else (1023 if expected[key]["type"] != BOOL else None)
+                    maximum = maxima.get(key) if field == "inputs" else (
+                        1023 if expected[key]["type"] != BOOL and key not in word_outputs else None)
                     if not value_matches(value, expected[key]["type"]) or (maximum is not None and not 0 <= value <= maximum):
                         findings.add("error", "scenario_value", f"{path}.{field}.{key}", "Value outside the typed port range")

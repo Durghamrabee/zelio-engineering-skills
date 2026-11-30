@@ -1,0 +1,17 @@
+{
+  "config_version": 1,
+  "name": "Temperature monitoring",
+  "base": "SR3B261BD",
+  "language": "FBD",
+  "supply": "24 V DC",
+  "io_extension": "SR3XT43BD",
+  "allocations": {
+    "analog_inputs": {
+      "temperature": {
+        "address": "IJ",
+        "mode": "pt100",
+        "probe": "Pt100 3-wire"
+      }
+    }
+  }
+}

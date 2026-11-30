@@ -27,3 +27,7 @@ Do not generalize one suffix's ratings to the family or count shared analog-capa
 ## Selection and substitution
 
 Use `python -m zelio hardware recommend` for capacity and feature filtering, then `hardware inspect MODEL` for per-model sources and lifecycle evidence. Treat shared analog allocations as consumption of the digital input pool. Use `hardware compatibility PROJECT MODEL` to retain terminal assignments and `hardware migrate PROJECT MODEL` to propose remapping without changing the project. Review supply, output technology, actual load and engineer approval separately from the offline result. Use `hardware native-status MODEL` before making any native claims.
+
+## Complete configuration review
+
+Use `python -m zelio expansion validate CONFIG --project PROJECT` to check nominal supply, module order, cartridge firmware, terminal allocation and application budget together. For a v2 LD migration, use `--remap` to propose compatible pin changes without modifying the source. The selector evidence does not verify generated expanded projects.

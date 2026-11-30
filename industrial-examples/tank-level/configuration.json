@@ -1,0 +1,35 @@
+{
+  "config_version": 1,
+  "name": "Analog tank-level monitoring",
+  "base": "SR3B261BD",
+  "language": "FBD",
+  "supply": "24 V DC",
+  "io_extension": "SR3XT43BD",
+  "allocations": {
+    "analog_inputs": {
+      "level": {
+        "address": "IH",
+        "mode": "current",
+        "scale": {
+          "sensor_min": 4000,
+          "sensor_max": 20000,
+          "engineering_min": 0,
+          "engineering_max": 100
+        }
+      }
+    },
+    "analog_outputs": {
+      "command": {
+        "address": "QB",
+        "mode": "voltage",
+        "load_ohms": 2000,
+        "scale": {
+          "sensor_min": 0,
+          "sensor_max": 10000,
+          "engineering_min": 0,
+          "engineering_max": 100
+        }
+      }
+    }
+  }
+}

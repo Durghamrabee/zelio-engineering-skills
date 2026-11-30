@@ -112,3 +112,20 @@ python -m zelio fbd compatibility fbd-examples/boolean/project.json SR3B101BD
 The FBD commands read the [separate graph format](fbd-ir.md). Validation reports schema, port, connection, dependency and hardware findings. Simulation compares declared expected outputs, returns per-sample results, and does not start software or hardware. Reports include links by source endpoint, mapped I/O, execution order, resources and scenario results. Compatibility checks the specified base against the graph's existing addresses and expansions.
 
 Commands return JSON except for SVG emitted by a successful `diagram`. With `--output` the SVG is written to a fresh file and existing paths are preserved. Exit status 2 signals invalid input, an unsupported block or configuration, an assertion failure, or an output-path error. See [supported blocks](fbd-catalog.md) and [native FBD limits](native-fbd-feasibility.md).
+
+## Expansion and communication commands
+
+```powershell
+python -m zelio expansion list
+python -m zelio expansion inspect SR3XT43BD
+python -m zelio expansion validate industrial-examples/digital-expansion/configuration.json --project industrial-examples/digital-expansion/engineering.json
+python -m zelio expansion map-io industrial-examples/tank-level/configuration.json
+python -m zelio expansion simulate industrial-examples/tank-level/configuration.json industrial-examples/tank-level/samples.json
+python -m zelio communication list
+python -m zelio communication inspect SR3MBU01BD
+python -m zelio communication validate industrial-examples/modbus-monitor/communication.json
+python -m zelio communication register-map SR3MBU01BD --language LD
+python -m zelio communication simulate industrial-examples/loss/communication.json
+```
+
+`expansion validate` accepts the versioned configuration and an optional v2 engineering or v1 FBD project. `--remap` proposes new addresses for a v2 project in memory. `map-io` returns available and allocated addresses, analog metadata, word endpoints and resource bounds. `expansion simulate` compares analog sample and output-code expectations. The communication group inspects known module settings, validates process aliases and runs the in-memory mock. `validate` checks the declaration, while `simulate` executes and checks stimulus events. Use the zero-based process offsets shown by `register-map`. A validation or assertion failure returns status 2. [Configuration and mock formats](industrial-engine.md)

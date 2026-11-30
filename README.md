@@ -8,6 +8,8 @@ Phase 6 development adds 34 tested offline base profiles and model comparison, e
 
 Phase 7 development adds typed FBD graphs, offline simulation, and SVG diagrams. The eight FBD examples include test scenarios and native verification checklists. Start with `python -m zelio fbd list-blocks`. [FBD catalog](docs/fbd-catalog.md) · [FBD examples](fbd-examples/README.md)
 
+Phase 8 development adds complete module configuration, analog scaling and an in-memory Modbus process-word simulator. Use `python -m zelio expansion list` or `python -m zelio communication list`. [Industrial engine](docs/industrial-engine.md) · [Eight industrial examples](industrial-examples/README.md)
+
 | Skill | Scope |
 |---|---|
 | `zelio-core` | Project scoping, configuration and evidence |

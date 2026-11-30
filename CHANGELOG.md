@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 0.8.0 development
+
+- Add versioned expansion configuration and allocation checks, cartridge selection, resource reports, analog scaling and fault scenarios.
+- Add an offline serial and Ethernet process-word mock and FBD J/O word endpoints. Preserve LD implicit I/O semantics.
+- Add eight industrial examples and document editor selector evidence separately from unsupported native expansion generation and simulation.
+
 ### 0.7.0 development
 
 - Add a separate versioned FBD graph schema, typed wiring and hardware validation, sampled simulation and SVG rendering.

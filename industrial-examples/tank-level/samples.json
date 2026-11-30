@@ -1,0 +1,60 @@
+{
+  "steps": [
+    {
+      "inputs": {
+        "level": 4000
+      },
+      "outputs": {
+        "command": 0
+      },
+      "expect": {
+        "inputs": {
+          "level": {
+            "valid": true,
+            "code": 205
+          }
+        },
+        "outputs": {
+          "command": 0
+        }
+      }
+    },
+    {
+      "inputs": {
+        "level": 20000
+      },
+      "outputs": {
+        "command": 100
+      },
+      "expect": {
+        "inputs": {
+          "level": {
+            "valid": true,
+            "code": 1023
+          }
+        },
+        "outputs": {
+          "command": 1023
+        }
+      }
+    },
+    {
+      "inputs": {
+        "level": 3999
+      },
+      "outputs": {
+        "command": 50
+      },
+      "expect": {
+        "inputs": {
+          "level": {
+            "valid": false
+          }
+        },
+        "outputs": {
+          "command": 512
+        }
+      }
+    }
+  ]
+}

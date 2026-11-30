@@ -26,4 +26,4 @@ The guide specifies logic, Schmitt thresholds, latching priority, impulse edges,
 
 Base analog inputs accept raw 0–255 counts. SR3XT43BD endpoints use 0–1023 counts in this model, with no voltage conversion, calibration, filtering or Pt100 conversion. A shared terminal can only be used once. Hardware capability is resolved by the Phase 6 catalog. FBD resource validation enforces the documented base upper bound against declared graph nodes. The native compiler's cost for links, endpoints or particular functions is unavailable.
 
-The motor sequence example uses an acyclic FBD timer and permissive chain. Native SFC tokens, stages, parallel branches, macros, clocks, communication, AFB/PID and special I/O semantics remain outside the offline subset.
+The motor sequence example uses an acyclic FBD timer and permissive chain. Native SFC tokens, stages, parallel branches, macros, clocks, AFB/PID and special I/O semantics remain outside the offline subset. Phase 8 allows documented signed J/O sample endpoints for a configured network module. [Industrial engine and transport limits](industrial-engine.md)
