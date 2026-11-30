@@ -1,52 +1,77 @@
 # Zelio Engineering Skills
 
-**v0.4.1 is the latest stable release.** The experimental v0.5.0-rc.1 preview preserves native tests for SR2A101FU and SR3B261BD. The traffic evidence covers two observed cycles and settled restart from all six phases. Continuous interlocking and exact timing remain unverified. [Native compatibility and backlog](docs/native-compatibility.md)
+Offline engineering tools and Codex Agent Skills for Schneider Zelio Logic SR2 and SR3. Validate controller selections and project requirements, simulate control behavior, and produce evidence-backed engineering reports on Windows 10 and Windows 11. [العربية](README.ar.md)
 
-Agent Skills for Schneider Zelio Logic SR2/SR3 and Zelio Soft 2, with an offline two-direction traffic-light design and a Python behavioral simulator. [العربية](README.ar.md)
+**Candidate v1.0.0-rc.1** targets offline engineering and verified formal models. Stable remains **v0.4.1**. Windows native integration retains its separate **v0.5.0-rc.1** experimental channel.
 
-Phase 6 development adds 34 tested offline base profiles and model comparison, expansion checks, hardware recommendations and read-only migration analysis. Start with `python -m zelio hardware list` or `python -m zelio hardware --help`. [Hardware catalog](docs/hardware-catalog.md) · [CLI reference](docs/cli.md) · [Implementation report](docs/implementation-report.md)
+## Engineering capabilities
 
-Phase 7 development adds typed FBD graphs, offline simulation, and SVG diagrams. The eight FBD examples include test scenarios and native verification checklists. Start with `python -m zelio fbd list-blocks`. [FBD catalog](docs/fbd-catalog.md) · [FBD examples](fbd-examples/README.md)
-
-Phase 8 development adds complete module configuration, analog scaling and an in-memory Modbus process-word simulator. Use `python -m zelio expansion list` or `python -m zelio communication list`. [Industrial engine](docs/industrial-engine.md) · [Eight industrial examples](industrial-examples/README.md)
-
-Phase 9 adds offline Lean 4 verification for the traffic clock, command interlocks, communication freshness and selected FBD scenarios. Run `python -m zelio formal doctor` or see the proof assumptions and reproduction commands. [Formal verification](docs/formal-verification.md)
-
-Phase 10 integrates requirements, hardware and I/O checks, design validation, simulation, formal verification and reporting through `python -m zelio release workflow`. The offline package has no runtime dependencies. [Quick start](docs/quick-start.md) · [Installation](docs/installation.md) · [Known limitations](docs/known-limitations.md)
-
-| Skill | Scope |
+| Area | Verified scope |
 |---|---|
-| `zelio-core` | Project scoping, configuration and evidence |
-| `zelio-ladder` | LD networks, step logic and interlocks |
-| `zelio-timers` | Timer selection, units, reset and retention |
-| `zelio-counters` | Pulse counting, direction and reset |
-| `zelio-hardware` | Model-specific I/O and hardware limits |
-| `zelio-debug` | Offline simulation and fault isolation |
-| `zelio-validation` | Engineering diagnostics and interlock review |
-| `zelio-wiring` | Terminal schedules and electrical evidence |
-| `zelio-documentation` | Traceable requirements and engineering records |
-| `zelio-testing` | Scenario design and native simulation evidence |
+| Hardware | 36 documented base references, 34 offline profiles and 22 expansion, communication and memory records |
+| Ladder | Structural checks, state-based behavioral simulation, I/O assignment and interlock analysis |
+| FBD | 60 inventory entries, 15 offline-modeled blocks, five endpoint types, typed connections and diagrams |
+| Industrial configuration | Module compatibility, address allocation, analog scaling, thresholds and fault scenarios |
+| Communications | In-process Modbus register, freshness and timeout scenarios |
+| Formal verification | 40 Lean 4 theorems and 60 sampled Python correspondence observations |
+| Native ZelioSoft2 | Experimental builder and simulator evidence for specific LD fixtures |
+| Examples | 32 designs covering traffic, motors, pumps, sequencing, analog I/O and communications |
 
-## Use with Codex CLI
+[Hardware catalog](docs/hardware-catalog.md) · [FBD catalog](docs/fbd-catalog.md) · [Compatibility matrix](docs/native-compatibility.md)
 
-Open Codex CLI from the root of a local checkout. Codex discovers the skill folders in `.agents/skills/`. Start a session and invoke a skill by name, for example `$zelio-ladder`, or select it via `/skills`. For another checkout, copy the skill folders into that project's `.agents/skills/`. User-wide copies belong in `~/.agents/skills/`. Repository commands and examples require access to this checkout. [OpenAI Codex skills documentation](https://developers.openai.com/codex/skills)
+## Architecture
 
-## Local validation
-
-Run from the repository root with Python 3.11 or newer. The tools use the standard library.
-
-```text
-python -m zelio validate examples/traffic-light/project.json
-python -m zelio simulate examples/traffic-light/project.json
-python -m zelio report examples/star-delta/engineering.json
-python -m zelio check-interlocks examples/forward-reverse/engineering.json
-python -m zelio list-hardware --extensions
-python -m zelio report examples/four-direction-traffic/engineering.json --section interlocks --format csv
-python -m unittest discover -s tests -v
+```mermaid
+flowchart LR
+  P[Project JSON] --> V[Validation and hardware]
+  V --> S[LD and FBD simulation]
+  V --> I[Expansion, analog and communications mocks]
+  V --> F[Lean 4 verifier]
+  S --> R[Engineering report]
+  I --> R
+  F --> R
+  N[Experimental ZelioSoft2 evidence] -.-> R
 ```
 
-The original traffic simulation emits newline-delimited JSON. Version 2 emits structured diagnostics and scenario traces. Browse the [sixteen example projects](examples/README.md), [CLI reference](docs/cli.md), [project schema](docs/project-schema.md), [architecture](docs/architecture.md) and [implementation report](docs/implementation-report.md).
+## Install on Windows
 
-## Scope and license
+Use 64-bit Python 3.11 or 3.12. Put the candidate wheel in an approved local wheelhouse.
 
-The repository is for offline engineering and education. The examples model commanded outputs. Native ZelioSoft2 verification and physical safety evidence are separate activities. Original contributions are under the [MIT License](LICENSE). Schneider manuals remain external references.
+```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\python.exe -m pip install --no-index --find-links .\wheelhouse zelio-engineering-skills==1.0.0rc1
+```
+
+The base wheel uses the Python standard library. Use the source archive or checkout for example files. Lean checks require the separate pinned Lean 4.19.0 toolchain. [Installation](docs/installation.md)
+
+## Quick start
+
+Run from the source directory or supply full project paths.
+
+```powershell
+python -m zelio release doctor
+python -m zelio release workflow examples/traffic-light/engineering.json
+python -m zelio hardware recommend --digital-inputs 1 --digital-outputs 6
+python -m zelio release workflow fbd-examples/boolean/project.json
+python -m zelio formal verify examples/traffic-light/engineering.json
+```
+
+[Quick-start guide](docs/quick-start.md) · [CLI reference](docs/cli.md) · [Example library](examples/README.md) · [FBD examples](fbd-examples/README.md) · [Industrial examples](industrial-examples/README.md)
+
+## Codex Agent Skills
+
+Open the checkout in Codex or extract the skills archive into the workspace. Ask for a skill by name.
+
+`$zelio-analog`, `$zelio-communications`, `$zelio-core`, `$zelio-counters`, `$zelio-debug`, `$zelio-documentation`, `$zelio-fbd`, `$zelio-formal-modeling`, `$zelio-hardware`, `$zelio-invariant-proof`, `$zelio-ladder`, `$zelio-lean4-verification`, `$zelio-mcp`, `$zelio-model-correspondence`, `$zelio-native-diagnostics`, `$zelio-native-project`, `$zelio-native-simulation`, `$zelio-panel-design`, `$zelio-sequential`, `$zelio-testing`, `$zelio-timers`, `$zelio-troubleshooting`, `$zelio-validation`, `$zelio-wiring`
+
+[Skills index](docs/skills.md)
+
+## Evidence and limitations
+
+Use `python -m zelio release capabilities` to inspect the evidence flags for each feature. Logical parallel branches can be lowered to straight rows with auxiliary relays. Graphical native branch encoding is unsupported. Native timer generation covers an experimental Type A fixture with sampled evidence. Native FBD, expanded native simulation and exact native timing equivalence remain unsupported.
+
+Lean proofs apply to abstract models under their recorded assumptions. The scope excludes full LD scan verification, stateful FBD export, general reachability and physical safety certification. [Formal verification](docs/formal-verification.md) · [Known limitations](docs/known-limitations.md)
+
+## Security, licensing and contributions
+
+Use offline engineering and editor simulation. Keep controllers disconnected and keep native reference files private. Original project code uses MIT. See the security reporting policy and third-party terms before redistributing artifacts. [Security policy](SECURITY.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Contributing](CONTRIBUTING.md)

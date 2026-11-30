@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Latest stable | v0.4.1 | Stable CLI and SR2A101FU native discrete verification |
 | Experimental native preview | v0.5.0-rc.1 | Phase 5D baseline at `429357a` |
-| Development | v0.10.0.dev0 | Offline workflow, capability registry and release preparation |
+| Offline release candidate | v1.0.0-rc.1 | Windows offline engineering and fixture-scoped formal models |
 
 The experimental release candidate preserves the original SR2 generation and simulation subset, the private SR3B261BD template path and the discrete, relay, set/reset, lowered parallel and basic counter tests. Type A native generation remains experimental. The SR3B261BD traffic candidate produced 707 sampled observations across two complete observed cycles and the initial restart checks. A separate follow-up confirmed settled disable and fresh restart from each of the six phases. The observations do not establish exact timing, continuous interlocking or full native compatibility. The populated manual reference is an incompatible SR3B262BD application. [Phase 5D report](native-phase5d.md) · [Phase 5D evidence](native-phase5d-evidence.json)
 
@@ -33,3 +33,5 @@ Use the consolidated [prioritized editor-authored reference checklist](native-re
 5. Add another native target only after verifying template provenance, address encoding and independent generator/simulation behavior for that exact model.
 
 Use `python -m zelio release capabilities hardware MODEL` for the release registry's historical evidence flags. The integrated workflow performs a read-only assessment. It does not create a native project or launch the editor.
+
+The registry separates native graphical branch encoding from auxiliary-relay OR. Graphical branch generation is unsupported. Lowered OR passed an SR3B261BD sampled fixture. Timer generation is experimental for nonretained Type A and sampled observations. Timer reset, retention, arbitrary modes and exact timing are outside the tested native subset. Offline FBD support carries no native FBD capability.

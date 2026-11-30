@@ -1,52 +1,77 @@
 # مهارات هندسة Zelio
 
-أربع وعشرون مهارة لوكيل Codex مخصصة لوحدات Schneider Zelio Logic SR2/SR3 وبرنامج Zelio Soft 2. تتضمن المكتبة ستة عشر مشروعاً تعليمياً وتدعم تقارير بصيغ JSON وMarkdown وCSV. [English](README.md)
+أدوات هندسية دون اتصال ومهارات لوكيل Codex لوحدات Schneider Zelio Logic SR2 وSR3. يتحقق المشروع من اختيار العتاد ومتطلبات التصميم، ويحاكي السلوك، وينتج تقارير قابلة للمراجعة على Windows 10 وWindows 11. [English](README.md)
 
-**الإصدار المستقر هو v0.4.1.** تحفظ النسخة التجريبية v0.5.0-rc.1 اختبارات المحاكي للطرازين SR2A101FU وSR3B261BD. تشمل أدلة إشارات المرور دورتين مرصودتين وإعادة التشغيل من المراحل الست. ما زال التحقق من التوقيت الدقيق والتشابك المستمر معلقاً. [مصفوفة التوافق](docs/native-compatibility.md)
+**النسخة المرشحة v1.0.0-rc.1** مخصصة للهندسة دون اتصال والنماذج المثبتة شكلياً. الإصدار المستقر **v0.4.1**، والتكامل التجريبي مع المحاكي في **v0.5.0-rc.1**.
 
-تضيف المرحلة السادسة 34 ملفاً تعريفياً اختُبرت للتحقق دون اتصال، مع مقارنة الطرازات وفحص التوسعات واقتراح الأجهزة وتحليل الترحيل دون تعديل ملفات المشروع. استخدم `python -m zelio hardware list` لعرض الكتالوج. [كتالوج الأجهزة](docs/hardware-catalog.md) · [مرجع الأوامر](docs/cli.md)
+## الإمكانات الهندسية
 
-تضيف المرحلة السابعة تمثيلاً مستقلاً لمخططات FBD مع التحقق من أنواع المنافذ، والمحاكاة دون اتصال، وإنشاء رسومات SVG. تتضمن الأمثلة الثمانية سيناريوهات اختبار وقوائم تحقق للمحاكي. لم يُتحقق من تنفيذ مخططات FBD في ZelioSoft2. [كتالوج FBD](docs/fbd-catalog.md) · [الأمثلة](fbd-examples/README.md)
-
-تضيف المرحلة الثامنة التحقق من تهيئة وحدات التوسعة، وتحويل الإشارات التناظرية، ومحاكاة كلمات Modbus داخل الذاكرة. استخدم `python -m zelio expansion list` أو `python -m zelio communication list`. لا تفتح المحاكاة أي اتصال بجهاز تحكم. [دليل التوسعة والاتصال](docs/industrial-engine.md) · [الأمثلة الصناعية](industrial-examples/README.md)
-
-تضيف المرحلة التاسعة أربعة مهارات للتحقق الشكلي باستخدام Lean 4. يشمل التحقق نموذج توقيت إشارات المرور، وتنافي أوامر المخارج، وحداثة بيانات الاتصال، وسيناريوهات مختارة من مخططات FBD. استخدم `python -m zelio formal doctor` لفحص بيئة العمل. تبقى نتائج محاكي ZelioSoft2 مستقلة عن البراهين الشكلية. [دليل التحقق الشكلي](docs/formal-verification.md)
-
-تجمع المرحلة العاشرة متطلبات المشروع، واختيار العتاد، وتخصيص نقاط الإدخال والإخراج، والمحاكاة، والتحقق الشكلي، وإعداد التقارير في أمر واحد. ابدأ باستخدام `python -m zelio release doctor` ثم جرّب `python -m zelio release workflow examples/traffic-light/engineering.json`. تعمل الحزمة الأساسية دون تبعيات تشغيل خارجية. [دليل البدء](docs/quick-start.md) · [التثبيت](docs/installation.md) · [القيود المعروفة](docs/known-limitations.md)
-
-| المهارة | الاستخدام |
+| المجال | النطاق المثبت |
 |---|---|
-| `zelio-core` | تحديد نطاق المشروع والتهيئة وتوثيق الأدلة |
-| `zelio-ladder` | تصميم شبكات LD وخطوات التسلسل والتشابك |
-| `zelio-timers` | اختيار المؤقتات ووحداتها وضبط إعادة التهيئة والاحتفاظ |
-| `zelio-counters` | عد النبضات وضبط اتجاه العد وإعادة التهيئة |
-| `zelio-hardware` | مراجعة المدخلات والمخرجات والقيود حسب الطراز |
-| `zelio-debug` | المحاكاة دون اتصال وتشخيص الأخطاء |
-| `zelio-validation` | التحقق الهندسي ومراجعة التعارضات |
-| `zelio-wiring` | مراجعة جداول الأطراف والإشارات |
-| `zelio-documentation` | توثيق المتطلبات والتصميم والأدلة |
-| `zelio-testing` | إعداد حالات الاختبار ومراجعة نتائج المحاكاة |
+| العتاد | 36 مرجعاً موثقاً، و34 ملفاً للتحقق دون اتصال، و22 سجل توسعة واتصال وذاكرة |
+| Ladder | فحص البنية والتشابكات، وتعيين نقاط الإدخال والإخراج، ومحاكاة السلوك بالحالات |
+| FBD | 60 مدخلاً في الكتالوج، و15 كتلة ممثلة، وخمسة أنواع من نقاط الربط، وتوصيلات ذات أنواع محددة ورسوم |
+| التهيئة الصناعية | توافق التوسعات، وتخصيص العناوين، وتحويل القيم التناظرية والعتبات والأعطال |
+| الاتصال | محاكاة سجلات Modbus وحداثة القراءات والمهلات داخل الذاكرة |
+| التحقق الشكلي | 40 مبرهنة في Lean 4 ومطابقة 60 مشاهدة مختارة مع Python |
+| ZelioSoft2 | تكامل تجريبي لحالات LD محددة |
+| الأمثلة | 32 تصميماً تشمل المرور والمحركات والمضخات والتسلسل والإشارات التناظرية والاتصالات |
 
-## التثبيت في Codex CLI
+[كتالوج العتاد](docs/hardware-catalog.md) · [كتالوج FBD](docs/fbd-catalog.md) · [مصفوفة التوافق](docs/native-compatibility.md)
 
-افتح Codex CLI من المجلد الجذري لنسخة المستودع المحلية. يكتشف Codex المهارات في `.agents/skills/`. استخدم اسم المهارة مثل `$zelio-ladder` أو القائمة `/skills`. للاستخدام في مشروع آخر انسخ مجلدات المهارات إلى `.agents/skills/` في ذلك المشروع، أو إلى `~/.agents/skills/` لإتاحتها على مستوى المستخدم. تحتاج أوامر المثال إلى الوصول إلى نسخة المستودع.
+## البنية
 
-## التشغيل والاختبار
-
-نفّذ الأوامر من جذر المستودع باستخدام Python 3.11 أو أحدث. تعتمد الأدوات على المكتبة القياسية.
-
-```text
-python -m zelio validate examples/traffic-light/project.json
-python -m zelio simulate examples/traffic-light/project.json
-python -m zelio report examples/star-delta/engineering.json
-python -m zelio check-interlocks examples/forward-reverse/engineering.json
-python -m zelio list-hardware --extensions
-python -m zelio report examples/four-direction-traffic/engineering.json --section interlocks --format csv
-python -m unittest discover -s tests -v
+```mermaid
+flowchart LR
+  P[Project JSON] --> V[Validation and hardware]
+  V --> S[LD and FBD simulation]
+  V --> I[Expansion, analog and communications mocks]
+  V --> F[Lean 4 verifier]
+  S --> R[Engineering report]
+  I --> R
+  F --> R
+  N[Experimental ZelioSoft2 evidence] -.-> R
 ```
 
-يتضمن المثال مدخلاً واحداً للتمكين وستة مخرجات. عند تعطيل التمكين مع توفر الطاقة تظهر الإشارتان الحمراوان في المحاكاة. عند فقدان الطاقة تنطفئ جميع المخرجات. يبدأ التسلسل بعد عودة الطاقة بفترة إضاءة حمراء للاتجاهين. راجع [جدول المدخلات والمخرجات ومخطط LD وحالات الاختبار](examples/traffic-light/README.md) و[تقرير التنفيذ](docs/implementation-report.md).
+## التثبيت على Windows
 
-تشمل [مكتبة الأمثلة](examples/README.md) إشارات المرور، وعكس اتجاه المحرك، وبدء التشغيل نجمة–مثلث، والتحكم في مستوى الخزان. يميّز الإصدار الجديد بين الأخطاء والتحذيرات وفحوص ZelioSoft2 المطلوبة. راجع [دليل الأوامر](docs/cli.md) و[مخطط المشروع](docs/project-schema.md). محاكاة بايثون مخصصة لأوامر التحكم وتبقى مطابقة تنفيذ LD في ZelioSoft2 بحاجة إلى تحقق مستقل. تخضع المساهمات الأصلية لترخيص [MIT](LICENSE).
+استخدم Python 3.11 أو 3.12 بمعمارية 64 بت. ضع حزمة النسخة المرشحة في مجلد الحزم المحلي.
 
-راجع [كتالوج الأجهزة](docs/hardware-catalog.md) و[فهرس المهارات](docs/skills.md) و[دليل المحاكاة المتقدمة](docs/advanced-simulation.md) لنمذجة القياسات التناظرية والتخلفية والعدادات والأعطال. مشروع التحويل بين مصادر التغذية نموذج مفاهيمي فقط. تظل الحماية الكهربائية المستقلة والتشابكات المادية ضرورية في أي تصميم ميداني.
+```powershell
+py -3.11 -m venv .venv
+.venv\Scripts\python.exe -m pip install --no-index --find-links .\wheelhouse zelio-engineering-skills==1.0.0rc1
+```
+
+تستخدم الحزمة الأساسية مكتبة Python القياسية. تتوفر الأمثلة في مستودع المصدر أو أرشيفه. يتطلب التحقق الشكلي أداة Lean 4.19.0 المنفصلة. [دليل التثبيت](docs/installation.md)
+
+## البدء السريع
+
+شغّل الأوامر من مجلد المصدر أو استخدم المسارات الكاملة للمشاريع.
+
+```powershell
+python -m zelio release doctor
+python -m zelio release workflow examples/traffic-light/engineering.json
+python -m zelio hardware recommend --digital-inputs 1 --digital-outputs 6
+python -m zelio release workflow fbd-examples/boolean/project.json
+python -m zelio formal verify examples/traffic-light/engineering.json
+```
+
+[دليل البدء](docs/quick-start.md) · [مرجع الأوامر](docs/cli.md) · [الأمثلة الهندسية](examples/README.md) · [أمثلة FBD](fbd-examples/README.md) · [الأمثلة الصناعية](industrial-examples/README.md)
+
+## مهارات Codex
+
+افتح المستودع في Codex أو فك أرشيف المهارات في مساحة العمل. اطلب المهارة باسمها.
+
+`$zelio-analog`, `$zelio-communications`, `$zelio-core`, `$zelio-counters`, `$zelio-debug`, `$zelio-documentation`, `$zelio-fbd`, `$zelio-formal-modeling`, `$zelio-hardware`, `$zelio-invariant-proof`, `$zelio-ladder`, `$zelio-lean4-verification`, `$zelio-mcp`, `$zelio-model-correspondence`, `$zelio-native-diagnostics`, `$zelio-native-project`, `$zelio-native-simulation`, `$zelio-panel-design`, `$zelio-sequential`, `$zelio-testing`, `$zelio-timers`, `$zelio-troubleshooting`, `$zelio-validation`, `$zelio-wiring`
+
+[فهرس المهارات](docs/skills.md)
+
+## الأدلة والقيود
+
+يعرض الأمر `python -m zelio release capabilities` نطاق الأدلة لكل وظيفة. يمكن تحويل التفرع المنطقي إلى أسطر متتالية ومرحلات مساعدة. ترميز التفرعات الرسومية الأصلية غير مدعوم. يقتصر توليد المؤقت الأصلي التجريبي على حالة من النوع A مع مشاهدات مأخوذة على فترات. يظل توليد FBD الأصلي ومحاكاة التوسعات الأصلية وتكافؤ التوقيت خارج النطاق.
+
+تنطبق براهين Lean على النماذج المجردة وافتراضاتها. يستثني النطاق التحقق من دورة المسح الكاملة، وتصدير FBD ذي الحالة، والوصول العام إلى الحالات، واعتماد السلامة المادية. [التحقق الشكلي](docs/formal-verification.md) · [القيود المعروفة](docs/known-limitations.md)
+
+## الأمان والترخيص والمساهمة
+
+استخدم الأدوات دون اتصال أو في محاكي المحرر. أبق وحدات التحكم مفصولة واحفظ المشاريع المرجعية الأصلية في مكان خاص. الشفرة الأصلية مرخصة وفق MIT. [سياسة الأمان](SECURITY.md) · [الترخيص](LICENSE) · [شروط الأطراف الثالثة](THIRD_PARTY_NOTICES.md) · [المساهمة](CONTRIBUTING.md)

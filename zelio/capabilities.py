@@ -27,30 +27,43 @@ def hardware_record(name):
                   native_generation_tested=native["native_generation_tested"],
                   native_simulation_tested=native["native_simulation_tested"],
                   experimental=native["native_generation"].startswith("experimental"),
-                  unsupported=not implemented) | {"native": native, "references": data.get("sources", ())}
+                  unsupported=not implemented) | {"native": native, "native_compatibility": "fixture_scoped" if native["native_simulation_tested"]
+                                                           else "unverified", "references": data.get("sources", ())}
 
 
 def registry():
     ld = {}
-    native = {"normally_open", "normally_closed", "series", "parallel", "direct",
-              "set", "reset", "count", "timer_command"}
+    discrete = {"normally_open", "normally_closed", "series", "direct", "set", "reset",
+                "count", "counter_reset"}
     actions = set().union(*ACTIONS.values(), {"normally_open", "normally_closed", "series", "parallel"})
     for name in sorted(actions):
-        ld[name] = record(GUIDE, "Structural LD checks. Native evidence is restricted to reviewed model-specific fixtures.",
+        ld[name] = record(GUIDE, "Structural LD checks with fixture-scoped native evidence.",
                           documented_identity=True, verified_specification=True, implemented=True,
-                          offline_tested=name in native,
-                          native_generation_tested=name in native, native_simulation_tested=name in native,
-                          experimental=name == "timer_command") | {
+                          offline_tested=name in discrete or name in {"parallel", "timer_command"},
+                          native_generation_tested=name in discrete, native_simulation_tested=name in discrete) | {
                               "formal_abstraction": name in {"normally_open", "normally_closed", "series",
                                                              "parallel", "direct", "set", "reset",
                                                              "count", "timer_command"},
                           }
+    ld["parallel"].update(scope="Logical LD branches are checked offline. See parallel_lowered_or for native evidence.",
+                          native_support="graphical_encoding_unsupported")
+    ld["parallel_graphical"] = record(GUIDE, "Native graphical branch encoding is unsupported.",
+                                     documented_identity=True, unsupported=True)
+    ld["parallel_lowered_or"] = record(scope="SR3B261BD fixture. Straight rows and auxiliary relays implement Boolean OR.",
+                                      implemented=True, offline_tested=True, experimental=True,
+                                      native_generation_tested=True, native_simulation_tested=True)
+    ld["timer_command"].update(
+        native_generation_tested=True, native_simulation_tested=True, experimental=True,
+        native_support="type_a_fixture_only",
+        scope="SR3B261BD nonretained Type A with opt-in generation and sampled output evidence. Exact timing unverified.",
+    )
+    ld["timer_reset"].update(native_support="unsupported", scope="Native timer reset coil is outside the reviewed profile.")
     fbd = {}
     for name, data in inventory().items():
         is_formal = name in {"AND", "OR", "NAND", "NOR", "XOR", "NOT", "NUM", "COMPARE"}
         fbd[name] = record(data["source"], data["verification"], documented_identity=True,
                            verified_specification=data["offline"], implemented=data["offline"],
-                           offline_tested=data["offline"], unsupported=not data["offline"]) | {"formal_export": is_formal}
+                           offline_tested=data["offline"], unsupported=not data["offline"]) | {"formal_export": is_formal, "native_support": "unsupported"}
     modules = {}
     for name in sorted(MODULES):
         data = module_details(name)

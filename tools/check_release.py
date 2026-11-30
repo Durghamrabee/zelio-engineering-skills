@@ -67,17 +67,24 @@ def archives(paths):
         if path.suffix == ".whl":
             with zipfile.ZipFile(path) as package:
                 names = package.namelist()
+        elif path.suffix == ".zip":
+            with zipfile.ZipFile(path) as package:
+                names = package.namelist()
+            expected = {item.relative_to(ROOT).as_posix() for item in ROOT.glob(".agents/skills/*/SKILL.md")}
+            actual = {name for name in names if name.endswith("/SKILL.md")}
+            if len(expected) != 24 or actual != expected or "LICENSE" not in names:
+                raise ValueError(f"{path} must include all 24 skill manifests and the license")
         else:
             with tarfile.open(path, "r:gz") as package:
                 names = [entry.name.split("/", 1)[-1] for entry in package.getmembers()]
             if sum(name.endswith("/SKILL.md") for name in names) != 24:
                 raise ValueError(f"{path} must include all 24 skill manifests")
-        if not set(required).issubset(names):
+        if path.suffix != ".zip" and not set(required).issubset(names):
             raise ValueError(f"Required schemas or proof sources missing from {path}")
         for name in names:
             parts = name.split("/")
-            if (name.lower().endswith((".zm2", ".exe", ".dll", ".png"))
-                    or {"reference-projects", "native-runs", ".lake", ".."} & set(parts)):
+            if (name.lower().endswith((".zm2", ".exe", ".dll", ".png", ".jpg", ".jpeg", ".pem", ".key", ".pfx", ".log", ".ndjson"))
+                    or {"reference-projects", "native-runs", "acceptance", ".lake", "..", "private", "screenshots"} & set(parts)):
                 raise ValueError(f"Unexpected private or generated asset in {path}: {name}")
     return len(paths)
 

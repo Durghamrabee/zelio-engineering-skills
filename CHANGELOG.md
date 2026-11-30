@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### 1.0.0-rc.1
+
+- Set the supported platform to Windows 10 and Windows 11 with Python 3.11 and 3.12.
+- Distinguish graphical native branches, lowered relay OR, sampled timer behavior, offline FBD and formal model evidence.
+- Prepare reproducible wheel, source distribution and Codex skills archives. Keep the stable and experimental channels separate.
+
 ### 0.10.0 development
 
 - Add the integrated offline workflow, scoped machine-readable capability registry and environment diagnostics.

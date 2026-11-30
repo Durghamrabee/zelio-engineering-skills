@@ -1,5 +1,9 @@
 # Implementation reports
 
+## Phase 11 Windows release candidate
+
+See the [final Windows acceptance report](final-acceptance-1.0.0-rc.1.md) for the private baseline audit, registry corrections, local proof and runtime results, artifact verification, and publication boundaries.
+
 ## Phase 10 system integration and release preparation
 
 The development gate advances to **v0.10.0.dev0**. Stable remains v0.4.1 and the experimental annotated tag still points to 429357a. Publication remains pending separate approval and hosted CI verification.

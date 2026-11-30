@@ -109,3 +109,22 @@ class ReleaseTests(unittest.TestCase):
         self.assertFalse(data["fbd"]["AND"]["native_simulation_tested"])
         self.assertFalse(data["hardware"]["SR2B121BSP001"]["verified_specification"])
         self.assertTrue(data["communication"]["live_transport"]["unsupported"])
+
+    def test_native_and_formal_evidence_do_not_imply_other_capabilities(self):
+        data = registry()
+        ladder = data["ladder"]
+        self.assertFalse(ladder["parallel"]["native_generation_tested"])
+        self.assertFalse(ladder["parallel_graphical"]["native_simulation_tested"])
+        self.assertTrue(ladder["parallel_graphical"]["unsupported"])
+        self.assertTrue(ladder["parallel_lowered_or"]["native_simulation_tested"])
+        self.assertTrue(ladder["timer_command"]["experimental"])
+        self.assertEqual(ladder["timer_command"]["native_support"], "type_a_fixture_only")
+        self.assertFalse(ladder["timer_reset"]["native_generation_tested"])
+        self.assertTrue(data["fbd"]["AND"]["offline_tested"])
+        self.assertEqual(data["fbd"]["AND"]["native_support"], "unsupported")
+        self.assertEqual(data["hardware"]["SR3B261BD"]["native_compatibility"], "fixture_scoped")
+        self.assertEqual(data["hardware"]["SR3B262BD"]["native_compatibility"], "fixture_scoped")
+        self.assertFalse(data["hardware"]["SR3B262BD"]["native_generation_tested"])
+        self.assertEqual(data["hardware"]["SR2B121BD"]["native_compatibility"], "unverified")
+        self.assertTrue(data["formal"]["traffic.green_mutual_exclusion"]["formally_verified"])
+        self.assertTrue(data["formal"]["native_equivalence"]["unsupported"])
