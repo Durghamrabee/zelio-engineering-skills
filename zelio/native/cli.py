@@ -57,6 +57,8 @@ def parser_for_native():
             p.add_argument("--stimulus", type=Path, help="Optional single scenario JSON overlay")
         if name == "compare":
             p.add_argument("evidence", type=Path)
+        if name == "simulate":
+            p.add_argument("--screenshots", action="store_true", help="Capture a PNG after each observed sample")
         if name == "capabilities":
             p.add_argument("--probe", choices=tuple(TOOLS))
         if name == "inspect":
@@ -178,12 +180,14 @@ def invoke(args, state):
             return adapter.read_io(), 0
         if command == "screenshot":
             return adapter.screenshot(state["run"] / "simulation.png"), 0
+        samples = (capture(adapter, stimulus, screenshots=state["run"]) if args.screenshots
+                   else capture(adapter, stimulus))
         evidence = {"origin": "local_hidden_desktop_mcp", "project_sha256": digest,
                     "artifact_sha256": hashlib.sha256(staged.read_bytes()).hexdigest(),
                     "scenario": args.scenario, "model": project["hardware"]["model"],
                     "language": project["hardware"].get("language", "LD"),
                     "editor_version": editor["version"], "adapter_version": __version__,
-                    "samples": capture(adapter, stimulus)}
+                    "samples": samples}
         path = state["run"] / "evidence.json"
         with path.open("x", encoding="utf-8") as stream:
             json.dump(evidence, stream, indent=2)

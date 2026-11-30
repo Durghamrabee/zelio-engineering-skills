@@ -1,5 +1,7 @@
 # Native ZelioSoft2 integration
 
+Phase 4.1 verified real SR2A101FU generation, editor open and sampled I/O on ZelioSoft2 5.4.3.0. Use an isolated Python environment with `mcp>=1.29,<2`, `pywin32>=312` and `Pillow>=12`. The local shim waits for the staged file's window and handles the English compile dialog, menu and panel names while keeping upstream files byte-pinned. Spanish fallback remains unverified on this machine. The matrix below records the Phase 4 baseline. [Stabilization report](native-stabilization.md)
+
 The native CLI is separate from the offline validators. It implements an approval-gated MCP client for a byte-pinned third-party builder and hidden desktop backend. Phase 3's evidence classes remain import-compatible. The Phase 4 capture format adds sampled inputs, outputs, timing windows and an artifact digest.
 
 Read the [upstream assessment](upstream-assessment.md) for source locations, actual template identities, licensing observations and security boundaries. Read the [traffic validation record](native-traffic-validation.md) for the current native blocker and reproducible dry runs.
@@ -12,7 +14,7 @@ Read the [upstream assessment](upstream-assessment.md) for source locations, act
 4. For an existing trusted local ZM2, use open, read-io, screenshot or simulate with explicit approval. Each command creates its own short-lived session and closes it afterward. The original project is copied to a fresh run directory. Closing a job-managed subprocess tree is distinct from a successful simulator stop acknowledgement.
 5. Compare captured evidence to the same engineering project and scenario. Evidence includes the artifact hash for provenance, while the project digest alone cannot prove that the supplied ZM2 implements that design. Use the exact same overlay when comparing an overlay run.
 
-The desktop backend is limited to Windows and ZelioSoft2 5.4.3.0, with upstream's Spanish menu and pixel-based I/O assumptions. Native power-loss injection, internal timer and state readback, physical transfer, online monitoring, networking, analog forcing and scan stepping are unsupported. Optional unit-suite native tests require explicit opt-in and an existing reviewed native traffic artifact.
+The desktop backend is limited to Windows and ZelioSoft2 5.4.3.0 and still reads panel pixels. Native power-loss injection, internal timer and state readback, physical transfer, online monitoring, networking, analog forcing and scan stepping are unsupported. The smoke test generates its own staged artifact. The optional traffic test requires a separate reviewed native traffic artifact.
 
 ## Compatibility matrix
 

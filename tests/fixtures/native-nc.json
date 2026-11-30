@@ -1,0 +1,136 @@
+{
+  "schema_version": 2,
+  "name": "Native SR2A101FU nc check",
+  "hardware": {
+    "model": "SR2A101FU",
+    "communication": false
+  },
+  "requirements": [
+    "Verify one isolated ladder behavior by digital readback."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "enable"
+    },
+    "inhibit": {
+      "address": "I2",
+      "label": "inhibit"
+    }
+  },
+  "analog_inputs": {},
+  "digital_outputs": {
+    "lamp": {
+      "address": "Q1",
+      "label": "Lamp"
+    }
+  },
+  "internal_relays": {},
+  "timers": {},
+  "counters": {},
+  "networks": [
+    {
+      "id": "row_1",
+      "branches": [
+        [
+          {
+            "signal": "enable",
+            "nc": false
+          },
+          {
+            "signal": "inhibit",
+            "nc": true
+          }
+        ]
+      ],
+      "coil": {
+        "target": "lamp",
+        "action": "direct"
+      }
+    }
+  ],
+  "states": {
+    "idle": {
+      "outputs": []
+    },
+    "lit": {
+      "outputs": [
+        "lamp"
+      ]
+    }
+  },
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "lit",
+      "when": {
+        "inhibit": false
+      }
+    },
+    {
+      "from": "lit",
+      "to": "idle",
+      "when": {
+        "inhibit": true
+      }
+    }
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "idle",
+    "shutdown": "idle",
+    "recovery": "idle",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [],
+    "forbidden_transitions": [],
+    "notes": [
+      "Offline educational simulator test only."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "verify",
+      "steps": [
+        {
+          "inputs": {},
+          "powered": true,
+          "ms": 500,
+          "expect_state": "idle",
+          "expect_outputs": []
+        },
+        {
+          "inputs": {
+            "enable": true
+          },
+          "powered": true,
+          "ms": 500,
+          "expect_state": "lit",
+          "expect_outputs": [
+            "lamp"
+          ]
+        },
+        {
+          "inputs": {
+            "enable": true,
+            "inhibit": true
+          },
+          "powered": true,
+          "ms": 500,
+          "expect_state": "idle",
+          "expect_outputs": []
+        },
+        {
+          "inputs": {
+            "enable": true
+          },
+          "powered": true,
+          "ms": 500,
+          "expect_state": "lit",
+          "expect_outputs": [
+            "lamp"
+          ]
+        }
+      ]
+    }
+  ]
+}

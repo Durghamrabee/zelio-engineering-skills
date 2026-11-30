@@ -7,7 +7,7 @@ description: Run approved offline ZelioSoft2 scenarios and compare sampled simul
 
 ## Workflow and example
 
-Verify ZelioSoft2 5.4.3.0 and compatible Spanish editor menus, plus the reviewed upstream files and packages. Prepare a reviewed local ZM2 and check the native simulate --dry-run stimulus. Execute only with approval. Use native compare on captured evidence and inspect input readback, output signatures, conflicts and observation windows. For traffic, run the supplied overlay to exercise disable and restart. Timer values and internal phase bits need separate native review. The simulator cannot verify scan-cycle equivalence.
+Verify ZelioSoft2 5.4.3.0 and the verified English simulation menus or upstream Spanish fallback, plus the reviewed upstream files and packages. Prepare a reviewed local ZM2 and check the native simulate --dry-run stimulus. Execute only with approval. Use native compare on captured evidence and inspect input readback, output signatures, conflicts and observation windows. For traffic, run the supplied overlay to exercise disable and restart. Timer values and internal phase bits need separate native review. The simulator cannot verify scan-cycle equivalence.
 
 ## Dependencies and verification
 

@@ -40,6 +40,8 @@ Advanced traces show commanded and observed outputs, declared observed conflicts
 
 ## Native commands
 
+Use `native simulate --screenshots` to record both simulated discrete I/O panels after each sampled read. File names are included in the evidence JSON. Screenshot capture adds wall-clock overhead and does not change the scheduled holds.
+
 ```text
 python -m zelio native doctor
 python -m zelio native capabilities

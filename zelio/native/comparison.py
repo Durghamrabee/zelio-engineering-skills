@@ -18,8 +18,10 @@ def scenario_inputs(project, scenario_id):
         for step in scenario["steps"]]
 
 
-def capture(adapter, plan):
+def capture(adapter, plan, screenshots=None):
     adapter.require("set_input", "read_io")
+    if screenshots is not None:
+        adapter.require("screenshot")
     rows = []
     previous = {}
     origin = monotonic()
@@ -33,9 +35,14 @@ def capture(adapter, plan):
         before = monotonic()
         data = adapter.read_io()
         after = monotonic()
-        rows.append({"hold_ms": step["hold_ms"], "applied_ms": round((applied - origin) * 1000),
-                     "read_started_ms": round((before - origin) * 1000),
-                     "read_finished_ms": round((after - origin) * 1000), **data})
+        row = {"hold_ms": step["hold_ms"], "applied_ms": round((applied - origin) * 1000),
+               "read_started_ms": round((before - origin) * 1000),
+               "read_finished_ms": round((after - origin) * 1000), **data}
+        if screenshots is not None:
+            filename = f"sample-{len(rows) + 1:03}.png"
+            adapter.screenshot(screenshots / filename)
+            row["screenshot"] = filename
+        rows.append(row)
     return rows
 
 

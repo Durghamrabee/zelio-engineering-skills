@@ -1,0 +1,487 @@
+{
+  "normally_open": {
+    "local_run": "native-runs/run-5f1n2o1h",
+    "origin": "local_hidden_desktop_mcp",
+    "project_sha256": "9e2db8b6861c340fd8db5dbb71dba8afcd835ff71db72971b7d794e4c97c5166",
+    "artifact_sha256": "3526addefd915edd98618027c4b0a1260cbb7e60d4872bfdca80d64630afd548",
+    "scenario": "smoke",
+    "model": "SR2A101FU",
+    "language": "LD",
+    "editor_version": "5.4.3.0",
+    "adapter_version": "0.4.1",
+    "samples": [
+      {
+        "hold_ms": 0,
+        "applied_ms": 579,
+        "read_started_ms": 579,
+        "read_finished_ms": 1125,
+        "inputs": {
+          "I1": false,
+          "I2": false,
+          "I3": false,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": false,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-001.png"
+      },
+      {
+        "hold_ms": 500,
+        "applied_ms": 2375,
+        "read_started_ms": 2875,
+        "read_finished_ms": 3516,
+        "inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": true,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-002.png"
+      },
+      {
+        "hold_ms": 500,
+        "applied_ms": 4547,
+        "read_started_ms": 5063,
+        "read_finished_ms": 5500,
+        "inputs": {
+          "I1": false,
+          "I2": false,
+          "I3": false,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": false,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-003.png"
+      }
+    ]
+  },
+  "normally_closed": {
+    "local_run": "native-runs/run-6wh36toy",
+    "origin": "local_hidden_desktop_mcp",
+    "project_sha256": "26219ca34d9fd5cb08a0c2d688c8d9b13e2a942de723c14167b9d1359831cb27",
+    "artifact_sha256": "4f7dcee1e767a4fb7ec2a600efd286dff8799945f0628bb4fb916f8b097fa62d",
+    "scenario": "verify",
+    "model": "SR2A101FU",
+    "language": "LD",
+    "editor_version": "5.4.3.0",
+    "adapter_version": "0.4.0",
+    "samples": [
+      {
+        "hold_ms": 500,
+        "applied_ms": 1344,
+        "read_started_ms": 1859,
+        "read_finished_ms": 2640,
+        "inputs": {
+          "I1": false,
+          "I2": false,
+          "I3": false,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": false,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-001.png"
+      },
+      {
+        "hold_ms": 500,
+        "applied_ms": 3687,
+        "read_started_ms": 4203,
+        "read_finished_ms": 4656,
+        "inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": true,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-002.png"
+      },
+      {
+        "hold_ms": 500,
+        "applied_ms": 5687,
+        "read_started_ms": 6203,
+        "read_finished_ms": 7234,
+        "inputs": {
+          "I1": true,
+          "I2": true,
+          "I3": false,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": false,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-003.png"
+      },
+      {
+        "hold_ms": 500,
+        "applied_ms": 8234,
+        "read_started_ms": 8750,
+        "read_finished_ms": 9531,
+        "inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": true,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-004.png"
+      }
+    ]
+  },
+  "series": {
+    "local_run": "native-runs/run-cilwvx0e",
+    "origin": "local_hidden_desktop_mcp",
+    "project_sha256": "f8662361b85efcb62d55d7b62674f0e3f7e04f66db2df3ec85b15ce3c8cf3810",
+    "artifact_sha256": "6941e955cc26ee04a8f49cff7d57857793fad62007f7f1b58065c6823372805b",
+    "scenario": "verify",
+    "model": "SR2A101FU",
+    "language": "LD",
+    "editor_version": "5.4.3.0",
+    "adapter_version": "0.4.0",
+    "samples": [
+      {
+        "hold_ms": 500,
+        "applied_ms": 1094,
+        "read_started_ms": 1609,
+        "read_finished_ms": 2375,
+        "inputs": {
+          "I1": false,
+          "I2": false,
+          "I3": false,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": false,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-001.png"
+      },
+      {
+        "hold_ms": 500,
+        "applied_ms": 3422,
+        "read_started_ms": 3937,
+        "read_finished_ms": 4937,
+        "inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": false,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-002.png"
+      },
+      {
+        "hold_ms": 500,
+        "applied_ms": 5953,
+        "read_started_ms": 6469,
+        "read_finished_ms": 7484,
+        "inputs": {
+          "I1": true,
+          "I2": true,
+          "I3": false,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": true,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-003.png"
+      },
+      {
+        "hold_ms": 500,
+        "applied_ms": 8500,
+        "read_started_ms": 9000,
+        "read_finished_ms": 10062,
+        "inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": false,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-004.png"
+      }
+    ]
+  },
+  "internal_relay": {
+    "local_run": "native-runs/run-qnpq1jfp",
+    "origin": "local_hidden_desktop_mcp",
+    "project_sha256": "fee6dae81c9065db74b01ca04fd8f136b255725a34334b20283b33775867f6f5",
+    "artifact_sha256": "754e025b5f123d1851e6f000a5d82983dc30a83085f4afaae191bacca1a0f3b6",
+    "scenario": "verify",
+    "model": "SR2A101FU",
+    "language": "LD",
+    "editor_version": "5.4.3.0",
+    "adapter_version": "0.4.0",
+    "samples": [
+      {
+        "hold_ms": 500,
+        "applied_ms": 578,
+        "read_started_ms": 1093,
+        "read_finished_ms": 1578,
+        "inputs": {
+          "I1": false,
+          "I2": false,
+          "I3": false,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": false,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-001.png"
+      },
+      {
+        "hold_ms": 500,
+        "applied_ms": 2734,
+        "read_started_ms": 3250,
+        "read_finished_ms": 3687,
+        "inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": true,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-002.png"
+      },
+      {
+        "hold_ms": 500,
+        "applied_ms": 4687,
+        "read_started_ms": 5187,
+        "read_finished_ms": 6125,
+        "inputs": {
+          "I1": false,
+          "I2": false,
+          "I3": false,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": false,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-003.png"
+      }
+    ]
+  },
+  "set_reset_latch": {
+    "local_run": "native-runs/run-jnsj7sqd",
+    "origin": "local_hidden_desktop_mcp",
+    "project_sha256": "d90822ece6601924534492a184bbcebe4e0c50c7b17107ef1b97fd3c497c323d",
+    "artifact_sha256": "613f89adedecfcc4d85d68a9be1cab5bc0055b8d692c2b1bee09992ae90635e4",
+    "scenario": "verify",
+    "model": "SR2A101FU",
+    "language": "LD",
+    "editor_version": "5.4.3.0",
+    "adapter_version": "0.4.0",
+    "samples": [
+      {
+        "hold_ms": 500,
+        "applied_ms": 2359,
+        "read_started_ms": 2875,
+        "read_finished_ms": 3312,
+        "inputs": {
+          "I1": false,
+          "I2": false,
+          "I3": false,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": false,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-001.png"
+      },
+      {
+        "hold_ms": 500,
+        "applied_ms": 4359,
+        "read_started_ms": 4875,
+        "read_finished_ms": 5922,
+        "inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": false,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-002.png"
+      },
+      {
+        "hold_ms": 500,
+        "applied_ms": 6937,
+        "read_started_ms": 7437,
+        "read_finished_ms": 8484,
+        "inputs": {
+          "I1": true,
+          "I2": true,
+          "I3": false,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": true,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-003.png"
+      },
+      {
+        "hold_ms": 500,
+        "applied_ms": 9531,
+        "read_started_ms": 10047,
+        "read_finished_ms": 10812,
+        "inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": true,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-004.png"
+      },
+      {
+        "hold_ms": 500,
+        "applied_ms": 11812,
+        "read_started_ms": 12328,
+        "read_finished_ms": 13094,
+        "inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": true,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": false,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-005.png"
+      },
+      {
+        "hold_ms": 500,
+        "applied_ms": 14094,
+        "read_started_ms": 14609,
+        "read_finished_ms": 15031,
+        "inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false,
+          "I4": false,
+          "I5": false,
+          "I6": false
+        },
+        "outputs": {
+          "Q1": false,
+          "Q2": false,
+          "Q3": false,
+          "Q4": false
+        },
+        "screenshot": "sample-006.png"
+      }
+    ]
+  }
+}

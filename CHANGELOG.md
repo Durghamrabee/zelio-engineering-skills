@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1 — 2026-11-30
+
+- Require MCP Python SDK 1.x for the pinned FastMCP backend.
+- Wait for the staged window and handle the English compile dialog and simulation menu in an isolated session.
+- Capture both discrete I/O panels per sample with the optional screenshot flag.
+- Verified generated SR2A101FU ladder projects in the real editor for NO, NC, series, internal relay and set/reset holding behavior.
+
 ## 0.4.0 — 2026-11-30
 
 - Added read-only Windows discovery, an approval-gated local MCP client, builder and hidden desktop adapters, and audit records.

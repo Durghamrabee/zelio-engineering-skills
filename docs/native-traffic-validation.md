@@ -1,5 +1,7 @@
 # Two-direction traffic native validation record
 
+Phase 4.1 resolved the Python dependency blocker and verified five SR2A101FU cases. The SR3B261BD traffic project remains unverified and still needs a genuine matching native project. The record below preserves the original Phase 4 observations. [Stabilization report](native-stabilization.md)
+
 **Status: blocked.** This Windows workstation has ZelioSoft2 5.4.3.0 at `C:\Program Files (x86)\Schneider Electric\Zelio2\ZelioSoft2 V5.4.3\Zelio2.exe`. The running Python lacks `mcp`, `pywin32` and `Pillow`. The reviewed upstream revision includes only SR2A101FU and SR2B201JD template identities. The validated traffic design calls for SR3B261BD, six outputs, multiple branch networks and timers. No compatible existing traffic ZM2 was supplied, and the approved generation subset cannot translate this design.
 
 The read-only upstream template inspection completed. No actual MCP server or ZelioSoft2 simulation was run. No device was connected and no file was generated.

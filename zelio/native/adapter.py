@@ -128,8 +128,8 @@ class Adapter:
 
     def open(self, staged_project, executable):
         self.require("open", "close")
-        result = self._call("open", file_path=str(staged_project), exe_path=executable)
         self.opened = True
+        result = self._call("open", file_path=str(staged_project), exe_path=executable)
         if (type(result.get("main_hwnd")) is not int or result["main_hwnd"] <= 0
                 or result.get("file") != str(staged_project)):
             raise NativeError("invalid_response", "Editor window was not identified")
@@ -197,10 +197,17 @@ def approved_session(backend, upstream, run, timeout, approved, executable=None)
     result = doctor(upstream, executable)
     if not result["backends"][backend]["locally_available"]:
         raise NativeError("environment_not_ready", "Run native doctor with the same options for missing prerequisites")
-    with TemporaryDirectory(prefix=f"{backend}-", dir=run) as folder:
+    # A Windows child can briefly retain a working-directory handle on exit.
+    # Keep the primary MCP failure visible if removal is delayed.
+    with TemporaryDirectory(prefix=f"{backend}-", dir=run, ignore_cleanup_errors=True) as folder:
         destination = Path(folder)
         stage(upstream, destination, backend)
-        code = "import runpy, sys; sys.path.insert(0, sys.argv[1]); runpy.run_path(sys.argv[2], run_name='__main__')"
+        code = "import runpy, sys; sys.path.insert(0, sys.argv[1]); "
+        if backend == "desktop":
+            shim = Path(__file__).with_name("desktop_compat.py")
+            (destination / shim.name).write_bytes(shim.read_bytes())
+            code += "from desktop_compat import install; install(); "
+        code += "runpy.run_path(sys.argv[2], run_name='__main__')"
         command = [sys.executable, "-I", "-B", "-c", code, str(destination), str(destination / SERVERS[backend])]
         with connect(command, destination, timeout, desktop=backend == "desktop") as transport:
             adapter = Adapter(backend, transport, run / "audit.ndjson", destination)

@@ -66,12 +66,13 @@ def installed(package):
         return None
 
 
-def version_satisfies(actual, minimum):
+def version_satisfies(actual, minimum, *, maximum_major=None):
     match = re.fullmatch(r"(\d+(?:\.\d+)*)(?:\.post\d+)?(?:\+[-\w.]+)?", actual or "")
     if not match:
         return False
     parts = tuple(map(int, match[1].split(".")))
-    return parts + (0,) * max(0, len(minimum) - len(parts)) >= minimum
+    return (parts + (0,) * max(0, len(minimum) - len(parts)) >= minimum
+            and (maximum_major is None or parts[0] < maximum_major))
 
 
 def exe_version(path):
@@ -114,7 +115,9 @@ def doctor(upstream=None, executable=None):
     backends = {}
     for backend, requirements in DEPENDS.items():
         dependencies = {name: installed(name) for name in requirements}
-        mismatches = [name for name, minimum in requirements.items() if not version_satisfies(dependencies[name], minimum)]
+        mismatches = [name for name, minimum in requirements.items()
+                      if not version_satisfies(dependencies[name], minimum,
+                                               maximum_major=2 if name == "mcp" else None)]
         errors = []
         if upstream is not None:
             for name in NEEDED_FILES[backend]:
@@ -124,6 +127,7 @@ def doctor(upstream=None, executable=None):
                     errors.append(str(error))
         backends[backend] = {
             "dependencies": dependencies, "unsatisfied": mismatches, "source_issues": errors,
+            "mcp_requirement": ">=1.29,<2 (reviewed backend imports FastMCP from the v1 SDK)",
             "source_reviewed": upstream is not None and not errors,
             "locally_available": windows and upstream is not None and not errors and not mismatches
             and (backend != "desktop" or any(item["version"] == "5.4.3.0" for item in editors)),

@@ -8,6 +8,8 @@ import subprocess
 from threading import Thread
 from time import monotonic
 
+from zelio import __version__
+
 from .environment import NativeError
 
 MAX_FRAME = 2 * 1024 * 1024
@@ -98,7 +100,7 @@ class Stdio:
 
     def negotiate(self, name):
         result = self.request("initialize", {"protocolVersion": "2025-06-18",
-                              "capabilities": {}, "clientInfo": {"name": "zelio-engineering", "version": "0.4.0"}})
+                              "capabilities": {}, "clientInfo": {"name": "zelio-engineering", "version": __version__}})
         if (result.get("protocolVersion") not in PROTOCOLS
                 or not isinstance(result.get("serverInfo"), dict) or result["serverInfo"].get("name") != name
                 or not isinstance(result.get("capabilities"), dict) or "tools" not in result["capabilities"]):
