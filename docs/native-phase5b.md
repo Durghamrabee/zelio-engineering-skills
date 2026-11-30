@@ -1,5 +1,7 @@
 # Phase 5B native execution investigation
 
+The [Phase 5C differential report](native-phase5c.md) records the follow-up simulator clock and timer observations.
+
 **Release decision** — v0.4.1 remains the latest stable release. ZelioSoft2 5.4.3.0 opened the generated SR3B261BD project and ran offline Simulation. The six-lamp trace failed both traffic comparisons. A corrected traffic program and its native acceptance remain open.
 
 ## Fixed requirements and results

@@ -143,6 +143,9 @@ def compare(project, digest, scenario_id, offline, evidence):
             ]
     return {"samples_match": all(row["match"] for row in samples), "samples": samples,
             "evidence_origin": evidence.get("origin", "supplied"),
+            "timing_basis": {"expected": "ideal_project_time",
+                             "observed": "host_monotonic",
+                             "simulator_clock_measured": False},
             "expected_timers": project["timers"],
             "timer_verification": "Unavailable: sampled outputs show indirect timing only",
             "state_verification": "Output signature inference; internal state is unavailable",

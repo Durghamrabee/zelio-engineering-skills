@@ -1,0 +1,362 @@
+{
+  "schema_version": 2,
+  "name": "SR3 three-stage cascade and master restart",
+  "hardware": {
+    "model": "SR3B261BD",
+    "communication": false
+  },
+  "requirements": [
+    "Both outputs are off during clearance. Q1 precedes Q2. Disable clears both timers.",
+    "Q3 completes only after Q2 and a further held Type A interval."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "enable"
+    }
+  },
+  "analog_inputs": {},
+  "digital_outputs": {
+    "lamp": {
+      "address": "Q1",
+      "label": "Lamp"
+    },
+    "stage2": {
+      "address": "Q2",
+      "label": "Stage 2"
+    },
+    "stage3": {
+      "address": "Q3",
+      "label": "Stage 3"
+    }
+  },
+  "internal_relays": {
+    "stage_gate": {
+      "address": "M1",
+      "retain": false
+    }
+  },
+  "timers": {
+    "first": {
+      "address": "T1",
+      "mode": "A",
+      "presets_ms": [
+        5000
+      ],
+      "retain": false
+    },
+    "second": {
+      "address": "T2",
+      "mode": "A",
+      "presets_ms": [
+        7000
+      ],
+      "retain": false
+    },
+    "third": {
+      "address": "T3",
+      "mode": "A",
+      "presets_ms": [
+        6000
+      ],
+      "retain": false
+    }
+  },
+  "counters": {},
+  "networks": [
+    {
+      "id": "row_1",
+      "branches": [
+        [
+          {
+            "signal": "enable",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "first",
+        "action": "timer_command"
+      }
+    },
+    {
+      "id": "row_2",
+      "branches": [
+        [
+          {
+            "signal": "first",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "stage_gate",
+        "action": "direct"
+      }
+    },
+    {
+      "id": "row_3",
+      "branches": [
+        [
+          {
+            "signal": "enable",
+            "nc": false
+          },
+          {
+            "signal": "stage_gate",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "second",
+        "action": "timer_command"
+      }
+    },
+    {
+      "id": "row_4",
+      "branches": [
+        [
+          {
+            "signal": "enable",
+            "nc": false
+          },
+          {
+            "signal": "stage_gate",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "lamp",
+        "action": "direct"
+      }
+    },
+    {
+      "id": "row_5",
+      "branches": [
+        [
+          {
+            "signal": "enable",
+            "nc": false
+          },
+          {
+            "signal": "second",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "stage2",
+        "action": "direct"
+      }
+    },
+    {
+      "id": "row_6",
+      "branches": [
+        [
+          {
+            "signal": "enable",
+            "nc": false
+          },
+          {
+            "signal": "second",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "third",
+        "action": "timer_command"
+      }
+    },
+    {
+      "id": "row_7",
+      "branches": [
+        [
+          {
+            "signal": "enable",
+            "nc": false
+          },
+          {
+            "signal": "third",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "stage3",
+        "action": "direct"
+      }
+    }
+  ],
+  "states": {
+    "idle": {
+      "outputs": []
+    },
+    "first_on": {
+      "outputs": [
+        "lamp"
+      ]
+    },
+    "both_on": {
+      "outputs": [
+        "lamp",
+        "stage2"
+      ]
+    },
+    "third_on": {
+      "outputs": [
+        "lamp",
+        "stage2",
+        "stage3"
+      ]
+    }
+  },
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "first_on",
+      "when": {
+        "enable": true
+      },
+      "timer": "first"
+    },
+    {
+      "from": "first_on",
+      "to": "both_on",
+      "when": {
+        "enable": true
+      },
+      "timer": "second"
+    },
+    {
+      "from": "both_on",
+      "to": "third_on",
+      "when": {
+        "enable": true
+      },
+      "timer": "third"
+    }
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "idle",
+    "shutdown": "idle",
+    "recovery": "idle",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [],
+    "forbidden_transitions": [],
+    "notes": [
+      "Simulation only."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "verify",
+      "steps": [
+        {
+          "inputs": {
+            "enable": false
+          },
+          "powered": true,
+          "ms": 1500,
+          "expect_state": "idle",
+          "expect_outputs": []
+        },
+        {
+          "inputs": {
+            "enable": true
+          },
+          "powered": true,
+          "ms": 500,
+          "expect_state": "idle",
+          "expect_outputs": []
+        },
+        {
+          "inputs": {
+            "enable": true
+          },
+          "powered": true,
+          "ms": 7200,
+          "expect_state": "first_on",
+          "expect_outputs": [
+            "lamp"
+          ]
+        },
+        {
+          "inputs": {
+            "enable": true
+          },
+          "powered": true,
+          "ms": 6500,
+          "expect_state": "both_on",
+          "expect_outputs": [
+            "lamp",
+            "stage2"
+          ]
+        },
+        {
+          "inputs": {
+            "enable": true
+          },
+          "powered": true,
+          "ms": 6500,
+          "expect_state": "third_on",
+          "expect_outputs": [
+            "lamp",
+            "stage2",
+            "stage3"
+          ]
+        },
+        {
+          "inputs": {
+            "enable": false
+          },
+          "powered": true,
+          "ms": 1500,
+          "expect_state": "idle",
+          "expect_outputs": []
+        },
+        {
+          "inputs": {
+            "enable": true
+          },
+          "powered": true,
+          "ms": 500,
+          "expect_state": "idle",
+          "expect_outputs": []
+        },
+        {
+          "inputs": {
+            "enable": true
+          },
+          "powered": true,
+          "ms": 7200,
+          "expect_state": "first_on",
+          "expect_outputs": [
+            "lamp"
+          ]
+        },
+        {
+          "inputs": {
+            "enable": false
+          },
+          "powered": true,
+          "ms": 1500,
+          "expect_state": "idle",
+          "expect_outputs": []
+        },
+        {
+          "inputs": {
+            "enable": true
+          },
+          "powered": true,
+          "ms": 500,
+          "expect_state": "idle",
+          "expect_outputs": []
+        }
+      ]
+    }
+  ]
+}

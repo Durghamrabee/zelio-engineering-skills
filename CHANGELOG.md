@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Identify the time bases in native comparison results and record the SR3B261BD simulator clock differential. Keep the traffic release gate open.
 - Record input request and observation windows in native captures and retain failed traffic comparisons with their original expectations.
 - Verify isolated SR3B261BD Type A timer command interruption, explicit timer reset and held set/reset priority in ZelioSoft2. Timed generation remains experimental.
 - Added private SR3B261BD reference staging, reusable symbolic row lowering and absolute sample targets.

@@ -69,6 +69,31 @@ class CompilerTests(unittest.TestCase):
 
 
 class NativeClockTests(unittest.TestCase):
+    def test_phase_only_fixture_preserves_all_internal_traffic_rows(self):
+        traffic, _, _ = read_project(Path("examples/traffic-light/engineering.json"))
+        phase_only, _, _ = read_project(FIXTURES / "native-sr3-traffic-phase-only.json")
+        sections = ("digital_inputs", "digital_outputs", "internal_relays", "timers")
+        traffic_rows, internal_rows = [
+            compile_rows(project, {name: point["address"] for section in sections
+                                   for name, point in project[section].items()})
+            for project in (traffic, phase_only)
+        ]
+        self.assertEqual(len(traffic_rows), 65)
+        self.assertEqual(len(internal_rows), 59)
+        self.assertEqual(internal_rows, [row for row in traffic_rows if row["coil"][0] != "Q"])
+        self.assertEqual(traffic["transitions"], phase_only["transitions"])
+
+    def test_three_stage_fixture_preserves_the_two_stage_ladder_prefix(self):
+        two, _, _ = read_project(FIXTURES / "native-sr3-two-stage.json")
+        three, _, trace = read_project(FIXTURES / "native-sr3-three-stage.json")
+        self.assertEqual(three["networks"][:len(two["networks"])], two["networks"])
+        self.assertEqual(three["transitions"][:len(two["transitions"])], two["transitions"])
+        self.assertEqual(three["digital_inputs"], two["digital_inputs"])
+        self.assertEqual(three["safety"], two["safety"])
+        self.assertEqual({key: three["timers"][key] for key in two["timers"]}, two["timers"])
+        self.assertEqual(len(trace[0]["steps"]), 10)
+        self.assertTrue(all(row["passed"] for row in trace[0]["steps"]))
+
     def test_phase5b_experiment_expectations_are_valid_offline(self):
         cases = {"t2-restart": 8, "t2-reset": 4, "reset-priority": 4, "two-stage": 9}
         for name, count in cases.items():
@@ -112,6 +137,9 @@ class NativeClockTests(unittest.TestCase):
                     "samples": samples}
         result = compare(project, digest, "verify", trace[0]["steps"], evidence)
         self.assertTrue(result["samples_match"])
+        self.assertEqual(result["timing_basis"], {"expected": "ideal_project_time",
+                                                 "observed": "host_monotonic",
+                                                 "simulator_clock_measured": False})
         self.assertEqual(result["samples"][1]["possible_elapsed_since_input_ms"], [500, 800])
         self.assertEqual(result["samples"][2]["possible_elapsed_since_input_ms"], [5700, 6000])
         samples[2]["outputs"]["Q1"] = False
