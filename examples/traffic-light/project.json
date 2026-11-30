@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "hardware": "SR3B261BD",
+  "input": "I1",
+  "outputs": {
+    "a_red": "Q1",
+    "a_yellow": "Q2",
+    "a_green": "Q3",
+    "b_red": "Q4",
+    "b_yellow": "Q5",
+    "b_green": "Q6"
+  },
+  "timers_seconds": {
+    "startup": 2,
+    "a_green": 10,
+    "a_yellow": 3,
+    "clear_to_b": 2,
+    "b_green": 10,
+    "b_yellow": 3
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Phase 1 SR3B261BD traffic-light project",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "hardware",
+    "input",
+    "outputs",
+    "timers_seconds"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "hardware": {
+      "const": "SR3B261BD"
+    },
+    "input": {
+      "const": "I1"
+    },
+    "outputs": {
+      "type": "object",
+      "required": [
+        "a_red",
+        "a_yellow",
+        "a_green",
+        "b_red",
+        "b_yellow",
+        "b_green"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "a_red": {
+          "enum": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q7",
+            "Q8",
+            "Q9",
+            "QA"
+          ]
+        },
+        "a_yellow": {
+          "enum": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q7",
+            "Q8",
+            "Q9",
+            "QA"
+          ]
+        },
+        "a_green": {
+          "enum": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q7",
+            "Q8",
+            "Q9",
+            "QA"
+          ]
+        },
+        "b_red": {
+          "enum": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q7",
+            "Q8",
+            "Q9",
+            "QA"
+          ]
+        },
+        "b_yellow": {
+          "enum": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q7",
+            "Q8",
+            "Q9",
+            "QA"
+          ]
+        },
+        "b_green": {
+          "enum": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4",
+            "Q5",
+            "Q6",
+            "Q7",
+            "Q8",
+            "Q9",
+            "QA"
+          ]
+        }
+      }
+    },
+    "timers_seconds": {
+      "type": "object",
+      "required": [
+        "startup",
+        "a_green",
+        "a_yellow",
+        "clear_to_b",
+        "b_green",
+        "b_yellow"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "startup": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 59
+        },
+        "a_green": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 59
+        },
+        "a_yellow": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 59
+        },
+        "clear_to_b": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 59
+        },
+        "b_green": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 59
+        },
+        "b_yellow": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 59
+        }
+      }
+    }
+  }
+}
