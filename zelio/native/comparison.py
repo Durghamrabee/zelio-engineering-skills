@@ -27,7 +27,10 @@ def capture(adapter, plan, screenshots=None, *, absolute=False):
     origin = monotonic()
     applied = origin
     deadline = origin
+    input_request = origin
     for step in plan:
+        if previous != step["inputs"]:
+            input_request = monotonic()
         for address, value in step["inputs"].items():
             if previous.get(address) is not value:
                 adapter.set_input(address, value)
@@ -44,6 +47,7 @@ def capture(adapter, plan, screenshots=None, *, absolute=False):
         data = adapter.read_io()
         after = monotonic()
         row = {"hold_ms": step["hold_ms"], "applied_ms": round((applied - origin) * 1000),
+               "input_request_started_ms": round((input_request - origin) * 1000),
                "read_started_ms": round((before - origin) * 1000),
                "read_finished_ms": round((after - origin) * 1000), **data}
         if absolute:
@@ -73,6 +77,7 @@ def compare(project, digest, scenario_id, offline, evidence):
     previous_end = 0
     previous_inputs = None
     anchor = group_elapsed = 0
+    previous_request = input_acknowledged = None
     for row, stimulus, expected in zip(observed, plan, offline):
         if not isinstance(row, dict) or type(row.get("hold_ms")) is not int or row["hold_ms"] != stimulus["hold_ms"]:
             raise NativeError("invalid_evidence", "Evidence hold time differs from the stimulus schedule")
@@ -96,6 +101,18 @@ def compare(project, digest, scenario_id, offline, evidence):
                 raise NativeError("invalid_evidence", "Absolute target is inconsistent with the input schedule")
         elif timing[0] < previous_end or timing[1] - timing[0] < stimulus["hold_ms"] - 1:
             raise NativeError("invalid_evidence", "Observation window is missing or inconsistent")
+        request = row.get("input_request_started_ms")
+        if "input_request_started_ms" in row:
+            changed = previous_inputs != stimulus["inputs"]
+            if (type(request) is not int or not 0 <= request <= timing[0]
+                    or (changed and request < previous_end)
+                    or (not changed and request != previous_request)):
+                raise NativeError("invalid_evidence", "Input request timing is missing or inconsistent")
+            if changed:
+                input_acknowledged = timing[0]
+            elif input_acknowledged is None:
+                raise NativeError("invalid_evidence", "Input request lacks its first acknowledgement")
+        previous_request = request
         previous_inputs = stimulus["inputs"]
         previous_end = timing[2]
         missing = sorted(set(addresses.values()) - outputs.keys())
@@ -119,6 +136,11 @@ def compare(project, digest, scenario_id, offline, evidence):
         })
         if "target_ms" in row:
             samples[-1]["target_lateness_ms"] = timing[1] - row["target_ms"]
+        if request is not None:
+            samples[-1]["input_request_ms"] = [request, input_acknowledged]
+            samples[-1]["possible_elapsed_since_input_ms"] = [
+                timing[1] - input_acknowledged, timing[2] - request,
+            ]
     return {"samples_match": all(row["match"] for row in samples), "samples": samples,
             "evidence_origin": evidence.get("origin", "supplied"),
             "expected_timers": project["timers"],

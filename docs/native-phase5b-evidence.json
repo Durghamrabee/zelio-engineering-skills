@@ -1,0 +1,2359 @@
+{
+  "original_traffic_repeat": {
+    "project": "examples/traffic-light/engineering.json",
+    "stimulus": "tests/fixtures/native-traffic-scenario.json",
+    "local_run": "run-wxdt0ezu",
+    "scenario": "native_cycle_restart",
+    "project_sha256": "2cdd02da52e86a3a26abb7819c13ae3b3b2a77f6180b981e2702b7ce720d70a1",
+    "artifact_sha256": "1ff0d600cc03500dbf6a30f2febca0fdbb3afa1970dc2daaaac3b2fb94c05e3e",
+    "model": "SR3B261BD",
+    "editor_version": "5.4.3.0",
+    "adapter_version": "0.4.1",
+    "scan_equivalence": false,
+    "matched_samples": 2,
+    "samples": [
+      {
+        "expected_ms": 0,
+        "expected_state": "disabled",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [],
+        "observation_ms": [
+          640,
+          640,
+          1297
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "target_ms": 640,
+        "hold_ms": 0,
+        "observed_inputs": {
+          "I1": false,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [],
+        "local_screenshot": "sample-001.png"
+      },
+      {
+        "expected_ms": 2100,
+        "expected_state": "a_green",
+        "expected_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observation_ms": [
+          3219,
+          5312,
+          6453
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "target_ms": 5319,
+        "hold_ms": 2100,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q3",
+          "Q4"
+        ],
+        "local_screenshot": "sample-002.png"
+      },
+      {
+        "expected_ms": 12100,
+        "expected_state": "a_yellow",
+        "expected_outputs": [
+          "a_yellow",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observation_ms": [
+          3219,
+          15328,
+          16484
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "target_ms": 15319,
+        "hold_ms": 10000,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q6"
+        ],
+        "local_screenshot": "sample-003.png"
+      },
+      {
+        "expected_ms": 15100,
+        "expected_state": "clear_to_b",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observation_ms": [
+          3219,
+          18328,
+          19437
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "target_ms": 18319,
+        "hold_ms": 3000,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q6"
+        ],
+        "local_screenshot": "sample-004.png"
+      },
+      {
+        "expected_ms": 17100,
+        "expected_state": "b_green",
+        "expected_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_yellow"
+        ],
+        "observation_ms": [
+          3219,
+          20328,
+          21515
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "target_ms": 20319,
+        "hold_ms": 2000,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q5"
+        ],
+        "local_screenshot": "sample-005.png"
+      },
+      {
+        "expected_ms": 27100,
+        "expected_state": "b_yellow",
+        "expected_outputs": [
+          "a_red",
+          "b_yellow"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observation_ms": [
+          3219,
+          30328,
+          31531
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "target_ms": 30319,
+        "hold_ms": 10000,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q4"
+        ],
+        "local_screenshot": "sample-006.png"
+      },
+      {
+        "expected_ms": 30100,
+        "expected_state": "startup",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observation_ms": [
+          3219,
+          33328,
+          34531
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "target_ms": 33319,
+        "hold_ms": 3000,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q6"
+        ],
+        "local_screenshot": "sample-007.png"
+      },
+      {
+        "expected_ms": 32100,
+        "expected_state": "a_green",
+        "expected_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observation_ms": [
+          3219,
+          35328,
+          36500
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "target_ms": 35319,
+        "hold_ms": 2000,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q6"
+        ],
+        "local_screenshot": "sample-008.png"
+      },
+      {
+        "expected_ms": 32100,
+        "expected_state": "disabled",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observation_ms": [
+          37719,
+          37719,
+          38390
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "target_ms": 37719,
+        "hold_ms": 0,
+        "observed_inputs": {
+          "I1": false,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q6"
+        ],
+        "local_screenshot": "sample-009.png"
+      },
+      {
+        "expected_ms": 33100,
+        "expected_state": "startup",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observation_ms": [
+          39687,
+          40687,
+          41922
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "target_ms": 40687,
+        "hold_ms": 1000,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q3",
+          "Q4"
+        ],
+        "local_screenshot": "sample-010.png"
+      },
+      {
+        "expected_ms": 34200,
+        "expected_state": "a_green",
+        "expected_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observation_ms": [
+          39687,
+          41969,
+          42922
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "target_ms": 41787,
+        "hold_ms": 1100,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q3",
+          "Q4"
+        ],
+        "local_screenshot": "sample-011.png"
+      }
+    ]
+  },
+  "dense_traffic": {
+    "project": "examples/traffic-light/engineering.json",
+    "stimulus": "tests/fixtures/native-traffic-phase5b-dense.json",
+    "local_run": "run-2rybbx09",
+    "scenario": "phase5b_dense",
+    "project_sha256": "9cc65b5b902d6c2438569ffbb57d698a8cb05c29785b05833a8fcb999d9c7177",
+    "artifact_sha256": "1ff0d600cc03500dbf6a30f2febca0fdbb3afa1970dc2daaaac3b2fb94c05e3e",
+    "model": "SR3B261BD",
+    "editor_version": "5.4.3.0",
+    "adapter_version": "0.4.1",
+    "scan_equivalence": false,
+    "matched_samples": 16,
+    "samples": [
+      {
+        "expected_ms": 1500,
+        "expected_state": "disabled",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observation_ms": [
+          656,
+          2172,
+          2953
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          1516,
+          2953
+        ],
+        "input_request_ms": [
+          0,
+          656
+        ],
+        "target_ms": 2156,
+        "hold_ms": 1500,
+        "observed_inputs": {
+          "I1": false,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q4"
+        ]
+      },
+      {
+        "expected_ms": 1700,
+        "expected_state": "startup",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observation_ms": [
+          4812,
+          5016,
+          6187
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          204,
+          3234
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 5012,
+        "hold_ms": 200,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q3",
+          "Q4"
+        ]
+      },
+      {
+        "expected_ms": 3000,
+        "expected_state": "startup",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observation_ms": [
+          4812,
+          6328,
+          6875
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          1516,
+          3922
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 6312,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q3",
+          "Q4"
+        ]
+      },
+      {
+        "expected_ms": 4300,
+        "expected_state": "a_green",
+        "expected_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observation_ms": [
+          4812,
+          7625,
+          9266
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          2813,
+          6313
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 7612,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q3",
+          "Q4"
+        ]
+      },
+      {
+        "expected_ms": 5600,
+        "expected_state": "a_green",
+        "expected_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observation_ms": [
+          4812,
+          9281,
+          10312
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          4469,
+          7359
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 8912,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q3",
+          "Q4"
+        ]
+      },
+      {
+        "expected_ms": 6900,
+        "expected_state": "a_green",
+        "expected_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observation_ms": [
+          4812,
+          10312,
+          11312
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          5500,
+          8359
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 10212,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q3",
+          "Q4"
+        ]
+      },
+      {
+        "expected_ms": 8200,
+        "expected_state": "a_green",
+        "expected_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observation_ms": [
+          4812,
+          11516,
+          12766
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          6704,
+          9813
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 11512,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q3",
+          "Q4"
+        ]
+      },
+      {
+        "expected_ms": 9500,
+        "expected_state": "a_green",
+        "expected_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observation_ms": [
+          4812,
+          12828,
+          13422
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          8016,
+          10469
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 12812,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q3",
+          "Q4"
+        ]
+      },
+      {
+        "expected_ms": 10800,
+        "expected_state": "a_green",
+        "expected_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observation_ms": [
+          4812,
+          14125,
+          15250
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          9313,
+          12297
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 14112,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q3",
+          "Q4"
+        ]
+      },
+      {
+        "expected_ms": 12100,
+        "expected_state": "a_green",
+        "expected_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observation_ms": [
+          4812,
+          15422,
+          16562
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          10610,
+          13609
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 15412,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q3",
+          "Q4"
+        ]
+      },
+      {
+        "expected_ms": 13400,
+        "expected_state": "a_green",
+        "expected_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observation_ms": [
+          4812,
+          16719,
+          17922
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          11907,
+          14969
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 16712,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q3",
+          "Q4"
+        ]
+      },
+      {
+        "expected_ms": 14700,
+        "expected_state": "a_yellow",
+        "expected_outputs": [
+          "a_yellow",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observation_ms": [
+          4812,
+          18031,
+          18594
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          13219,
+          15641
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 18012,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q3",
+          "Q4"
+        ]
+      },
+      {
+        "expected_ms": 16000,
+        "expected_state": "a_yellow",
+        "expected_outputs": [
+          "a_yellow",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_yellow",
+          "b_red"
+        ],
+        "observation_ms": [
+          4812,
+          19328,
+          20547
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          14516,
+          17594
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 19312,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q2",
+          "Q4"
+        ]
+      },
+      {
+        "expected_ms": 17300,
+        "expected_state": "clear_to_b",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_yellow",
+          "b_red"
+        ],
+        "observation_ms": [
+          4812,
+          20625,
+          21203
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          15813,
+          18250
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 20612,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q2",
+          "Q4"
+        ]
+      },
+      {
+        "expected_ms": 18600,
+        "expected_state": "b_green",
+        "expected_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observation_ms": [
+          4812,
+          21922,
+          22984
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          17110,
+          20031
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 21912,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q4"
+        ]
+      },
+      {
+        "expected_ms": 19900,
+        "expected_state": "b_green",
+        "expected_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observation_ms": [
+          4812,
+          23234,
+          24359
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          18422,
+          21406
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 23212,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q4"
+        ]
+      },
+      {
+        "expected_ms": 21200,
+        "expected_state": "b_green",
+        "expected_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observation_ms": [
+          4812,
+          24516,
+          25734
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          19704,
+          22781
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 24512,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q6"
+        ]
+      },
+      {
+        "expected_ms": 22500,
+        "expected_state": "b_green",
+        "expected_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observation_ms": [
+          4812,
+          25828,
+          26625
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          21016,
+          23672
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 25812,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q6"
+        ]
+      },
+      {
+        "expected_ms": 23800,
+        "expected_state": "b_green",
+        "expected_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observation_ms": [
+          4812,
+          27125,
+          28562
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          22313,
+          25609
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 27112,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q6"
+        ]
+      },
+      {
+        "expected_ms": 25100,
+        "expected_state": "b_green",
+        "expected_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observation_ms": [
+          4812,
+          28562,
+          29250
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          23750,
+          26297
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 28412,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q6"
+        ]
+      },
+      {
+        "expected_ms": 26400,
+        "expected_state": "b_green",
+        "expected_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observation_ms": [
+          4812,
+          29719,
+          30844
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          24907,
+          27891
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 29712,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q6"
+        ]
+      },
+      {
+        "expected_ms": 27700,
+        "expected_state": "b_green",
+        "expected_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observation_ms": [
+          4812,
+          31016,
+          32203
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          26204,
+          29250
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 31012,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q6"
+        ]
+      },
+      {
+        "expected_ms": 29000,
+        "expected_state": "b_yellow",
+        "expected_outputs": [
+          "a_red",
+          "b_yellow"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observation_ms": [
+          4812,
+          32328,
+          32875
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          27516,
+          29922
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 32312,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q6"
+        ]
+      },
+      {
+        "expected_ms": 30300,
+        "expected_state": "b_yellow",
+        "expected_outputs": [
+          "a_red",
+          "b_yellow"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observation_ms": [
+          4812,
+          33625,
+          34703
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          28813,
+          31750
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 33612,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q6"
+        ]
+      },
+      {
+        "expected_ms": 31600,
+        "expected_state": "startup",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observation_ms": [
+          4812,
+          34906,
+          36156
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          30094,
+          33203
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 34912,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q6"
+        ]
+      },
+      {
+        "expected_ms": 32900,
+        "expected_state": "startup",
+        "expected_outputs": [
+          "a_red",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_green"
+        ],
+        "observation_ms": [
+          4812,
+          36219,
+          36844
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          31407,
+          33891
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 36212,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q6"
+        ]
+      },
+      {
+        "expected_ms": 34200,
+        "expected_state": "a_green",
+        "expected_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_yellow"
+        ],
+        "observation_ms": [
+          4812,
+          37516,
+          38828
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          32704,
+          35875
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 37512,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q5"
+        ]
+      },
+      {
+        "expected_ms": 35500,
+        "expected_state": "a_green",
+        "expected_outputs": [
+          "a_green",
+          "b_red"
+        ],
+        "observed_outputs": [
+          "a_red",
+          "b_yellow"
+        ],
+        "observation_ms": [
+          4812,
+          38828,
+          39484
+        ],
+        "match": false,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          34016,
+          36531
+        ],
+        "input_request_ms": [
+          2953,
+          4812
+        ],
+        "target_ms": 38812,
+        "hold_ms": 1300,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q5"
+        ]
+      }
+    ]
+  },
+  "type_a_t2_interruption": {
+    "project": "tests/fixtures/native-sr3-t2-restart.json",
+    "stimulus": null,
+    "local_run": "run-st4_tyig",
+    "scenario": "verify",
+    "project_sha256": "6896d7fc4b1db74be0ae6cb73fe313f277fc72fa1f40f8003f57a65f67290a06",
+    "artifact_sha256": "a0ddb210b14b467935d85f9f1e24e80177f911e78744249f1ffd0ae0c7e9691b",
+    "model": "SR3B261BD",
+    "editor_version": "5.4.3.0",
+    "adapter_version": "0.4.1",
+    "scan_equivalence": false,
+    "matched_samples": 8,
+    "samples": [
+      {
+        "expected_ms": 1000,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "observation_ms": [
+          1656,
+          2656,
+          3375
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          1000,
+          3375
+        ],
+        "input_request_ms": [
+          0,
+          1656
+        ],
+        "target_ms": 2656,
+        "hold_ms": 1000,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [],
+        "local_screenshot": "sample-001.png"
+      },
+      {
+        "expected_ms": 2000,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "observation_ms": [
+          5234,
+          6250,
+          6687
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          1016,
+          3187
+        ],
+        "input_request_ms": [
+          3500,
+          5234
+        ],
+        "target_ms": 6234,
+        "hold_ms": 1000,
+        "observed_inputs": {
+          "I1": true,
+          "I2": true,
+          "I3": false
+        },
+        "observed_active_addresses": [],
+        "local_screenshot": "sample-002.png"
+      },
+      {
+        "expected_ms": 3000,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "observation_ms": [
+          7734,
+          8734,
+          9375
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          1000,
+          2641
+        ],
+        "input_request_ms": [
+          6734,
+          7734
+        ],
+        "target_ms": 8734,
+        "hold_ms": 1000,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [],
+        "local_screenshot": "sample-003.png"
+      },
+      {
+        "expected_ms": 4000,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "observation_ms": [
+          10390,
+          11406,
+          12140
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          1016,
+          2734
+        ],
+        "input_request_ms": [
+          9406,
+          10390
+        ],
+        "target_ms": 11390,
+        "hold_ms": 1000,
+        "observed_inputs": {
+          "I1": true,
+          "I2": true,
+          "I3": false
+        },
+        "observed_active_addresses": [],
+        "local_screenshot": "sample-004.png"
+      },
+      {
+        "expected_ms": 10500,
+        "expected_state": "lit",
+        "expected_outputs": [
+          "lamp"
+        ],
+        "observed_outputs": [
+          "lamp"
+        ],
+        "observation_ms": [
+          10390,
+          17906,
+          18500
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          7516,
+          9094
+        ],
+        "input_request_ms": [
+          9406,
+          10390
+        ],
+        "target_ms": 17890,
+        "hold_ms": 6500,
+        "observed_inputs": {
+          "I1": true,
+          "I2": true,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1"
+        ],
+        "local_screenshot": "sample-005.png"
+      },
+      {
+        "expected_ms": 11500,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "observation_ms": [
+          19515,
+          20515,
+          21140
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          1000,
+          2593
+        ],
+        "input_request_ms": [
+          18547,
+          19515
+        ],
+        "target_ms": 20515,
+        "hold_ms": 1000,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [],
+        "local_screenshot": "sample-006.png"
+      },
+      {
+        "expected_ms": 12500,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "observation_ms": [
+          22469,
+          23469,
+          23969
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          1000,
+          2782
+        ],
+        "input_request_ms": [
+          21187,
+          22469
+        ],
+        "target_ms": 23469,
+        "hold_ms": 1000,
+        "observed_inputs": {
+          "I1": true,
+          "I2": true,
+          "I3": false
+        },
+        "observed_active_addresses": [],
+        "local_screenshot": "sample-007.png"
+      },
+      {
+        "expected_ms": 19000,
+        "expected_state": "lit",
+        "expected_outputs": [
+          "lamp"
+        ],
+        "observed_outputs": [
+          "lamp"
+        ],
+        "observation_ms": [
+          22469,
+          29984,
+          30500
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          7515,
+          9313
+        ],
+        "input_request_ms": [
+          21187,
+          22469
+        ],
+        "target_ms": 29969,
+        "hold_ms": 6500,
+        "observed_inputs": {
+          "I1": true,
+          "I2": true,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1"
+        ],
+        "local_screenshot": "sample-008.png"
+      }
+    ]
+  },
+  "type_a_t2_explicit_reset": {
+    "project": "tests/fixtures/native-sr3-t2-reset.json",
+    "stimulus": null,
+    "local_run": "run-64tpyca_",
+    "scenario": "verify",
+    "project_sha256": "e2c495f5ffc3c6f5610a578057964d28b127e5c3ae63edf8e06f8af396ba0f68",
+    "artifact_sha256": "de8a8944b258696ab2c7825cdd5ec25f51da0ba7977ea063fb6478013c3ed38f",
+    "model": "SR3B261BD",
+    "editor_version": "5.4.3.0",
+    "adapter_version": "0.4.1",
+    "scan_equivalence": false,
+    "matched_samples": 4,
+    "samples": [
+      {
+        "expected_ms": 7200,
+        "expected_state": "lit",
+        "expected_outputs": [
+          "lamp"
+        ],
+        "observed_outputs": [
+          "lamp"
+        ],
+        "observation_ms": [
+          2906,
+          10109,
+          10594
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          7203,
+          10594
+        ],
+        "input_request_ms": [
+          0,
+          2906
+        ],
+        "target_ms": 10106,
+        "hold_ms": 7200,
+        "observed_inputs": {
+          "I1": true,
+          "I2": true,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1"
+        ],
+        "local_screenshot": "sample-001.png"
+      },
+      {
+        "expected_ms": 8700,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "observation_ms": [
+          11984,
+          13484,
+          14016
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          1500,
+          3313
+        ],
+        "input_request_ms": [
+          10703,
+          11984
+        ],
+        "target_ms": 13484,
+        "hold_ms": 1500,
+        "observed_inputs": {
+          "I1": true,
+          "I2": true,
+          "I3": true
+        },
+        "observed_active_addresses": [],
+        "local_screenshot": "sample-002.png"
+      },
+      {
+        "expected_ms": 9700,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "observation_ms": [
+          15062,
+          16078,
+          16516
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          1016,
+          2469
+        ],
+        "input_request_ms": [
+          14047,
+          15062
+        ],
+        "target_ms": 16062,
+        "hold_ms": 1000,
+        "observed_inputs": {
+          "I1": true,
+          "I2": true,
+          "I3": false
+        },
+        "observed_active_addresses": [],
+        "local_screenshot": "sample-003.png"
+      },
+      {
+        "expected_ms": 15900,
+        "expected_state": "lit",
+        "expected_outputs": [
+          "lamp"
+        ],
+        "observed_outputs": [
+          "lamp"
+        ],
+        "observation_ms": [
+          15062,
+          22266,
+          22828
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          7204,
+          8781
+        ],
+        "input_request_ms": [
+          14047,
+          15062
+        ],
+        "target_ms": 22262,
+        "hold_ms": 6200,
+        "observed_inputs": {
+          "I1": true,
+          "I2": true,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1"
+        ],
+        "local_screenshot": "sample-004.png"
+      }
+    ]
+  },
+  "set_reset_priority": {
+    "project": "tests/fixtures/native-sr3-reset-priority.json",
+    "stimulus": null,
+    "local_run": "run-426dq602",
+    "scenario": "verify",
+    "project_sha256": "f82ff1af4d69c1ab475a1702dd8de43eb2fcf33c689c30138baee11f0036eb75",
+    "artifact_sha256": "c4d2579e435208a286d2929aadffd32c9f5b4d0e99057b7e3d6fd23776a7675f",
+    "model": "SR3B261BD",
+    "editor_version": "5.4.3.0",
+    "adapter_version": "0.4.1",
+    "scan_equivalence": false,
+    "matched_samples": 4,
+    "samples": [
+      {
+        "expected_ms": 1500,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "observation_ms": [
+          2125,
+          3641,
+          4282
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          1516,
+          4282
+        ],
+        "input_request_ms": [
+          0,
+          2125
+        ],
+        "target_ms": 3625,
+        "hold_ms": 1500,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [],
+        "local_screenshot": "sample-001.png"
+      },
+      {
+        "expected_ms": 3000,
+        "expected_state": "lit",
+        "expected_outputs": [
+          "lamp",
+          "reverse_order"
+        ],
+        "observed_outputs": [
+          "lamp",
+          "reverse_order"
+        ],
+        "observation_ms": [
+          5344,
+          6860,
+          7563
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          1516,
+          3172
+        ],
+        "input_request_ms": [
+          4391,
+          5344
+        ],
+        "target_ms": 6844,
+        "hold_ms": 1500,
+        "observed_inputs": {
+          "I1": true,
+          "I2": true,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q2"
+        ],
+        "local_screenshot": "sample-002.png"
+      },
+      {
+        "expected_ms": 4500,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "observation_ms": [
+          8610,
+          10125,
+          11000
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          1515,
+          3390
+        ],
+        "input_request_ms": [
+          7610,
+          8610
+        ],
+        "target_ms": 10110,
+        "hold_ms": 1500,
+        "observed_inputs": {
+          "I1": true,
+          "I2": true,
+          "I3": true
+        },
+        "observed_active_addresses": [],
+        "local_screenshot": "sample-003.png"
+      },
+      {
+        "expected_ms": 6000,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "observation_ms": [
+          13250,
+          14750,
+          15516
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          1500,
+          4469
+        ],
+        "input_request_ms": [
+          11047,
+          13250
+        ],
+        "target_ms": 14750,
+        "hold_ms": 1500,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [],
+        "local_screenshot": "sample-004.png"
+      }
+    ]
+  },
+  "two_stage": {
+    "project": "tests/fixtures/native-sr3-two-stage.json",
+    "stimulus": null,
+    "local_run": "run-2y1eg5ok",
+    "scenario": "verify",
+    "project_sha256": "bc028fa7ac0264df019c4f205e7be5e10c37f773e9c372ab9f02537330c96b15",
+    "artifact_sha256": "69f5e97e779f7e23bcec533bfc5eb1983b7c5477f31a74560944ab3563b10ffa",
+    "model": "SR3B261BD",
+    "editor_version": "5.4.3.0",
+    "adapter_version": "0.4.1",
+    "scan_equivalence": false,
+    "matched_samples": 9,
+    "samples": [
+      {
+        "expected_ms": 1500,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "observation_ms": [
+          547,
+          2047,
+          2469
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          1500,
+          2469
+        ],
+        "input_request_ms": [
+          0,
+          547
+        ],
+        "target_ms": 2047,
+        "hold_ms": 1500,
+        "observed_inputs": {
+          "I1": false,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [],
+        "local_screenshot": "sample-001.png"
+      },
+      {
+        "expected_ms": 2000,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "observation_ms": [
+          3719,
+          4234,
+          4906
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          515,
+          2343
+        ],
+        "input_request_ms": [
+          2563,
+          3719
+        ],
+        "target_ms": 4219,
+        "hold_ms": 500,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [],
+        "local_screenshot": "sample-002.png"
+      },
+      {
+        "expected_ms": 9200,
+        "expected_state": "first_on",
+        "expected_outputs": [
+          "lamp"
+        ],
+        "observed_outputs": [
+          "lamp"
+        ],
+        "observation_ms": [
+          3719,
+          11422,
+          12125
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          7703,
+          9562
+        ],
+        "input_request_ms": [
+          2563,
+          3719
+        ],
+        "target_ms": 11419,
+        "hold_ms": 7200,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1"
+        ],
+        "local_screenshot": "sample-003.png"
+      },
+      {
+        "expected_ms": 15700,
+        "expected_state": "both_on",
+        "expected_outputs": [
+          "lamp",
+          "stage2"
+        ],
+        "observed_outputs": [
+          "lamp",
+          "stage2"
+        ],
+        "observation_ms": [
+          3719,
+          17922,
+          18422
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          14203,
+          15859
+        ],
+        "input_request_ms": [
+          2563,
+          3719
+        ],
+        "target_ms": 17919,
+        "hold_ms": 6500,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1",
+          "Q2"
+        ],
+        "local_screenshot": "sample-004.png"
+      },
+      {
+        "expected_ms": 17200,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "observation_ms": [
+          19625,
+          21125,
+          21563
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          1500,
+          3094
+        ],
+        "input_request_ms": [
+          18469,
+          19625
+        ],
+        "target_ms": 21125,
+        "hold_ms": 1500,
+        "observed_inputs": {
+          "I1": false,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [],
+        "local_screenshot": "sample-005.png"
+      },
+      {
+        "expected_ms": 17700,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "observation_ms": [
+          22781,
+          23297,
+          23844
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          516,
+          2235
+        ],
+        "input_request_ms": [
+          21609,
+          22781
+        ],
+        "target_ms": 23281,
+        "hold_ms": 500,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [],
+        "local_screenshot": "sample-006.png"
+      },
+      {
+        "expected_ms": 24900,
+        "expected_state": "first_on",
+        "expected_outputs": [
+          "lamp"
+        ],
+        "observed_outputs": [
+          "lamp"
+        ],
+        "observation_ms": [
+          22781,
+          30484,
+          30969
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          7703,
+          9360
+        ],
+        "input_request_ms": [
+          21609,
+          22781
+        ],
+        "target_ms": 30481,
+        "hold_ms": 7200,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [
+          "Q1"
+        ],
+        "local_screenshot": "sample-007.png"
+      },
+      {
+        "expected_ms": 26400,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "observation_ms": [
+          32047,
+          33547,
+          33984
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          1500,
+          2984
+        ],
+        "input_request_ms": [
+          31000,
+          32047
+        ],
+        "target_ms": 33547,
+        "hold_ms": 1500,
+        "observed_inputs": {
+          "I1": false,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [],
+        "local_screenshot": "sample-008.png"
+      },
+      {
+        "expected_ms": 26900,
+        "expected_state": "idle",
+        "expected_outputs": [],
+        "observed_outputs": [],
+        "observation_ms": [
+          35016,
+          35531,
+          36000
+        ],
+        "match": true,
+        "conflicts": [],
+        "input_discrepancies": {},
+        "possible_elapsed_since_input_ms": [
+          515,
+          1969
+        ],
+        "input_request_ms": [
+          34031,
+          35016
+        ],
+        "target_ms": 35516,
+        "hold_ms": 500,
+        "observed_inputs": {
+          "I1": true,
+          "I2": false,
+          "I3": false
+        },
+        "observed_active_addresses": [],
+        "local_screenshot": "sample-009.png"
+      }
+    ]
+  }
+}

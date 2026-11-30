@@ -1,5 +1,7 @@
 # Phase 5 advanced native ladder implementation
 
+See the [Phase 5B investigation](native-phase5b.md) for the repeated traffic comparison and isolated timer and relay observations.
+
 **Release status** remains v0.4.1. The SR3B261BD base and the discrete and counter fixtures were verified in the real ZelioSoft2 5.4.3.0 editor. A generated timed traffic project opened and ran, but its sampled outputs diverged from the Python model. The v0.5.0 gate remains open.
 
 ## Private reference inventory and comparisons

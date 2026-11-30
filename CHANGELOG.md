@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Record input request and observation windows in native captures and retain failed traffic comparisons with their original expectations.
+- Verify isolated SR3B261BD Type A timer command interruption, explicit timer reset and held set/reset priority in ZelioSoft2. Timed generation remains experimental.
 - Added private SR3B261BD reference staging, reusable symbolic row lowering and absolute sample targets.
 - Verified SR3B261BD discrete, relay, latch, lowered parallel and basic counter fixtures in ZelioSoft2. Timed generation is experimental.
 - Recorded the generated traffic run and its unresolved difference from Python. The v0.5.0 release is held.

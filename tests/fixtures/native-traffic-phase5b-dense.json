@@ -1,0 +1,341 @@
+{
+  "id": "phase5b_dense",
+  "steps": [
+    {
+      "inputs": {
+        "enable": false
+      },
+      "powered": true,
+      "ms": 1500,
+      "expect_state": "disabled",
+      "expect_outputs": [
+        "a_red",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 200,
+      "expect_state": "startup",
+      "expect_outputs": [
+        "a_red",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "startup",
+      "expect_outputs": [
+        "a_red",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "a_green",
+      "expect_outputs": [
+        "a_green",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "a_green",
+      "expect_outputs": [
+        "a_green",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "a_green",
+      "expect_outputs": [
+        "a_green",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "a_green",
+      "expect_outputs": [
+        "a_green",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "a_green",
+      "expect_outputs": [
+        "a_green",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "a_green",
+      "expect_outputs": [
+        "a_green",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "a_green",
+      "expect_outputs": [
+        "a_green",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "a_green",
+      "expect_outputs": [
+        "a_green",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "a_yellow",
+      "expect_outputs": [
+        "a_yellow",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "a_yellow",
+      "expect_outputs": [
+        "a_yellow",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "clear_to_b",
+      "expect_outputs": [
+        "a_red",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "b_green",
+      "expect_outputs": [
+        "a_red",
+        "b_green"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "b_green",
+      "expect_outputs": [
+        "a_red",
+        "b_green"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "b_green",
+      "expect_outputs": [
+        "a_red",
+        "b_green"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "b_green",
+      "expect_outputs": [
+        "a_red",
+        "b_green"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "b_green",
+      "expect_outputs": [
+        "a_red",
+        "b_green"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "b_green",
+      "expect_outputs": [
+        "a_red",
+        "b_green"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "b_green",
+      "expect_outputs": [
+        "a_red",
+        "b_green"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "b_green",
+      "expect_outputs": [
+        "a_red",
+        "b_green"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "b_yellow",
+      "expect_outputs": [
+        "a_red",
+        "b_yellow"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "b_yellow",
+      "expect_outputs": [
+        "a_red",
+        "b_yellow"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "startup",
+      "expect_outputs": [
+        "a_red",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "startup",
+      "expect_outputs": [
+        "a_red",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "a_green",
+      "expect_outputs": [
+        "a_green",
+        "b_red"
+      ]
+    },
+    {
+      "inputs": {
+        "enable": true
+      },
+      "powered": true,
+      "ms": 1300,
+      "expect_state": "a_green",
+      "expect_outputs": [
+        "a_green",
+        "b_red"
+      ]
+    }
+  ]
+}

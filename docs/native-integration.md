@@ -2,6 +2,8 @@
 
 The unreleased Phase 5 path supports private, hash-pinned SR3B261BD base references. Independent instruction tests and the outstanding timed traffic mismatch are recorded separately. [Phase 5 matrix and evidence](native-phase5.md)
 
+Phase 5B records the start and acknowledgement of each input request and the I/O transaction window. Comparison reports the corresponding range of possible host elapsed time, including for mismatched samples. The hidden desktop adapter still observes panel pixels and cannot read simulator clock time or step a scan. [Phase 5B root cause and evidence](native-phase5b.md)
+
 Phase 4.1 verified real SR2A101FU generation, editor open and sampled I/O on ZelioSoft2 5.4.3.0. Use an isolated Python environment with `mcp>=1.29,<2`, `pywin32>=312` and `Pillow>=12`. The local shim waits for the staged file's window and handles the English compile dialog, menu and panel names while keeping upstream files byte-pinned. Spanish fallback remains unverified on this machine. The matrix below records the Phase 4 baseline. [Stabilization report](native-stabilization.md)
 
 The native CLI is separate from the offline validators. It implements an approval-gated MCP client for a byte-pinned third-party builder and hidden desktop backend. Phase 3's evidence classes remain import-compatible. The Phase 4 capture format adds sampled inputs, outputs, timing windows and an artifact digest.

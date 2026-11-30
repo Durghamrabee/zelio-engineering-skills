@@ -1,0 +1,214 @@
+{
+  "schema_version": 2,
+  "name": "Native SR3 T2 timing and restart",
+  "hardware": {
+    "model": "SR3B261BD",
+    "communication": false
+  },
+  "requirements": [
+    "Verify the generated ladder in the offline editor."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "enable"
+    },
+    "drive": {
+      "address": "I2",
+      "label": "drive"
+    }
+  },
+  "analog_inputs": {},
+  "digital_outputs": {
+    "lamp": {
+      "address": "Q1",
+      "label": "Lamp"
+    }
+  },
+  "internal_relays": {},
+  "timers": {
+    "block": {
+      "address": "T2",
+      "mode": "A",
+      "presets_ms": [
+        6000
+      ],
+      "retain": false
+    }
+  },
+  "counters": {},
+  "networks": [
+    {
+      "id": "row_1",
+      "branches": [
+        [
+          {
+            "signal": "enable",
+            "nc": false
+          },
+          {
+            "signal": "drive",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "block",
+        "action": "timer_command"
+      }
+    },
+    {
+      "id": "row_2",
+      "branches": [
+        [
+          {
+            "signal": "enable",
+            "nc": false
+          },
+          {
+            "signal": "block",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "lamp",
+        "action": "direct"
+      }
+    }
+  ],
+  "states": {
+    "idle": {
+      "outputs": []
+    },
+    "lit": {
+      "outputs": [
+        "lamp"
+      ]
+    }
+  },
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "lit",
+      "when": {
+        "done": true
+      }
+    },
+    {
+      "from": "lit",
+      "to": "idle",
+      "when": {
+        "done": false
+      }
+    }
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "idle",
+    "shutdown": "idle",
+    "recovery": "idle",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [],
+    "forbidden_transitions": [],
+    "notes": [
+      "Simulation only."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "verify",
+      "steps": [
+        {
+          "expect_outputs": [],
+          "expect_state": "idle",
+          "ms": 1000,
+          "inputs": {
+            "enable": true
+          },
+          "powered": true
+        },
+        {
+          "expect_outputs": [],
+          "expect_state": "idle",
+          "ms": 1000,
+          "inputs": {
+            "enable": true,
+            "drive": true
+          },
+          "powered": true
+        },
+        {
+          "expect_outputs": [],
+          "expect_state": "idle",
+          "ms": 1000,
+          "inputs": {
+            "enable": true
+          },
+          "powered": true
+        },
+        {
+          "expect_outputs": [],
+          "expect_state": "idle",
+          "ms": 1000,
+          "inputs": {
+            "enable": true,
+            "drive": true
+          },
+          "powered": true
+        },
+        {
+          "expect_outputs": [
+            "lamp"
+          ],
+          "expect_state": "lit",
+          "ms": 6500,
+          "inputs": {
+            "enable": true,
+            "drive": true
+          },
+          "powered": true
+        },
+        {
+          "expect_outputs": [],
+          "expect_state": "idle",
+          "ms": 1000,
+          "inputs": {
+            "enable": true
+          },
+          "powered": true
+        },
+        {
+          "expect_outputs": [],
+          "expect_state": "idle",
+          "ms": 1000,
+          "inputs": {
+            "enable": true,
+            "drive": true
+          },
+          "powered": true
+        },
+        {
+          "expect_outputs": [
+            "lamp"
+          ],
+          "expect_state": "lit",
+          "ms": 6500,
+          "inputs": {
+            "enable": true,
+            "drive": true
+          },
+          "powered": true
+        }
+      ]
+    }
+  ],
+  "behavior": {
+    "timers": {
+      "done": {
+        "block": "block",
+        "command": "drive"
+      }
+    }
+  }
+}

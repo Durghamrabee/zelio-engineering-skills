@@ -6,7 +6,7 @@ from .environment import NativeError
 
 RELAY_SUFFIXES = "123456789ABCDEFGHJKLNPQRSTUV"
 ACTIONS = {"direct": "direct", "set": "set", "reset": "reset",
-           "timer_command": "command",
+           "timer_command": "command", "timer_reset": "reset",
            "count": "inc", "counter_reset": "reset"}
 
 

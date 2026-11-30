@@ -1,0 +1,201 @@
+{
+  "schema_version": 2,
+  "name": "Native SR3 explicit timer reset while command stays on",
+  "hardware": {
+    "model": "SR3B261BD",
+    "communication": false
+  },
+  "requirements": [
+    "Verify held Type A timer command while pulsing its separate reset input."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "enable"
+    },
+    "drive": {
+      "address": "I2",
+      "label": "drive"
+    },
+    "reset": {
+      "address": "I3",
+      "label": "Timer reset"
+    }
+  },
+  "analog_inputs": {},
+  "digital_outputs": {
+    "lamp": {
+      "address": "Q1",
+      "label": "Lamp"
+    }
+  },
+  "internal_relays": {},
+  "timers": {
+    "block": {
+      "address": "T2",
+      "mode": "A",
+      "presets_ms": [
+        6000
+      ],
+      "retain": false
+    }
+  },
+  "counters": {},
+  "networks": [
+    {
+      "id": "row_1",
+      "branches": [
+        [
+          {
+            "signal": "enable",
+            "nc": false
+          },
+          {
+            "signal": "drive",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "block",
+        "action": "timer_command"
+      }
+    },
+    {
+      "id": "reset_timer",
+      "branches": [
+        [
+          {
+            "signal": "reset",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "block",
+        "action": "timer_reset"
+      }
+    },
+    {
+      "id": "row_2",
+      "branches": [
+        [
+          {
+            "signal": "enable",
+            "nc": false
+          },
+          {
+            "signal": "block",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "lamp",
+        "action": "direct"
+      }
+    }
+  ],
+  "states": {
+    "idle": {
+      "outputs": []
+    },
+    "lit": {
+      "outputs": [
+        "lamp"
+      ]
+    }
+  },
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "lit",
+      "when": {
+        "done": true
+      }
+    },
+    {
+      "from": "lit",
+      "to": "idle",
+      "when": {
+        "done": false
+      }
+    }
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "idle",
+    "shutdown": "idle",
+    "recovery": "idle",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [],
+    "forbidden_transitions": [],
+    "notes": [
+      "Simulation only."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "verify",
+      "steps": [
+        {
+          "inputs": {
+            "enable": true,
+            "drive": true,
+            "reset": false
+          },
+          "powered": true,
+          "ms": 7200,
+          "expect_state": "lit",
+          "expect_outputs": [
+            "lamp"
+          ]
+        },
+        {
+          "inputs": {
+            "enable": true,
+            "drive": true,
+            "reset": true
+          },
+          "powered": true,
+          "ms": 1500,
+          "expect_state": "idle",
+          "expect_outputs": []
+        },
+        {
+          "inputs": {
+            "enable": true,
+            "drive": true,
+            "reset": false
+          },
+          "powered": true,
+          "ms": 1000,
+          "expect_state": "idle",
+          "expect_outputs": []
+        },
+        {
+          "inputs": {
+            "enable": true,
+            "drive": true,
+            "reset": false
+          },
+          "powered": true,
+          "ms": 6200,
+          "expect_state": "lit",
+          "expect_outputs": [
+            "lamp"
+          ]
+        }
+      ]
+    }
+  ],
+  "behavior": {
+    "timers": {
+      "done": {
+        "block": "block",
+        "command": "drive",
+        "reset": "reset"
+      }
+    }
+  }
+}

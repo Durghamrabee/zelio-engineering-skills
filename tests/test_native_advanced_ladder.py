@@ -69,6 +69,20 @@ class CompilerTests(unittest.TestCase):
 
 
 class NativeClockTests(unittest.TestCase):
+    def test_phase5b_experiment_expectations_are_valid_offline(self):
+        cases = {"t2-restart": 8, "t2-reset": 4, "reset-priority": 4, "two-stage": 9}
+        for name, count in cases.items():
+            with self.subTest(experiment=name):
+                project, _, trace = read_project(FIXTURES / f"native-sr3-{name}.json")
+                self.assertEqual(len(trace[0]["steps"]), count)
+                self.assertTrue(all(row["passed"] for row in trace[0]["steps"]))
+                if name == "t2-reset":
+                    symbols = {signal: point["address"] for section in (
+                        "digital_inputs", "digital_outputs", "timers")
+                        for signal, point in project[section].items()}
+                    rows = compile_rows(project, symbols)
+                    self.assertEqual(rows[1]["coil"], ["T", 2, "reset"])
+
     def test_absolute_clock_excludes_read_overhead_from_later_targets(self):
         project, digest, trace = read_project(FIXTURES / "native-sr3-timer.json")
         steps = project["scenarios"][0]["steps"]
@@ -86,6 +100,7 @@ class NativeClockTests(unittest.TestCase):
             sleep(0.1)
             return {"inputs": item["inputs"], "outputs": {"Q1": bool(step["expect_outputs"])}}
 
+        adapter.set_input.side_effect = lambda *_: sleep(0.2)
         adapter.read_io.side_effect = read
         with patch("zelio.native.comparison.monotonic", side_effect=lambda: clock[0]), patch(
                 "zelio.native.comparison.sleep", side_effect=sleep):
@@ -95,7 +110,20 @@ class NativeClockTests(unittest.TestCase):
         evidence = {"project_sha256": digest, "model": "SR3B261BD", "language": "LD",
                     "scenario": "verify", "editor_version": "fixture", "adapter_version": "fixture",
                     "samples": samples}
-        self.assertTrue(compare(project, digest, "verify", trace[0]["steps"], evidence)["samples_match"])
+        result = compare(project, digest, "verify", trace[0]["steps"], evidence)
+        self.assertTrue(result["samples_match"])
+        self.assertEqual(result["samples"][1]["possible_elapsed_since_input_ms"], [500, 800])
+        self.assertEqual(result["samples"][2]["possible_elapsed_since_input_ms"], [5700, 6000])
+        samples[2]["outputs"]["Q1"] = False
+        late = compare(project, digest, "verify", trace[0]["steps"], evidence)
+        self.assertFalse(late["samples_match"])
+        self.assertEqual(late["samples"][2]["possible_elapsed_since_input_ms"], [5700, 6000])
+        samples[2]["outputs"]["Q1"] = True
+        original_request = samples[2]["input_request_started_ms"]
+        samples[2]["input_request_started_ms"] += 50
+        with self.assertRaisesRegex(NativeError, "Input request timing"):
+            compare(project, digest, "verify", trace[0]["steps"], evidence)
+        samples[2]["input_request_started_ms"] = original_request
         samples[2]["target_ms"] += 50
         with self.assertRaisesRegex(NativeError, "Absolute target"):
             compare(project, digest, "verify", trace[0]["steps"], evidence)

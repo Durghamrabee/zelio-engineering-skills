@@ -1,0 +1,211 @@
+{
+  "schema_version": 2,
+  "name": "SR3 simultaneous set and reset in both row orders",
+  "hardware": {
+    "model": "SR3B261BD",
+    "communication": false
+  },
+  "requirements": [
+    "Latch both outputs on Start alone. Reset both when Start and Stop are held together."
+  ],
+  "digital_inputs": {
+    "enable": {
+      "address": "I1",
+      "label": "enable"
+    },
+    "start": {
+      "address": "I2",
+      "label": "start"
+    },
+    "stop": {
+      "address": "I3",
+      "label": "stop"
+    }
+  },
+  "analog_inputs": {},
+  "digital_outputs": {
+    "lamp": {
+      "address": "Q1",
+      "label": "Lamp"
+    },
+    "reverse_order": {
+      "address": "Q2",
+      "label": "Reset row first"
+    }
+  },
+  "internal_relays": {},
+  "timers": {},
+  "counters": {},
+  "networks": [
+    {
+      "id": "lamp_set",
+      "branches": [
+        [
+          {
+            "signal": "enable",
+            "nc": false
+          },
+          {
+            "signal": "start",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "lamp",
+        "action": "set"
+      }
+    },
+    {
+      "id": "lamp_reset",
+      "branches": [
+        [
+          {
+            "signal": "enable",
+            "nc": false
+          },
+          {
+            "signal": "stop",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "lamp",
+        "action": "reset"
+      }
+    },
+    {
+      "id": "reverse_order_reset",
+      "branches": [
+        [
+          {
+            "signal": "enable",
+            "nc": false
+          },
+          {
+            "signal": "stop",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "reverse_order",
+        "action": "reset"
+      }
+    },
+    {
+      "id": "reverse_order_set",
+      "branches": [
+        [
+          {
+            "signal": "enable",
+            "nc": false
+          },
+          {
+            "signal": "start",
+            "nc": false
+          }
+        ]
+      ],
+      "coil": {
+        "target": "reverse_order",
+        "action": "set"
+      }
+    }
+  ],
+  "states": {
+    "idle": {
+      "outputs": []
+    },
+    "lit": {
+      "outputs": [
+        "lamp",
+        "reverse_order"
+      ]
+    }
+  },
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "lit",
+      "when": {
+        "start": true,
+        "stop": false
+      }
+    },
+    {
+      "from": "lit",
+      "to": "idle",
+      "when": {
+        "stop": true
+      }
+    }
+  ],
+  "safety": {
+    "enable": "enable",
+    "startup": "idle",
+    "shutdown": "idle",
+    "recovery": "idle",
+    "allowed_safe_outputs": [],
+    "mutually_exclusive": [],
+    "forbidden_transitions": [],
+    "notes": [
+      "Offline educational simulator test only."
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "verify",
+      "steps": [
+        {
+          "inputs": {
+            "enable": true,
+            "start": false,
+            "stop": false
+          },
+          "powered": true,
+          "ms": 1500,
+          "expect_state": "idle",
+          "expect_outputs": []
+        },
+        {
+          "inputs": {
+            "enable": true,
+            "start": true,
+            "stop": false
+          },
+          "powered": true,
+          "ms": 1500,
+          "expect_state": "lit",
+          "expect_outputs": [
+            "lamp",
+            "reverse_order"
+          ]
+        },
+        {
+          "inputs": {
+            "enable": true,
+            "start": true,
+            "stop": true
+          },
+          "powered": true,
+          "ms": 1500,
+          "expect_state": "idle",
+          "expect_outputs": []
+        },
+        {
+          "inputs": {
+            "enable": true,
+            "start": false,
+            "stop": false
+          },
+          "powered": true,
+          "ms": 1500,
+          "expect_state": "idle",
+          "expect_outputs": []
+        }
+      ]
+    }
+  ]
+}
