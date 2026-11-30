@@ -1,5 +1,7 @@
 # Phase 5C differential testing
 
+The [Phase 5D release validation](native-phase5d.md) adds native clock decoding, two complete observed cycles and restart observations from all six phases.
+
 **Release status** — v0.4.1 remains stable. The staged tests confirmed a simulator/host time-base mismatch and ruled out the supplied manual file as a functional traffic reference. The original ladder and Python requirements remain the basis of the investigation.
 
 ## Three-way structural comparison

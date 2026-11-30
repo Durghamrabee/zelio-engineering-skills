@@ -1,0 +1,4789 @@
+{
+  "editor_version": "5.4.3.0",
+  "manual": {
+    "local_run": "phase5c-qamyq7f6",
+    "file": "07_traffic_light_manual.zm2",
+    "sha256": "c38c847af8b9f91f3a9459be2aca38e961777e8a1a869f417d1b110977ddd203",
+    "hardware": "SR3B262BD",
+    "rows": 42,
+    "type": "A",
+    "presets_s": [
+      10,
+      3,
+      2,
+      10,
+      3,
+      2
+    ],
+    "enabled_t1_active_outputs": [
+      "Q1",
+      "Q6"
+    ],
+    "disabled_outputs": [],
+    "accepted_as_reference": false
+  },
+  "generated": {
+    "local_run": "phase5c-9ihzums8",
+    "hardware": "SR3B261BD",
+    "sha256": "1ff0d600cc03500dbf6a30f2febca0fdbb3afa1970dc2daaaac3b2fb94c05e3e",
+    "total_panel_samples": 707,
+    "conflicting_green_samples": 0,
+    "retained_frame_pairs": 76,
+    "decoded_clock_pairs": 76,
+    "host_capture_window_ms": [
+      78,
+      172
+    ],
+    "native_phase_entry_samples": [
+      2,
+      8,
+      39,
+      48,
+      53,
+      84,
+      93,
+      100,
+      130,
+      139,
+      144,
+      172,
+      180,
+      185
+    ],
+    "commands": [
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          172,
+          281
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          39359,
+          39453
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          40016,
+          40125
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          40344,
+          40453
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          40859,
+          40969
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          43250,
+          43359
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          43844,
+          43953
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          45672,
+          45781
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          46219,
+          46328
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          48625,
+          48719
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          49203,
+          49297
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          56484,
+          56609
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          57016,
+          57125
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          59406,
+          59531
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          60016,
+          60125
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          70797,
+          70891
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          71297,
+          71422
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          73687,
+          73812
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          74281,
+          74391
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          85844,
+          85969
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          86406,
+          86500
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          88844,
+          88953
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          89422,
+          89531
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          108547,
+          108656
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          109062,
+          109172
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          111453,
+          111562
+        ]
+      }
+    ],
+    "samples": [
+      {
+        "sample": 0,
+        "label": "disabled",
+        "host_windows_ms": {
+          "clock_before": [
+            0,
+            16
+          ],
+          "timers": [
+            16,
+            47
+          ],
+          "coils": [
+            47,
+            62
+          ],
+          "inputs": [
+            62,
+            62
+          ],
+          "outputs": [
+            62,
+            94
+          ],
+          "clock_after": [
+            94,
+            109
+          ]
+        },
+        "i1": false,
+        "phases": [],
+        "outputs": [],
+        "screenshots": true,
+        "clock_before": "2026-11-30T11:59:59",
+        "clock_after": "2026-11-30T11:59:59"
+      },
+      {
+        "sample": 1,
+        "label": "continuous",
+        "host_windows_ms": {
+          "clock_before": [
+            281,
+            281
+          ],
+          "timers": [
+            281,
+            297
+          ],
+          "coils": [
+            297,
+            312
+          ],
+          "inputs": [
+            312,
+            328
+          ],
+          "outputs": [
+            328,
+            344
+          ],
+          "clock_after": [
+            344,
+            375
+          ]
+        },
+        "i1": false,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T11:59:59",
+        "clock_after": "2026-11-30T11:59:59"
+      },
+      {
+        "sample": 2,
+        "label": "continuous",
+        "host_windows_ms": {
+          "clock_before": [
+            531,
+            531
+          ],
+          "timers": [
+            531,
+            547
+          ],
+          "coils": [
+            547,
+            562
+          ],
+          "inputs": [
+            562,
+            578
+          ],
+          "outputs": [
+            578,
+            594
+          ],
+          "clock_after": [
+            594,
+            609
+          ]
+        },
+        "i1": true,
+        "phases": [
+          1
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T11:59:59",
+        "clock_after": "2026-11-30T11:59:59"
+      },
+      {
+        "sample": 8,
+        "label": "continuous",
+        "host_windows_ms": {
+          "clock_before": [
+            1766,
+            1781
+          ],
+          "timers": [
+            1781,
+            1797
+          ],
+          "coils": [
+            1797,
+            1812
+          ],
+          "inputs": [
+            1812,
+            1828
+          ],
+          "outputs": [
+            1828,
+            1844
+          ],
+          "clock_after": [
+            1844,
+            1875
+          ]
+        },
+        "i1": true,
+        "phases": [
+          2
+        ],
+        "outputs": [
+          3,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:00:00",
+        "clock_after": "2026-11-30T12:00:01"
+      },
+      {
+        "sample": 39,
+        "label": "continuous",
+        "host_windows_ms": {
+          "clock_before": [
+            8094,
+            8094
+          ],
+          "timers": [
+            8094,
+            8109
+          ],
+          "coils": [
+            8109,
+            8125
+          ],
+          "inputs": [
+            8125,
+            8141
+          ],
+          "outputs": [
+            8141,
+            8156
+          ],
+          "clock_after": [
+            8156,
+            8172
+          ]
+        },
+        "i1": true,
+        "phases": [
+          3
+        ],
+        "outputs": [
+          2,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:00:11",
+        "clock_after": "2026-11-30T12:00:11"
+      },
+      {
+        "sample": 47,
+        "label": "continuous",
+        "host_windows_ms": {
+          "clock_before": [
+            9719,
+            9719
+          ],
+          "timers": [
+            9719,
+            9734
+          ],
+          "coils": [
+            9734,
+            9750
+          ],
+          "inputs": [
+            9750,
+            9766
+          ],
+          "outputs": [
+            9766,
+            9781
+          ],
+          "clock_after": [
+            9781,
+            9797
+          ]
+        },
+        "i1": true,
+        "phases": [
+          3
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:00:14",
+        "clock_after": "2026-11-30T12:00:14"
+      },
+      {
+        "sample": 48,
+        "label": "continuous",
+        "host_windows_ms": {
+          "clock_before": [
+            9953,
+            9953
+          ],
+          "timers": [
+            9953,
+            9969
+          ],
+          "coils": [
+            9969,
+            9984
+          ],
+          "inputs": [
+            9984,
+            10000
+          ],
+          "outputs": [
+            10000,
+            10016
+          ],
+          "clock_after": [
+            10016,
+            10031
+          ]
+        },
+        "i1": true,
+        "phases": [
+          4
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:00:14",
+        "clock_after": "2026-11-30T12:00:14"
+      },
+      {
+        "sample": 53,
+        "label": "continuous",
+        "host_windows_ms": {
+          "clock_before": [
+            11016,
+            11031
+          ],
+          "timers": [
+            11031,
+            11047
+          ],
+          "coils": [
+            11047,
+            11062
+          ],
+          "inputs": [
+            11078,
+            11078
+          ],
+          "outputs": [
+            11078,
+            11094
+          ],
+          "clock_after": [
+            11094,
+            11109
+          ]
+        },
+        "i1": true,
+        "phases": [
+          5
+        ],
+        "outputs": [
+          1,
+          6
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:00:16",
+        "clock_after": "2026-11-30T12:00:16"
+      },
+      {
+        "sample": 84,
+        "label": "continuous",
+        "host_windows_ms": {
+          "clock_before": [
+            17359,
+            17359
+          ],
+          "timers": [
+            17359,
+            17375
+          ],
+          "coils": [
+            17375,
+            17391
+          ],
+          "inputs": [
+            17391,
+            17406
+          ],
+          "outputs": [
+            17406,
+            17422
+          ],
+          "clock_after": [
+            17422,
+            17437
+          ]
+        },
+        "i1": true,
+        "phases": [
+          6
+        ],
+        "outputs": [
+          1,
+          5
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:00:26",
+        "clock_after": "2026-11-30T12:00:26"
+      },
+      {
+        "sample": 93,
+        "label": "continuous",
+        "host_windows_ms": {
+          "clock_before": [
+            19187,
+            19187
+          ],
+          "timers": [
+            19187,
+            19203
+          ],
+          "coils": [
+            19203,
+            19219
+          ],
+          "inputs": [
+            19219,
+            19234
+          ],
+          "outputs": [
+            19234,
+            19250
+          ],
+          "clock_after": [
+            19250,
+            19266
+          ]
+        },
+        "i1": true,
+        "phases": [
+          1
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:00:29",
+        "clock_after": "2026-11-30T12:00:30"
+      },
+      {
+        "sample": 100,
+        "label": "continuous",
+        "host_windows_ms": {
+          "clock_before": [
+            20656,
+            20672
+          ],
+          "timers": [
+            20672,
+            20703
+          ],
+          "coils": [
+            20703,
+            20719
+          ],
+          "inputs": [
+            20719,
+            20734
+          ],
+          "outputs": [
+            20734,
+            20750
+          ],
+          "clock_after": [
+            20750,
+            20766
+          ]
+        },
+        "i1": true,
+        "phases": [
+          2
+        ],
+        "outputs": [
+          3,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:00:31",
+        "clock_after": "2026-11-30T12:00:31"
+      },
+      {
+        "sample": 130,
+        "label": "continuous",
+        "host_windows_ms": {
+          "clock_before": [
+            26828,
+            26828
+          ],
+          "timers": [
+            26828,
+            26844
+          ],
+          "coils": [
+            26844,
+            26859
+          ],
+          "inputs": [
+            26859,
+            26875
+          ],
+          "outputs": [
+            26875,
+            26891
+          ],
+          "clock_after": [
+            26891,
+            26906
+          ]
+        },
+        "i1": true,
+        "phases": [
+          3
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:00:41",
+        "clock_after": "2026-11-30T12:00:41"
+      },
+      {
+        "sample": 131,
+        "label": "continuous",
+        "host_windows_ms": {
+          "clock_before": [
+            27047,
+            27047
+          ],
+          "timers": [
+            27047,
+            27062
+          ],
+          "coils": [
+            27062,
+            27078
+          ],
+          "inputs": [
+            27078,
+            27094
+          ],
+          "outputs": [
+            27094,
+            27109
+          ],
+          "clock_after": [
+            27109,
+            27125
+          ]
+        },
+        "i1": true,
+        "phases": [
+          3
+        ],
+        "outputs": [
+          2,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:00:42",
+        "clock_after": "2026-11-30T12:00:42"
+      },
+      {
+        "sample": 138,
+        "label": "continuous",
+        "host_windows_ms": {
+          "clock_before": [
+            28484,
+            28484
+          ],
+          "timers": [
+            28484,
+            28500
+          ],
+          "coils": [
+            28500,
+            28516
+          ],
+          "inputs": [
+            28516,
+            28531
+          ],
+          "outputs": [
+            28531,
+            28547
+          ],
+          "clock_after": [
+            28547,
+            28562
+          ]
+        },
+        "i1": true,
+        "phases": [
+          3
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:00:44",
+        "clock_after": "2026-11-30T12:00:44"
+      },
+      {
+        "sample": 139,
+        "label": "continuous",
+        "host_windows_ms": {
+          "clock_before": [
+            28719,
+            28719
+          ],
+          "timers": [
+            28719,
+            28734
+          ],
+          "coils": [
+            28734,
+            28750
+          ],
+          "inputs": [
+            28750,
+            28766
+          ],
+          "outputs": [
+            28766,
+            28781
+          ],
+          "clock_after": [
+            28781,
+            28797
+          ]
+        },
+        "i1": true,
+        "phases": [
+          4
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:00:45",
+        "clock_after": "2026-11-30T12:00:45"
+      },
+      {
+        "sample": 144,
+        "label": "continuous",
+        "host_windows_ms": {
+          "clock_before": [
+            29750,
+            29750
+          ],
+          "timers": [
+            29750,
+            29766
+          ],
+          "coils": [
+            29766,
+            29781
+          ],
+          "inputs": [
+            29781,
+            29797
+          ],
+          "outputs": [
+            29797,
+            29812
+          ],
+          "clock_after": [
+            29812,
+            29828
+          ]
+        },
+        "i1": true,
+        "phases": [
+          5
+        ],
+        "outputs": [
+          1,
+          6
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:00:46",
+        "clock_after": "2026-11-30T12:00:47"
+      },
+      {
+        "sample": 171,
+        "label": "continuous",
+        "host_windows_ms": {
+          "clock_before": [
+            35203,
+            35203
+          ],
+          "timers": [
+            35203,
+            35219
+          ],
+          "coils": [
+            35219,
+            35234
+          ],
+          "inputs": [
+            35234,
+            35250
+          ],
+          "outputs": [
+            35250,
+            35266
+          ],
+          "clock_after": [
+            35266,
+            35281
+          ]
+        },
+        "i1": true,
+        "phases": [
+          5
+        ],
+        "outputs": [
+          1,
+          5
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:00:56",
+        "clock_after": "2026-11-30T12:00:57"
+      },
+      {
+        "sample": 172,
+        "label": "continuous",
+        "host_windows_ms": {
+          "clock_before": [
+            35437,
+            35437
+          ],
+          "timers": [
+            35437,
+            35453
+          ],
+          "coils": [
+            35453,
+            35469
+          ],
+          "inputs": [
+            35469,
+            35484
+          ],
+          "outputs": [
+            35484,
+            35500
+          ],
+          "clock_after": [
+            35500,
+            35516
+          ]
+        },
+        "i1": true,
+        "phases": [
+          6
+        ],
+        "outputs": [
+          1,
+          5
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:00:57",
+        "clock_after": "2026-11-30T12:00:57"
+      },
+      {
+        "sample": 180,
+        "label": "continuous",
+        "host_windows_ms": {
+          "clock_before": [
+            37078,
+            37078
+          ],
+          "timers": [
+            37078,
+            37094
+          ],
+          "coils": [
+            37094,
+            37109
+          ],
+          "inputs": [
+            37109,
+            37125
+          ],
+          "outputs": [
+            37125,
+            37141
+          ],
+          "clock_after": [
+            37141,
+            37156
+          ]
+        },
+        "i1": true,
+        "phases": [
+          1
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:00",
+        "clock_after": "2026-11-30T12:01:00"
+      },
+      {
+        "sample": 185,
+        "label": "continuous",
+        "host_windows_ms": {
+          "clock_before": [
+            38109,
+            38109
+          ],
+          "timers": [
+            38109,
+            38125
+          ],
+          "coils": [
+            38125,
+            38141
+          ],
+          "inputs": [
+            38141,
+            38156
+          ],
+          "outputs": [
+            38156,
+            38172
+          ],
+          "clock_after": [
+            38172,
+            38187
+          ]
+        },
+        "i1": true,
+        "phases": [
+          2
+        ],
+        "outputs": [
+          3,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:01",
+        "clock_after": "2026-11-30T12:01:02"
+      },
+      {
+        "sample": 191,
+        "label": "disabled_after_cycle",
+        "host_windows_ms": {
+          "clock_before": [
+            39859,
+            39875
+          ],
+          "timers": [
+            39875,
+            39906
+          ],
+          "coils": [
+            39906,
+            39922
+          ],
+          "inputs": [
+            39922,
+            39937
+          ],
+          "outputs": [
+            39937,
+            39953
+          ],
+          "clock_after": [
+            39953,
+            39969
+          ]
+        },
+        "i1": false,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:04",
+        "clock_after": "2026-11-30T12:01:05"
+      },
+      {
+        "sample": 192,
+        "label": "await_1",
+        "host_windows_ms": {
+          "clock_before": [
+            40125,
+            40125
+          ],
+          "timers": [
+            40125,
+            40141
+          ],
+          "coils": [
+            40141,
+            40156
+          ],
+          "inputs": [
+            40156,
+            40172
+          ],
+          "outputs": [
+            40172,
+            40187
+          ],
+          "clock_after": [
+            40187,
+            40203
+          ]
+        },
+        "i1": true,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:05",
+        "clock_after": "2026-11-30T12:01:05"
+      },
+      {
+        "sample": 193,
+        "label": "await_1",
+        "host_windows_ms": {
+          "clock_before": [
+            40234,
+            40234
+          ],
+          "timers": [
+            40234,
+            40250
+          ],
+          "coils": [
+            40250,
+            40281
+          ],
+          "inputs": [
+            40281,
+            40297
+          ],
+          "outputs": [
+            40297,
+            40312
+          ],
+          "clock_after": [
+            40312,
+            40328
+          ]
+        },
+        "i1": true,
+        "phases": [
+          1
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:05",
+        "clock_after": "2026-11-30T12:01:05"
+      },
+      {
+        "sample": 194,
+        "label": "disable_from_1",
+        "host_windows_ms": {
+          "clock_before": [
+            40750,
+            40750
+          ],
+          "timers": [
+            40750,
+            40766
+          ],
+          "coils": [
+            40766,
+            40781
+          ],
+          "inputs": [
+            40781,
+            40797
+          ],
+          "outputs": [
+            40797,
+            40812
+          ],
+          "clock_after": [
+            40812,
+            40828
+          ]
+        },
+        "i1": false,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:06",
+        "clock_after": "2026-11-30T12:01:06",
+        "visual_timer_current_s": {
+          "T1": 0.5
+        }
+      },
+      {
+        "sample": 195,
+        "label": "restart_from_1",
+        "host_windows_ms": {
+          "clock_before": [
+            41187,
+            41203
+          ],
+          "timers": [
+            41203,
+            41219
+          ],
+          "coils": [
+            41219,
+            41234
+          ],
+          "inputs": [
+            41234,
+            41250
+          ],
+          "outputs": [
+            41250,
+            41266
+          ],
+          "clock_after": [
+            41266,
+            41281
+          ]
+        },
+        "i1": true,
+        "phases": [
+          1
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:06",
+        "clock_after": "2026-11-30T12:01:07",
+        "visual_timer_current_s": {
+          "T1": 0.1
+        }
+      },
+      {
+        "sample": 196,
+        "label": "first_active_from_1",
+        "host_windows_ms": {
+          "clock_before": [
+            43125,
+            43141
+          ],
+          "timers": [
+            43141,
+            43156
+          ],
+          "coils": [
+            43156,
+            43172
+          ],
+          "inputs": [
+            43172,
+            43187
+          ],
+          "outputs": [
+            43187,
+            43203
+          ],
+          "clock_after": [
+            43203,
+            43219
+          ]
+        },
+        "i1": true,
+        "phases": [
+          2
+        ],
+        "outputs": [
+          3,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:10",
+        "clock_after": "2026-11-30T12:01:10"
+      },
+      {
+        "sample": 197,
+        "label": "baseline_after_1",
+        "host_windows_ms": {
+          "clock_before": [
+            43703,
+            43719
+          ],
+          "timers": [
+            43719,
+            43734
+          ],
+          "coils": [
+            43734,
+            43750
+          ],
+          "inputs": [
+            43750,
+            43766
+          ],
+          "outputs": [
+            43766,
+            43781
+          ],
+          "clock_after": [
+            43781,
+            43797
+          ]
+        },
+        "i1": false,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:11",
+        "clock_after": "2026-11-30T12:01:11"
+      },
+      {
+        "sample": 198,
+        "label": "await_2",
+        "host_windows_ms": {
+          "clock_before": [
+            43953,
+            43953
+          ],
+          "timers": [
+            43969,
+            43984
+          ],
+          "coils": [
+            43984,
+            44000
+          ],
+          "inputs": [
+            44000,
+            44016
+          ],
+          "outputs": [
+            44016,
+            44031
+          ],
+          "clock_after": [
+            44031,
+            44047
+          ]
+        },
+        "i1": true,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:11",
+        "clock_after": "2026-11-30T12:01:11"
+      },
+      {
+        "sample": 199,
+        "label": "await_2",
+        "host_windows_ms": {
+          "clock_before": [
+            44078,
+            44094
+          ],
+          "timers": [
+            44094,
+            44109
+          ],
+          "coils": [
+            44109,
+            44125
+          ],
+          "inputs": [
+            44125,
+            44141
+          ],
+          "outputs": [
+            44141,
+            44156
+          ],
+          "clock_after": [
+            44156,
+            44172
+          ]
+        },
+        "i1": true,
+        "phases": [
+          1
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:11",
+        "clock_after": "2026-11-30T12:01:12"
+      },
+      {
+        "sample": 212,
+        "label": "await_2",
+        "host_windows_ms": {
+          "clock_before": [
+            45500,
+            45516
+          ],
+          "timers": [
+            45516,
+            45531
+          ],
+          "coils": [
+            45531,
+            45547
+          ],
+          "inputs": [
+            45547,
+            45562
+          ],
+          "outputs": [
+            45562,
+            45578
+          ],
+          "clock_after": [
+            45578,
+            45609
+          ]
+        },
+        "i1": true,
+        "phases": [
+          2
+        ],
+        "outputs": [
+          3,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:13",
+        "clock_after": "2026-11-30T12:01:13"
+      },
+      {
+        "sample": 213,
+        "label": "disable_from_2",
+        "host_windows_ms": {
+          "clock_before": [
+            46094,
+            46094
+          ],
+          "timers": [
+            46094,
+            46109
+          ],
+          "coils": [
+            46109,
+            46125
+          ],
+          "inputs": [
+            46125,
+            46141
+          ],
+          "outputs": [
+            46141,
+            46156
+          ],
+          "clock_after": [
+            46156,
+            46172
+          ]
+        },
+        "i1": false,
+        "phases": [
+          2
+        ],
+        "outputs": [
+          3,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:13",
+        "clock_after": "2026-11-30T12:01:14",
+        "visual_timer_current_s": {
+          "T2": 0.2
+        }
+      },
+      {
+        "sample": 214,
+        "label": "restart_from_2",
+        "host_windows_ms": {
+          "clock_before": [
+            46547,
+            46547
+          ],
+          "timers": [
+            46547,
+            46562
+          ],
+          "coils": [
+            46562,
+            46578
+          ],
+          "inputs": [
+            46578,
+            46594
+          ],
+          "outputs": [
+            46594,
+            46609
+          ],
+          "clock_after": [
+            46609,
+            46625
+          ]
+        },
+        "i1": true,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:14",
+        "clock_after": "2026-11-30T12:01:14",
+        "visual_timer_current_s": {}
+      },
+      {
+        "sample": 215,
+        "label": "first_active_from_2",
+        "host_windows_ms": {
+          "clock_before": [
+            48500,
+            48500
+          ],
+          "timers": [
+            48500,
+            48516
+          ],
+          "coils": [
+            48516,
+            48547
+          ],
+          "inputs": [
+            48547,
+            48562
+          ],
+          "outputs": [
+            48562,
+            48578
+          ],
+          "clock_after": [
+            48578,
+            48594
+          ]
+        },
+        "i1": true,
+        "phases": [
+          2
+        ],
+        "outputs": [
+          3,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:17",
+        "clock_after": "2026-11-30T12:01:17"
+      },
+      {
+        "sample": 216,
+        "label": "baseline_after_2",
+        "host_windows_ms": {
+          "clock_before": [
+            49078,
+            49094
+          ],
+          "timers": [
+            49094,
+            49109
+          ],
+          "coils": [
+            49109,
+            49125
+          ],
+          "inputs": [
+            49125,
+            49141
+          ],
+          "outputs": [
+            49141,
+            49156
+          ],
+          "clock_after": [
+            49156,
+            49172
+          ]
+        },
+        "i1": false,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:18",
+        "clock_after": "2026-11-30T12:01:18"
+      },
+      {
+        "sample": 217,
+        "label": "await_3",
+        "host_windows_ms": {
+          "clock_before": [
+            49297,
+            49297
+          ],
+          "timers": [
+            49297,
+            49312
+          ],
+          "coils": [
+            49312,
+            49328
+          ],
+          "inputs": [
+            49328,
+            49344
+          ],
+          "outputs": [
+            49344,
+            49359
+          ],
+          "clock_after": [
+            49359,
+            49375
+          ]
+        },
+        "i1": true,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:18",
+        "clock_after": "2026-11-30T12:01:19"
+      },
+      {
+        "sample": 218,
+        "label": "await_3",
+        "host_windows_ms": {
+          "clock_before": [
+            49406,
+            49406
+          ],
+          "timers": [
+            49406,
+            49437
+          ],
+          "coils": [
+            49437,
+            49453
+          ],
+          "inputs": [
+            49453,
+            49469
+          ],
+          "outputs": [
+            49469,
+            49484
+          ],
+          "clock_after": [
+            49484,
+            49500
+          ]
+        },
+        "i1": true,
+        "phases": [
+          1
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:19",
+        "clock_after": "2026-11-30T12:01:19"
+      },
+      {
+        "sample": 229,
+        "label": "await_3",
+        "host_windows_ms": {
+          "clock_before": [
+            50531,
+            50547
+          ],
+          "timers": [
+            50547,
+            50562
+          ],
+          "coils": [
+            50562,
+            50578
+          ],
+          "inputs": [
+            50578,
+            50594
+          ],
+          "outputs": [
+            50594,
+            50609
+          ],
+          "clock_after": [
+            50609,
+            50625
+          ]
+        },
+        "i1": true,
+        "phases": [
+          2
+        ],
+        "outputs": [
+          3,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:21",
+        "clock_after": "2026-11-30T12:01:21"
+      },
+      {
+        "sample": 287,
+        "label": "await_3",
+        "host_windows_ms": {
+          "clock_before": [
+            56359,
+            56375
+          ],
+          "timers": [
+            56375,
+            56391
+          ],
+          "coils": [
+            56391,
+            56406
+          ],
+          "inputs": [
+            56406,
+            56422
+          ],
+          "outputs": [
+            56422,
+            56437
+          ],
+          "clock_after": [
+            56437,
+            56469
+          ]
+        },
+        "i1": true,
+        "phases": [
+          3
+        ],
+        "outputs": [
+          2,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:31",
+        "clock_after": "2026-11-30T12:01:31"
+      },
+      {
+        "sample": 288,
+        "label": "disable_from_3",
+        "host_windows_ms": {
+          "clock_before": [
+            56906,
+            56906
+          ],
+          "timers": [
+            56906,
+            56922
+          ],
+          "coils": [
+            56922,
+            56937
+          ],
+          "inputs": [
+            56937,
+            56953
+          ],
+          "outputs": [
+            56953,
+            56969
+          ],
+          "clock_after": [
+            56969,
+            56984
+          ]
+        },
+        "i1": false,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:31",
+        "clock_after": "2026-11-30T12:01:31",
+        "visual_timer_current_s": {}
+      },
+      {
+        "sample": 289,
+        "label": "restart_from_3",
+        "host_windows_ms": {
+          "clock_before": [
+            57344,
+            57359
+          ],
+          "timers": [
+            57359,
+            57375
+          ],
+          "coils": [
+            57375,
+            57391
+          ],
+          "inputs": [
+            57391,
+            57406
+          ],
+          "outputs": [
+            57406,
+            57422
+          ],
+          "clock_after": [
+            57422,
+            57437
+          ]
+        },
+        "i1": true,
+        "phases": [
+          1
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:32",
+        "clock_after": "2026-11-30T12:01:32",
+        "visual_timer_current_s": {
+          "T1": 0.1
+        }
+      },
+      {
+        "sample": 290,
+        "label": "first_active_from_3",
+        "host_windows_ms": {
+          "clock_before": [
+            59266,
+            59266
+          ],
+          "timers": [
+            59266,
+            59281
+          ],
+          "coils": [
+            59281,
+            59297
+          ],
+          "inputs": [
+            59297,
+            59312
+          ],
+          "outputs": [
+            59312,
+            59328
+          ],
+          "clock_after": [
+            59328,
+            59344
+          ]
+        },
+        "i1": true,
+        "phases": [
+          2
+        ],
+        "outputs": [
+          3,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:35",
+        "clock_after": "2026-11-30T12:01:36"
+      },
+      {
+        "sample": 291,
+        "label": "baseline_after_3",
+        "host_windows_ms": {
+          "clock_before": [
+            59875,
+            59891
+          ],
+          "timers": [
+            59891,
+            59906
+          ],
+          "coils": [
+            59906,
+            59922
+          ],
+          "inputs": [
+            59922,
+            59937
+          ],
+          "outputs": [
+            59937,
+            59953
+          ],
+          "clock_after": [
+            59953,
+            59969
+          ]
+        },
+        "i1": false,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:36",
+        "clock_after": "2026-11-30T12:01:36"
+      },
+      {
+        "sample": 293,
+        "label": "await_4",
+        "host_windows_ms": {
+          "clock_before": [
+            60203,
+            60234
+          ],
+          "timers": [
+            60234,
+            60250
+          ],
+          "coils": [
+            60250,
+            60266
+          ],
+          "inputs": [
+            60266,
+            60281
+          ],
+          "outputs": [
+            60281,
+            60297
+          ],
+          "clock_after": [
+            60297,
+            60312
+          ]
+        },
+        "i1": true,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:36",
+        "clock_after": "2026-11-30T12:01:36"
+      },
+      {
+        "sample": 295,
+        "label": "await_4",
+        "host_windows_ms": {
+          "clock_before": [
+            60453,
+            60484
+          ],
+          "timers": [
+            60484,
+            60500
+          ],
+          "coils": [
+            60500,
+            60516
+          ],
+          "inputs": [
+            60516,
+            60531
+          ],
+          "outputs": [
+            60531,
+            60547
+          ],
+          "clock_after": [
+            60547,
+            60562
+          ]
+        },
+        "i1": true,
+        "phases": [
+          1
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:36",
+        "clock_after": "2026-11-30T12:01:36"
+      },
+      {
+        "sample": 309,
+        "label": "await_4",
+        "host_windows_ms": {
+          "clock_before": [
+            61937,
+            61953
+          ],
+          "timers": [
+            61953,
+            61984
+          ],
+          "coils": [
+            61984,
+            62000
+          ],
+          "inputs": [
+            62000,
+            62016
+          ],
+          "outputs": [
+            62016,
+            62031
+          ],
+          "clock_after": [
+            62031,
+            62047
+          ]
+        },
+        "i1": true,
+        "phases": [
+          1
+        ],
+        "outputs": [
+          3,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:38",
+        "clock_after": "2026-11-30T12:01:38"
+      },
+      {
+        "sample": 310,
+        "label": "await_4",
+        "host_windows_ms": {
+          "clock_before": [
+            62078,
+            62094
+          ],
+          "timers": [
+            62094,
+            62109
+          ],
+          "coils": [
+            62109,
+            62125
+          ],
+          "inputs": [
+            62125,
+            62141
+          ],
+          "outputs": [
+            62141,
+            62156
+          ],
+          "clock_after": [
+            62156,
+            62172
+          ]
+        },
+        "i1": true,
+        "phases": [
+          2
+        ],
+        "outputs": [
+          3,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:38",
+        "clock_after": "2026-11-30T12:01:38"
+      },
+      {
+        "sample": 377,
+        "label": "await_4",
+        "host_windows_ms": {
+          "clock_before": [
+            68828,
+            68844
+          ],
+          "timers": [
+            68844,
+            68859
+          ],
+          "coils": [
+            68859,
+            68875
+          ],
+          "inputs": [
+            68875,
+            68891
+          ],
+          "outputs": [
+            68891,
+            68906
+          ],
+          "clock_after": [
+            68906,
+            68922
+          ]
+        },
+        "i1": true,
+        "phases": [
+          3
+        ],
+        "outputs": [
+          2,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:48",
+        "clock_after": "2026-11-30T12:01:49"
+      },
+      {
+        "sample": 395,
+        "label": "await_4",
+        "host_windows_ms": {
+          "clock_before": [
+            70656,
+            70672
+          ],
+          "timers": [
+            70672,
+            70687
+          ],
+          "coils": [
+            70687,
+            70703
+          ],
+          "inputs": [
+            70703,
+            70719
+          ],
+          "outputs": [
+            70719,
+            70734
+          ],
+          "clock_after": [
+            70734,
+            70750
+          ]
+        },
+        "i1": true,
+        "phases": [
+          4
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:51",
+        "clock_after": "2026-11-30T12:01:52"
+      },
+      {
+        "sample": 396,
+        "label": "disable_from_4",
+        "host_windows_ms": {
+          "clock_before": [
+            71187,
+            71187
+          ],
+          "timers": [
+            71187,
+            71203
+          ],
+          "coils": [
+            71203,
+            71234
+          ],
+          "inputs": [
+            71234,
+            71234
+          ],
+          "outputs": [
+            71234,
+            71250
+          ],
+          "clock_after": [
+            71250,
+            71281
+          ]
+        },
+        "i1": false,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:52",
+        "clock_after": "2026-11-30T12:01:52",
+        "visual_timer_current_s": {
+          "T4": 0.3
+        }
+      },
+      {
+        "sample": 397,
+        "label": "restart_from_4",
+        "host_windows_ms": {
+          "clock_before": [
+            71641,
+            71656
+          ],
+          "timers": [
+            71656,
+            71672
+          ],
+          "coils": [
+            71672,
+            71687
+          ],
+          "inputs": [
+            71687,
+            71703
+          ],
+          "outputs": [
+            71703,
+            71719
+          ],
+          "clock_after": [
+            71719,
+            71734
+          ]
+        },
+        "i1": true,
+        "phases": [
+          1
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:53",
+        "clock_after": "2026-11-30T12:01:53",
+        "visual_timer_current_s": {
+          "T1": 0.1
+        }
+      },
+      {
+        "sample": 398,
+        "label": "first_active_from_4",
+        "host_windows_ms": {
+          "clock_before": [
+            73562,
+            73578
+          ],
+          "timers": [
+            73578,
+            73594
+          ],
+          "coils": [
+            73594,
+            73609
+          ],
+          "inputs": [
+            73609,
+            73625
+          ],
+          "outputs": [
+            73625,
+            73641
+          ],
+          "clock_after": [
+            73641,
+            73656
+          ]
+        },
+        "i1": true,
+        "phases": [
+          2
+        ],
+        "outputs": [
+          3,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:56",
+        "clock_after": "2026-11-30T12:01:56"
+      },
+      {
+        "sample": 399,
+        "label": "baseline_after_4",
+        "host_windows_ms": {
+          "clock_before": [
+            74156,
+            74172
+          ],
+          "timers": [
+            74172,
+            74187
+          ],
+          "coils": [
+            74187,
+            74203
+          ],
+          "inputs": [
+            74203,
+            74219
+          ],
+          "outputs": [
+            74219,
+            74234
+          ],
+          "clock_after": [
+            74234,
+            74250
+          ]
+        },
+        "i1": false,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:57",
+        "clock_after": "2026-11-30T12:01:57"
+      },
+      {
+        "sample": 400,
+        "label": "await_5",
+        "host_windows_ms": {
+          "clock_before": [
+            74391,
+            74406
+          ],
+          "timers": [
+            74406,
+            74422
+          ],
+          "coils": [
+            74422,
+            74437
+          ],
+          "inputs": [
+            74437,
+            74453
+          ],
+          "outputs": [
+            74453,
+            74469
+          ],
+          "clock_after": [
+            74469,
+            74484
+          ]
+        },
+        "i1": true,
+        "phases": [
+          1
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:01:57",
+        "clock_after": "2026-11-30T12:01:58"
+      },
+      {
+        "sample": 412,
+        "label": "await_5",
+        "host_windows_ms": {
+          "clock_before": [
+            75625,
+            75641
+          ],
+          "timers": [
+            75641,
+            75656
+          ],
+          "coils": [
+            75656,
+            75672
+          ],
+          "inputs": [
+            75672,
+            75687
+          ],
+          "outputs": [
+            75687,
+            75703
+          ],
+          "clock_after": [
+            75703,
+            75719
+          ]
+        },
+        "i1": true,
+        "phases": [
+          2
+        ],
+        "outputs": [
+          3,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:00",
+        "clock_after": "2026-11-30T12:02:00"
+      },
+      {
+        "sample": 481,
+        "label": "await_5",
+        "host_windows_ms": {
+          "clock_before": [
+            82562,
+            82578
+          ],
+          "timers": [
+            82578,
+            82594
+          ],
+          "coils": [
+            82594,
+            82609
+          ],
+          "inputs": [
+            82609,
+            82625
+          ],
+          "outputs": [
+            82625,
+            82641
+          ],
+          "clock_after": [
+            82641,
+            82656
+          ]
+        },
+        "i1": true,
+        "phases": [
+          2
+        ],
+        "outputs": [
+          2,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:10",
+        "clock_after": "2026-11-30T12:02:10"
+      },
+      {
+        "sample": 482,
+        "label": "await_5",
+        "host_windows_ms": {
+          "clock_before": [
+            82687,
+            82703
+          ],
+          "timers": [
+            82703,
+            82719
+          ],
+          "coils": [
+            82719,
+            82734
+          ],
+          "inputs": [
+            82734,
+            82750
+          ],
+          "outputs": [
+            82750,
+            82766
+          ],
+          "clock_after": [
+            82766,
+            82797
+          ]
+        },
+        "i1": true,
+        "phases": [
+          3
+        ],
+        "outputs": [
+          2,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:10",
+        "clock_after": "2026-11-30T12:02:10"
+      },
+      {
+        "sample": 499,
+        "label": "await_5",
+        "host_windows_ms": {
+          "clock_before": [
+            84406,
+            84422
+          ],
+          "timers": [
+            84422,
+            84437
+          ],
+          "coils": [
+            84437,
+            84453
+          ],
+          "inputs": [
+            84453,
+            84469
+          ],
+          "outputs": [
+            84469,
+            84484
+          ],
+          "clock_after": [
+            84484,
+            84500
+          ]
+        },
+        "i1": true,
+        "phases": [
+          4
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:13",
+        "clock_after": "2026-11-30T12:02:13"
+      },
+      {
+        "sample": 510,
+        "label": "await_5",
+        "host_windows_ms": {
+          "clock_before": [
+            85547,
+            85562
+          ],
+          "timers": [
+            85562,
+            85578
+          ],
+          "coils": [
+            85578,
+            85594
+          ],
+          "inputs": [
+            85594,
+            85609
+          ],
+          "outputs": [
+            85609,
+            85625
+          ],
+          "clock_after": [
+            85625,
+            85641
+          ]
+        },
+        "i1": true,
+        "phases": [
+          4
+        ],
+        "outputs": [
+          1,
+          6
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:15",
+        "clock_after": "2026-11-30T12:02:15"
+      },
+      {
+        "sample": 511,
+        "label": "await_5",
+        "host_windows_ms": {
+          "clock_before": [
+            85672,
+            85687
+          ],
+          "timers": [
+            85687,
+            85719
+          ],
+          "coils": [
+            85719,
+            85734
+          ],
+          "inputs": [
+            85734,
+            85750
+          ],
+          "outputs": [
+            85750,
+            85766
+          ],
+          "clock_after": [
+            85766,
+            85797
+          ]
+        },
+        "i1": true,
+        "phases": [
+          5
+        ],
+        "outputs": [
+          1,
+          6
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:15",
+        "clock_after": "2026-11-30T12:02:15"
+      },
+      {
+        "sample": 512,
+        "label": "disable_from_5",
+        "host_windows_ms": {
+          "clock_before": [
+            86266,
+            86266
+          ],
+          "timers": [
+            86266,
+            86281
+          ],
+          "coils": [
+            86281,
+            86297
+          ],
+          "inputs": [
+            86297,
+            86312
+          ],
+          "outputs": [
+            86312,
+            86328
+          ],
+          "clock_after": [
+            86328,
+            86344
+          ]
+        },
+        "i1": false,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:15",
+        "clock_after": "2026-11-30T12:02:15",
+        "visual_timer_current_s": {
+          "T5": 0.3
+        }
+      },
+      {
+        "sample": 513,
+        "label": "restart_from_5",
+        "host_windows_ms": {
+          "clock_before": [
+            86734,
+            86734
+          ],
+          "timers": [
+            86734,
+            86750
+          ],
+          "coils": [
+            86750,
+            86766
+          ],
+          "inputs": [
+            86766,
+            86781
+          ],
+          "outputs": [
+            86781,
+            86797
+          ],
+          "clock_after": [
+            86797,
+            86812
+          ]
+        },
+        "i1": true,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:15",
+        "clock_after": "2026-11-30T12:02:15",
+        "visual_timer_current_s": {}
+      },
+      {
+        "sample": 514,
+        "label": "first_active_from_5",
+        "host_windows_ms": {
+          "clock_before": [
+            88672,
+            88672
+          ],
+          "timers": [
+            88672,
+            88703
+          ],
+          "coils": [
+            88703,
+            88719
+          ],
+          "inputs": [
+            88719,
+            88734
+          ],
+          "outputs": [
+            88734,
+            88750
+          ],
+          "clock_after": [
+            88750,
+            88766
+          ]
+        },
+        "i1": true,
+        "phases": [
+          2
+        ],
+        "outputs": [
+          3,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:18",
+        "clock_after": "2026-11-30T12:02:18"
+      },
+      {
+        "sample": 515,
+        "label": "baseline_after_5",
+        "host_windows_ms": {
+          "clock_before": [
+            89312,
+            89312
+          ],
+          "timers": [
+            89312,
+            89344
+          ],
+          "coils": [
+            89344,
+            89359
+          ],
+          "inputs": [
+            89359,
+            89375
+          ],
+          "outputs": [
+            89375,
+            89391
+          ],
+          "clock_after": [
+            89391,
+            89406
+          ]
+        },
+        "i1": false,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:19",
+        "clock_after": "2026-11-30T12:02:19"
+      },
+      {
+        "sample": 516,
+        "label": "await_6",
+        "host_windows_ms": {
+          "clock_before": [
+            89531,
+            89531
+          ],
+          "timers": [
+            89531,
+            89547
+          ],
+          "coils": [
+            89547,
+            89562
+          ],
+          "inputs": [
+            89562,
+            89578
+          ],
+          "outputs": [
+            89578,
+            89594
+          ],
+          "clock_after": [
+            89594,
+            89609
+          ]
+        },
+        "i1": true,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:19",
+        "clock_after": "2026-11-30T12:02:19"
+      },
+      {
+        "sample": 517,
+        "label": "await_6",
+        "host_windows_ms": {
+          "clock_before": [
+            89641,
+            89656
+          ],
+          "timers": [
+            89656,
+            89687
+          ],
+          "coils": [
+            89687,
+            89703
+          ],
+          "inputs": [
+            89703,
+            89719
+          ],
+          "outputs": [
+            89719,
+            89734
+          ],
+          "clock_after": [
+            89734,
+            89750
+          ]
+        },
+        "i1": true,
+        "phases": [
+          1
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:19",
+        "clock_after": "2026-11-30T12:02:20"
+      },
+      {
+        "sample": 527,
+        "label": "await_6",
+        "host_windows_ms": {
+          "clock_before": [
+            90672,
+            90703
+          ],
+          "timers": [
+            90703,
+            90719
+          ],
+          "coils": [
+            90719,
+            90734
+          ],
+          "inputs": [
+            90734,
+            90750
+          ],
+          "outputs": [
+            90750,
+            90766
+          ],
+          "clock_after": [
+            90766,
+            90781
+          ]
+        },
+        "i1": true,
+        "phases": [
+          1
+        ],
+        "outputs": [
+          3,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:21",
+        "clock_after": "2026-11-30T12:02:21"
+      },
+      {
+        "sample": 528,
+        "label": "await_6",
+        "host_windows_ms": {
+          "clock_before": [
+            90812,
+            90828
+          ],
+          "timers": [
+            90828,
+            90844
+          ],
+          "coils": [
+            90844,
+            90859
+          ],
+          "inputs": [
+            90859,
+            90875
+          ],
+          "outputs": [
+            90875,
+            90891
+          ],
+          "clock_after": [
+            90891,
+            90906
+          ]
+        },
+        "i1": true,
+        "phases": [
+          2
+        ],
+        "outputs": [
+          3,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:21",
+        "clock_after": "2026-11-30T12:02:21"
+      },
+      {
+        "sample": 603,
+        "label": "await_6",
+        "host_windows_ms": {
+          "clock_before": [
+            98359,
+            98375
+          ],
+          "timers": [
+            98375,
+            98391
+          ],
+          "coils": [
+            98391,
+            98406
+          ],
+          "inputs": [
+            98406,
+            98422
+          ],
+          "outputs": [
+            98422,
+            98437
+          ],
+          "clock_after": [
+            98437,
+            98453
+          ]
+        },
+        "i1": true,
+        "phases": [
+          2
+        ],
+        "outputs": [
+          2,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:31",
+        "clock_after": "2026-11-30T12:02:31"
+      },
+      {
+        "sample": 604,
+        "label": "await_6",
+        "host_windows_ms": {
+          "clock_before": [
+            98500,
+            98500
+          ],
+          "timers": [
+            98500,
+            98516
+          ],
+          "coils": [
+            98516,
+            98531
+          ],
+          "inputs": [
+            98531,
+            98547
+          ],
+          "outputs": [
+            98547,
+            98562
+          ],
+          "clock_after": [
+            98562,
+            98594
+          ]
+        },
+        "i1": true,
+        "phases": [
+          3
+        ],
+        "outputs": [
+          2,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:31",
+        "clock_after": "2026-11-30T12:02:31"
+      },
+      {
+        "sample": 626,
+        "label": "await_6",
+        "host_windows_ms": {
+          "clock_before": [
+            100734,
+            100750
+          ],
+          "timers": [
+            100750,
+            100766
+          ],
+          "coils": [
+            100766,
+            100781
+          ],
+          "inputs": [
+            100781,
+            100797
+          ],
+          "outputs": [
+            100797,
+            100812
+          ],
+          "clock_after": [
+            100812,
+            100828
+          ]
+        },
+        "i1": true,
+        "phases": [
+          4
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:34",
+        "clock_after": "2026-11-30T12:02:34"
+      },
+      {
+        "sample": 641,
+        "label": "await_6",
+        "host_windows_ms": {
+          "clock_before": [
+            102281,
+            102297
+          ],
+          "timers": [
+            102297,
+            102312
+          ],
+          "coils": [
+            102312,
+            102344
+          ],
+          "inputs": [
+            102344,
+            102344
+          ],
+          "outputs": [
+            102359,
+            102375
+          ],
+          "clock_after": [
+            102375,
+            102391
+          ]
+        },
+        "i1": true,
+        "phases": [
+          5
+        ],
+        "outputs": [
+          1,
+          6
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:36",
+        "clock_after": "2026-11-30T12:02:36"
+      },
+      {
+        "sample": 702,
+        "label": "await_6",
+        "host_windows_ms": {
+          "clock_before": [
+            108422,
+            108437
+          ],
+          "timers": [
+            108437,
+            108453
+          ],
+          "coils": [
+            108453,
+            108469
+          ],
+          "inputs": [
+            108469,
+            108484
+          ],
+          "outputs": [
+            108484,
+            108500
+          ],
+          "clock_after": [
+            108500,
+            108516
+          ]
+        },
+        "i1": true,
+        "phases": [
+          6
+        ],
+        "outputs": [
+          1,
+          5
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:46",
+        "clock_after": "2026-11-30T12:02:47"
+      },
+      {
+        "sample": 703,
+        "label": "disable_from_6",
+        "host_windows_ms": {
+          "clock_before": [
+            108953,
+            108953
+          ],
+          "timers": [
+            108953,
+            108984
+          ],
+          "coils": [
+            108984,
+            109000
+          ],
+          "inputs": [
+            109000,
+            109016
+          ],
+          "outputs": [
+            109016,
+            109031
+          ],
+          "clock_after": [
+            109031,
+            109047
+          ]
+        },
+        "i1": false,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:47",
+        "clock_after": "2026-11-30T12:02:47",
+        "visual_timer_current_s": {
+          "T6": 0.3
+        }
+      },
+      {
+        "sample": 704,
+        "label": "restart_from_6",
+        "host_windows_ms": {
+          "clock_before": [
+            109391,
+            109406
+          ],
+          "timers": [
+            109406,
+            109422
+          ],
+          "coils": [
+            109422,
+            109437
+          ],
+          "inputs": [
+            109437,
+            109453
+          ],
+          "outputs": [
+            109453,
+            109469
+          ],
+          "clock_after": [
+            109469,
+            109484
+          ]
+        },
+        "i1": true,
+        "phases": [
+          1
+        ],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:48",
+        "clock_after": "2026-11-30T12:02:48",
+        "visual_timer_current_s": {
+          "T1": 0.1
+        }
+      },
+      {
+        "sample": 705,
+        "label": "first_active_from_6",
+        "host_windows_ms": {
+          "clock_before": [
+            111328,
+            111344
+          ],
+          "timers": [
+            111344,
+            111359
+          ],
+          "coils": [
+            111359,
+            111375
+          ],
+          "inputs": [
+            111375,
+            111391
+          ],
+          "outputs": [
+            111391,
+            111406
+          ],
+          "clock_after": [
+            111406,
+            111422
+          ]
+        },
+        "i1": true,
+        "phases": [
+          2
+        ],
+        "outputs": [
+          3,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:51",
+        "clock_after": "2026-11-30T12:02:51"
+      },
+      {
+        "sample": 706,
+        "label": "baseline_after_6",
+        "host_windows_ms": {
+          "clock_before": [
+            111922,
+            111937
+          ],
+          "timers": [
+            111937,
+            111953
+          ],
+          "coils": [
+            111953,
+            111969
+          ],
+          "inputs": [
+            111969,
+            111984
+          ],
+          "outputs": [
+            111984,
+            112000
+          ],
+          "clock_after": [
+            112000,
+            112016
+          ]
+        },
+        "i1": false,
+        "phases": [],
+        "outputs": [
+          1,
+          4
+        ],
+        "screenshots": true,
+        "clock_before": "2026-11-30T12:02:52",
+        "clock_after": "2026-11-30T12:02:52"
+      }
+    ],
+    "phase_entry_separations": [
+      [
+        {
+          "phase": 1,
+          "expected_duration_s": 2,
+          "start_sample": 2,
+          "next_entry_sample": 8,
+          "elapsed_display_s": [
+            0.0,
+            4.0
+          ],
+          "expected_outputs": [
+            1,
+            4
+          ]
+        },
+        {
+          "phase": 2,
+          "expected_duration_s": 10,
+          "start_sample": 8,
+          "next_entry_sample": 39,
+          "elapsed_display_s": [
+            8.0,
+            13.0
+          ],
+          "expected_outputs": [
+            3,
+            4
+          ]
+        },
+        {
+          "phase": 3,
+          "expected_duration_s": 3,
+          "start_sample": 39,
+          "next_entry_sample": 48,
+          "elapsed_display_s": [
+            1.0,
+            5.0
+          ],
+          "expected_outputs": [
+            2,
+            4
+          ]
+        },
+        {
+          "phase": 4,
+          "expected_duration_s": 2,
+          "start_sample": 48,
+          "next_entry_sample": 53,
+          "elapsed_display_s": [
+            0.0,
+            4.0
+          ],
+          "expected_outputs": [
+            1,
+            4
+          ]
+        },
+        {
+          "phase": 5,
+          "expected_duration_s": 10,
+          "start_sample": 53,
+          "next_entry_sample": 84,
+          "elapsed_display_s": [
+            8.0,
+            12.0
+          ],
+          "expected_outputs": [
+            1,
+            6
+          ]
+        },
+        {
+          "phase": 6,
+          "expected_duration_s": 3,
+          "start_sample": 84,
+          "next_entry_sample": 93,
+          "elapsed_display_s": [
+            1.0,
+            6.0
+          ],
+          "expected_outputs": [
+            1,
+            5
+          ]
+        }
+      ],
+      [
+        {
+          "phase": 1,
+          "expected_duration_s": 2,
+          "start_sample": 93,
+          "next_entry_sample": 100,
+          "elapsed_display_s": [
+            0.0,
+            4.0
+          ],
+          "expected_outputs": [
+            1,
+            4
+          ]
+        },
+        {
+          "phase": 2,
+          "expected_duration_s": 10,
+          "start_sample": 100,
+          "next_entry_sample": 130,
+          "elapsed_display_s": [
+            8.0,
+            12.0
+          ],
+          "expected_outputs": [
+            3,
+            4
+          ]
+        },
+        {
+          "phase": 3,
+          "expected_duration_s": 3,
+          "start_sample": 130,
+          "next_entry_sample": 139,
+          "elapsed_display_s": [
+            2.0,
+            6.0
+          ],
+          "expected_outputs": [
+            2,
+            4
+          ]
+        },
+        {
+          "phase": 4,
+          "expected_duration_s": 2,
+          "start_sample": 139,
+          "next_entry_sample": 144,
+          "elapsed_display_s": [
+            0.0,
+            4.0
+          ],
+          "expected_outputs": [
+            1,
+            4
+          ]
+        },
+        {
+          "phase": 5,
+          "expected_duration_s": 10,
+          "start_sample": 144,
+          "next_entry_sample": 172,
+          "elapsed_display_s": [
+            8.0,
+            13.0
+          ],
+          "expected_outputs": [
+            1,
+            6
+          ]
+        },
+        {
+          "phase": 6,
+          "expected_duration_s": 3,
+          "start_sample": 172,
+          "next_entry_sample": 180,
+          "elapsed_display_s": [
+            1.0,
+            5.0
+          ],
+          "expected_outputs": [
+            1,
+            5
+          ]
+        }
+      ]
+    ]
+  },
+  "restart_confirmation": {
+    "local_run": "phase5c-g3n0g0sn",
+    "disabled_settling_host_s": 1.25,
+    "command_windows": [
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          984,
+          1078
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          1187,
+          1312
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          2672,
+          2781
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          5843,
+          5953
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          6453,
+          6562
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          8531,
+          8640
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          10031,
+          10140
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          13203,
+          13312
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          13781,
+          13890
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          21359,
+          21468
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          22828,
+          22937
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          26000,
+          26109
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          26578,
+          26687
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          36781,
+          36890
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          38265,
+          38375
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          41422,
+          41547
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          42015,
+          42125
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          53187,
+          53281
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          54672,
+          54781
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          57922,
+          58031
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          58500,
+          58609
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          76078,
+          76187
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          77562,
+          77672
+        ]
+      },
+      {
+        "operation": "toggle_i1",
+        "host_dispatch_ms": [
+          80718,
+          80843
+        ]
+      }
+    ],
+    "stages": [
+      {
+        "starting_phase": 1,
+        "observations": [
+          {
+            "sample": 1,
+            "label": "await_1",
+            "host_windows_ms": {
+              "clock_before": [
+                1078,
+                1078
+              ],
+              "timers": [
+                1078,
+                1093
+              ],
+              "coils": [
+                1093,
+                1125
+              ],
+              "inputs": [
+                1125,
+                1140
+              ],
+              "outputs": [
+                1140,
+                1156
+              ],
+              "clock_after": [
+                1156,
+                1172
+              ]
+            },
+            "i1": true,
+            "phases": [
+              1
+            ],
+            "outputs": [
+              1,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:05:32",
+            "clock_after": "2026-11-30T12:05:32"
+          },
+          {
+            "sample": 2,
+            "label": "disable_from_1",
+            "host_windows_ms": {
+              "clock_before": [
+                2562,
+                2562
+              ],
+              "timers": [
+                2562,
+                2578
+              ],
+              "coils": [
+                2578,
+                2593
+              ],
+              "inputs": [
+                2593,
+                2609
+              ],
+              "outputs": [
+                2609,
+                2625
+              ],
+              "clock_after": [
+                2625,
+                2640
+              ]
+            },
+            "i1": false,
+            "phases": [],
+            "outputs": [
+              1,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:05:34",
+            "clock_after": "2026-11-30T12:05:35",
+            "visual_timer_current_s": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "sample": 3,
+            "label": "restart_1_probe_0",
+            "host_windows_ms": {
+              "clock_before": [
+                3000,
+                3015
+              ],
+              "timers": [
+                3015,
+                3031
+              ],
+              "coils": [
+                3031,
+                3047
+              ],
+              "inputs": [
+                3047,
+                3062
+              ],
+              "outputs": [
+                3062,
+                3078
+              ],
+              "clock_after": [
+                3078,
+                3093
+              ]
+            },
+            "i1": true,
+            "phases": [
+              1
+            ],
+            "outputs": [
+              1,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:05:35",
+            "clock_after": "2026-11-30T12:05:36",
+            "visual_timer_current_s": [
+              0.1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "sample": 8,
+            "label": "first_active_from_1",
+            "host_windows_ms": {
+              "clock_before": [
+                5718,
+                5718
+              ],
+              "timers": [
+                5718,
+                5734
+              ],
+              "coils": [
+                5734,
+                5750
+              ],
+              "inputs": [
+                5765,
+                5765
+              ],
+              "outputs": [
+                5765,
+                5781
+              ],
+              "clock_after": [
+                5781,
+                5812
+              ]
+            },
+            "i1": true,
+            "phases": [
+              2
+            ],
+            "outputs": [
+              3,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:05:40",
+            "clock_after": "2026-11-30T12:05:40"
+          }
+        ]
+      },
+      {
+        "starting_phase": 2,
+        "observations": [
+          {
+            "sample": 27,
+            "label": "await_2",
+            "host_windows_ms": {
+              "clock_before": [
+                8359,
+                8375
+              ],
+              "timers": [
+                8375,
+                8390
+              ],
+              "coils": [
+                8390,
+                8406
+              ],
+              "inputs": [
+                8406,
+                8422
+              ],
+              "outputs": [
+                8422,
+                8437
+              ],
+              "clock_after": [
+                8437,
+                8453
+              ]
+            },
+            "i1": true,
+            "phases": [
+              2
+            ],
+            "outputs": [
+              3,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:05:44",
+            "clock_after": "2026-11-30T12:05:44"
+          },
+          {
+            "sample": 28,
+            "label": "disable_from_2",
+            "host_windows_ms": {
+              "clock_before": [
+                9890,
+                9906
+              ],
+              "timers": [
+                9906,
+                9922
+              ],
+              "coils": [
+                9922,
+                9937
+              ],
+              "inputs": [
+                9937,
+                9953
+              ],
+              "outputs": [
+                9953,
+                9968
+              ],
+              "clock_after": [
+                9968,
+                9984
+              ]
+            },
+            "i1": false,
+            "phases": [],
+            "outputs": [
+              1,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:05:45",
+            "clock_after": "2026-11-30T12:05:45",
+            "visual_timer_current_s": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "sample": 29,
+            "label": "restart_2_probe_0",
+            "host_windows_ms": {
+              "clock_before": [
+                10359,
+                10375
+              ],
+              "timers": [
+                10375,
+                10390
+              ],
+              "coils": [
+                10390,
+                10406
+              ],
+              "inputs": [
+                10406,
+                10422
+              ],
+              "outputs": [
+                10422,
+                10437
+              ],
+              "clock_after": [
+                10437,
+                10453
+              ]
+            },
+            "i1": true,
+            "phases": [
+              1
+            ],
+            "outputs": [
+              1,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:05:46",
+            "clock_after": "2026-11-30T12:05:46",
+            "visual_timer_current_s": [
+              0.1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "sample": 34,
+            "label": "first_active_from_2",
+            "host_windows_ms": {
+              "clock_before": [
+                13078,
+                13078
+              ],
+              "timers": [
+                13078,
+                13093
+              ],
+              "coils": [
+                13093,
+                13109
+              ],
+              "inputs": [
+                13109,
+                13125
+              ],
+              "outputs": [
+                13125,
+                13140
+              ],
+              "clock_after": [
+                13140,
+                13156
+              ]
+            },
+            "i1": true,
+            "phases": [
+              2
+            ],
+            "outputs": [
+              3,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:05:51",
+            "clock_after": "2026-11-30T12:05:51"
+          }
+        ]
+      },
+      {
+        "starting_phase": 3,
+        "observations": [
+          {
+            "sample": 108,
+            "label": "await_3",
+            "host_windows_ms": {
+              "clock_before": [
+                21203,
+                21218
+              ],
+              "timers": [
+                21218,
+                21234
+              ],
+              "coils": [
+                21250,
+                21265
+              ],
+              "inputs": [
+                21265,
+                21265
+              ],
+              "outputs": [
+                21265,
+                21281
+              ],
+              "clock_after": [
+                21281,
+                21312
+              ]
+            },
+            "i1": true,
+            "phases": [
+              3
+            ],
+            "outputs": [
+              2,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:06:04",
+            "clock_after": "2026-11-30T12:06:04"
+          },
+          {
+            "sample": 109,
+            "label": "disable_from_3",
+            "host_windows_ms": {
+              "clock_before": [
+                22718,
+                22718
+              ],
+              "timers": [
+                22718,
+                22734
+              ],
+              "coils": [
+                22734,
+                22750
+              ],
+              "inputs": [
+                22750,
+                22765
+              ],
+              "outputs": [
+                22781,
+                22797
+              ],
+              "clock_after": [
+                22797,
+                22812
+              ]
+            },
+            "i1": false,
+            "phases": [],
+            "outputs": [
+              1,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:06:06",
+            "clock_after": "2026-11-30T12:06:06",
+            "visual_timer_current_s": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "sample": 110,
+            "label": "restart_3_probe_0",
+            "host_windows_ms": {
+              "clock_before": [
+                23156,
+                23156
+              ],
+              "timers": [
+                23156,
+                23187
+              ],
+              "coils": [
+                23187,
+                23203
+              ],
+              "inputs": [
+                23203,
+                23218
+              ],
+              "outputs": [
+                23218,
+                23234
+              ],
+              "clock_after": [
+                23234,
+                23250
+              ]
+            },
+            "i1": true,
+            "phases": [
+              1
+            ],
+            "outputs": [
+              1,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:06:07",
+            "clock_after": "2026-11-30T12:06:07",
+            "visual_timer_current_s": [
+              0.1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "sample": 115,
+            "label": "first_active_from_3",
+            "host_windows_ms": {
+              "clock_before": [
+                25875,
+                25890
+              ],
+              "timers": [
+                25890,
+                25906
+              ],
+              "coils": [
+                25906,
+                25922
+              ],
+              "inputs": [
+                25922,
+                25937
+              ],
+              "outputs": [
+                25937,
+                25953
+              ],
+              "clock_after": [
+                25953,
+                25968
+              ]
+            },
+            "i1": true,
+            "phases": [
+              2
+            ],
+            "outputs": [
+              3,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:06:11",
+            "clock_after": "2026-11-30T12:06:12"
+          }
+        ]
+      },
+      {
+        "starting_phase": 4,
+        "observations": [
+          {
+            "sample": 214,
+            "label": "await_4",
+            "host_windows_ms": {
+              "clock_before": [
+                36640,
+                36672
+              ],
+              "timers": [
+                36672,
+                36687
+              ],
+              "coils": [
+                36687,
+                36703
+              ],
+              "inputs": [
+                36703,
+                36718
+              ],
+              "outputs": [
+                36718,
+                36734
+              ],
+              "clock_after": [
+                36734,
+                36750
+              ]
+            },
+            "i1": true,
+            "phases": [
+              4
+            ],
+            "outputs": [
+              1,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:06:28",
+            "clock_after": "2026-11-30T12:06:28"
+          },
+          {
+            "sample": 215,
+            "label": "disable_from_4",
+            "host_windows_ms": {
+              "clock_before": [
+                38140,
+                38140
+              ],
+              "timers": [
+                38156,
+                38172
+              ],
+              "coils": [
+                38172,
+                38187
+              ],
+              "inputs": [
+                38187,
+                38187
+              ],
+              "outputs": [
+                38187,
+                38218
+              ],
+              "clock_after": [
+                38218,
+                38234
+              ]
+            },
+            "i1": false,
+            "phases": [],
+            "outputs": [
+              1,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:06:30",
+            "clock_after": "2026-11-30T12:06:30",
+            "visual_timer_current_s": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "sample": 216,
+            "label": "restart_4_probe_0",
+            "host_windows_ms": {
+              "clock_before": [
+                38593,
+                38593
+              ],
+              "timers": [
+                38593,
+                38609
+              ],
+              "coils": [
+                38609,
+                38625
+              ],
+              "inputs": [
+                38625,
+                38640
+              ],
+              "outputs": [
+                38640,
+                38656
+              ],
+              "clock_after": [
+                38656,
+                38672
+              ]
+            },
+            "i1": true,
+            "phases": [
+              1
+            ],
+            "outputs": [
+              1,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:06:31",
+            "clock_after": "2026-11-30T12:06:31",
+            "visual_timer_current_s": [
+              0.1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "sample": 221,
+            "label": "first_active_from_4",
+            "host_windows_ms": {
+              "clock_before": [
+                41312,
+                41312
+              ],
+              "timers": [
+                41312,
+                41328
+              ],
+              "coils": [
+                41328,
+                41343
+              ],
+              "inputs": [
+                41343,
+                41359
+              ],
+              "outputs": [
+                41359,
+                41375
+              ],
+              "clock_after": [
+                41375,
+                41406
+              ]
+            },
+            "i1": true,
+            "phases": [
+              2
+            ],
+            "outputs": [
+              3,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:06:36",
+            "clock_after": "2026-11-30T12:06:36"
+          }
+        ]
+      },
+      {
+        "starting_phase": 5,
+        "observations": [
+          {
+            "sample": 330,
+            "label": "await_5",
+            "host_windows_ms": {
+              "clock_before": [
+                53047,
+                53062
+              ],
+              "timers": [
+                53062,
+                53093
+              ],
+              "coils": [
+                53093,
+                53109
+              ],
+              "inputs": [
+                53109,
+                53125
+              ],
+              "outputs": [
+                53125,
+                53140
+              ],
+              "clock_after": [
+                53140,
+                53156
+              ]
+            },
+            "i1": true,
+            "phases": [
+              5
+            ],
+            "outputs": [
+              1,
+              6
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:06:54",
+            "clock_after": "2026-11-30T12:06:54"
+          },
+          {
+            "sample": 331,
+            "label": "disable_from_5",
+            "host_windows_ms": {
+              "clock_before": [
+                54531,
+                54547
+              ],
+              "timers": [
+                54547,
+                54562
+              ],
+              "coils": [
+                54562,
+                54578
+              ],
+              "inputs": [
+                54578,
+                54593
+              ],
+              "outputs": [
+                54593,
+                54609
+              ],
+              "clock_after": [
+                54609,
+                54625
+              ]
+            },
+            "i1": false,
+            "phases": [],
+            "outputs": [
+              1,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:06:57",
+            "clock_after": "2026-11-30T12:06:57",
+            "visual_timer_current_s": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "sample": 332,
+            "label": "restart_5_probe_0",
+            "host_windows_ms": {
+              "clock_before": [
+                55000,
+                55000
+              ],
+              "timers": [
+                55000,
+                55015
+              ],
+              "coils": [
+                55015,
+                55031
+              ],
+              "inputs": [
+                55031,
+                55047
+              ],
+              "outputs": [
+                55047,
+                55062
+              ],
+              "clock_after": [
+                55062,
+                55078
+              ]
+            },
+            "i1": true,
+            "phases": [
+              1
+            ],
+            "outputs": [
+              1,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:06:57",
+            "clock_after": "2026-11-30T12:06:57",
+            "visual_timer_current_s": [
+              0.1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "sample": 337,
+            "label": "first_active_from_5",
+            "host_windows_ms": {
+              "clock_before": [
+                57797,
+                57797
+              ],
+              "timers": [
+                57797,
+                57812
+              ],
+              "coils": [
+                57812,
+                57828
+              ],
+              "inputs": [
+                57828,
+                57843
+              ],
+              "outputs": [
+                57843,
+                57859
+              ],
+              "clock_after": [
+                57859,
+                57875
+              ]
+            },
+            "i1": true,
+            "phases": [
+              2
+            ],
+            "outputs": [
+              3,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:07:00",
+            "clock_after": "2026-11-30T12:07:01"
+          }
+        ]
+      },
+      {
+        "starting_phase": 6,
+        "observations": [
+          {
+            "sample": 509,
+            "label": "await_6",
+            "host_windows_ms": {
+              "clock_before": [
+                75953,
+                75968
+              ],
+              "timers": [
+                75968,
+                75984
+              ],
+              "coils": [
+                75984,
+                76000
+              ],
+              "inputs": [
+                76000,
+                76015
+              ],
+              "outputs": [
+                76015,
+                76031
+              ],
+              "clock_after": [
+                76031,
+                76047
+              ]
+            },
+            "i1": true,
+            "phases": [
+              6
+            ],
+            "outputs": [
+              1,
+              5
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:07:29",
+            "clock_after": "2026-11-30T12:07:29"
+          },
+          {
+            "sample": 510,
+            "label": "disable_from_6",
+            "host_windows_ms": {
+              "clock_before": [
+                77437,
+                77453
+              ],
+              "timers": [
+                77453,
+                77468
+              ],
+              "coils": [
+                77468,
+                77484
+              ],
+              "inputs": [
+                77484,
+                77500
+              ],
+              "outputs": [
+                77500,
+                77515
+              ],
+              "clock_after": [
+                77515,
+                77531
+              ]
+            },
+            "i1": false,
+            "phases": [],
+            "outputs": [
+              1,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:07:32",
+            "clock_after": "2026-11-30T12:07:32",
+            "visual_timer_current_s": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "sample": 511,
+            "label": "restart_6_probe_0",
+            "host_windows_ms": {
+              "clock_before": [
+                77890,
+                77890
+              ],
+              "timers": [
+                77890,
+                77922
+              ],
+              "coils": [
+                77922,
+                77937
+              ],
+              "inputs": [
+                77937,
+                77953
+              ],
+              "outputs": [
+                77953,
+                77968
+              ],
+              "clock_after": [
+                77968,
+                77984
+              ]
+            },
+            "i1": true,
+            "phases": [
+              1
+            ],
+            "outputs": [
+              1,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:07:33",
+            "clock_after": "2026-11-30T12:07:33",
+            "visual_timer_current_s": [
+              0.1,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "sample": 516,
+            "label": "first_active_from_6",
+            "host_windows_ms": {
+              "clock_before": [
+                80609,
+                80609
+              ],
+              "timers": [
+                80609,
+                80625
+              ],
+              "coils": [
+                80625,
+                80640
+              ],
+              "inputs": [
+                80640,
+                80656
+              ],
+              "outputs": [
+                80656,
+                80672
+              ],
+              "clock_after": [
+                80672,
+                80687
+              ]
+            },
+            "i1": true,
+            "phases": [
+              2
+            ],
+            "outputs": [
+              3,
+              4
+            ],
+            "screenshots": true,
+            "clock_before": "2026-11-30T12:07:37",
+            "clock_after": "2026-11-30T12:07:38"
+          }
+        ]
+      }
+    ]
+  }
+}
