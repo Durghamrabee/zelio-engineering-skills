@@ -10,6 +10,8 @@ Phase 7 development adds typed FBD graphs, offline simulation, and SVG diagrams.
 
 Phase 8 development adds complete module configuration, analog scaling and an in-memory Modbus process-word simulator. Use `python -m zelio expansion list` or `python -m zelio communication list`. [Industrial engine](docs/industrial-engine.md) · [Eight industrial examples](industrial-examples/README.md)
 
+Phase 9 adds offline Lean 4 verification for the traffic clock, command interlocks, communication freshness and selected FBD scenarios. Run `python -m zelio formal doctor` or see the proof assumptions and reproduction commands. [Formal verification](docs/formal-verification.md)
+
 | Skill | Scope |
 |---|---|
 | `zelio-core` | Project scoping, configuration and evidence |

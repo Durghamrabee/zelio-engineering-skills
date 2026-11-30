@@ -3,3 +3,4 @@ __pycache__/
 .venv/
 native-runs/
 reference-projects/
+formal/.lake/

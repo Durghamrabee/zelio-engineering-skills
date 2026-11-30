@@ -129,3 +129,16 @@ python -m zelio communication simulate industrial-examples/loss/communication.js
 ```
 
 `expansion validate` accepts the versioned configuration and an optional v2 engineering or v1 FBD project. `--remap` proposes new addresses for a v2 project in memory. `map-io` returns available and allocated addresses, analog metadata, word endpoints and resource bounds. `expansion simulate` compares analog sample and output-code expectations. The communication group inspects known module settings, validates process aliases and runs the in-memory mock. `validate` checks the declaration, while `simulate` executes and checks stimulus events. Use the zero-based process offsets shown by `register-map`. A validation or assertion failure returns status 2. [Configuration and mock formats](industrial-engine.md)
+
+## Formal verification commands
+
+| Command | Result |
+|---|---|
+| `formal doctor` | Probe installed Lean and Lake versions |
+| `formal capabilities` | List supported input models and unsupported property classes |
+| `formal list-properties [PROJECT]` | List planned theorem obligations without kernel execution |
+| `formal export PROJECT [--output FILE.lean]` | Generate text on stdout or create a new Lean file |
+| `formal verify [PROJECT]` | Compile the library and optional project certificate in a temporary directory |
+| `formal report [PROJECT]` | Verify and include assumptions, mismatches and unsupported properties |
+
+Prefix commands with `python -m zelio`. Doctor, verify and report accept `--lean PATH` and `--timeout SECONDS`. Reports use JSON and return exit status 2 for unavailable tools, invalid requests, proof failures, dependency audit failures or observed mismatches. [Supported models and scope](formal-verification.md)

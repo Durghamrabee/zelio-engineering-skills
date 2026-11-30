@@ -24,3 +24,14 @@ Phase 6 extends the existing hardware, wiring and communications skills. Their g
 Phase 7 extends `zelio-fbd` with typed graph validation, sampled simulation, SVG diagrams and native evidence boundaries. The existing skill covers the integrated workflow. [FBD catalog](fbd-catalog.md) · [Graph format](fbd-ir.md)
 
 Phase 8 extends the hardware, analog, communications and FBD skills with complete module configuration, typed analog and word mappings and local fault scenarios. [Industrial engine](industrial-engine.md)
+
+## Formal verification workflows
+
+| Skill | Use |
+|---|---|
+| `zelio-formal-modeling` | Define states, inputs, clock, assumptions and abstraction boundaries |
+| `zelio-lean4-verification` | Compile model theorems with the pinned kernel and audit dependencies |
+| `zelio-invariant-proof` | Formulate nonvacuous interlock and conditional liveness obligations |
+| `zelio-model-correspondence` | Compare source specifications, proof models and offline observations |
+
+[Formal verification guide](formal-verification.md)

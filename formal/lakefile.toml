@@ -1,0 +1,5 @@
+name = "zelio-formal"
+defaultTargets = ["ZelioFormal"]
+
+[[lean_lib]]
+name = "ZelioFormal"

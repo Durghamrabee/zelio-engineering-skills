@@ -8,6 +8,7 @@ SKILLS = {
     "validation", "wiring", "documentation", "testing",
     "fbd", "analog", "sequential", "communications", "troubleshooting", "panel-design",
     "mcp", "native-project", "native-simulation", "native-diagnostics",
+    "formal-modeling", "lean4-verification", "invariant-proof", "model-correspondence",
 }
 PLAIN = re.compile(r"[A-Za-z][^\r\n]*")
 

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 0.9.0 development
+
+- Add the pinned offline Lean 4 package, project certificates, theorem dependency audits and formal CLI.
+- Verify traffic clock behavior, static command interlocks, mock read freshness and stateless FBD scenario observations. Add four formal verification skills.
+
 ### 0.8.0 development
 
 - Add versioned expansion configuration and allocation checks, cartridge selection, resource reports, analog scaling and fault scenarios.

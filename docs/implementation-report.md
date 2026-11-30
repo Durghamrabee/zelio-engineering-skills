@@ -1,5 +1,17 @@
 # Implementation reports
 
+## Phase 9 Lean 4 verification engine
+
+The development gate passed on Windows with Lean 4.19.0 (commit 6caaee842e94) and Lake 5.0.0. The official portable archive was downloaded with approval and unpacked in the ignored workspace directory. Its observed SHA-256 was 2c197a74b6d9c4d46363e34e06591165ed848237ba66de849f8b8d5539eb3895. The pinned package built successfully with Lake and has no third-party Lean libraries. Development advances to v0.9.0.dev0. Stable v0.4.1 and the annotated v0.5.0-rc.1 tag at 429357a remain intact.
+
+Lean compiled **40 release theorems** counted once per fixture and once for the shared library. The library has 14 manually authored theorems. Seven generated certificates add **26 project obligations**, comprising 17 traffic, four command-table, four communication freshness and one FBD sample theorem. The dependency audit accepted only propext, Quot.sound and Classical.choice. The unsafe command mutation was rejected by the Lean kernel. The report exposes five unsupported property classes. [Proof inventory, assumptions and reproduction](formal-verification.md)
+
+The SR3B261BD formal clock checks distinct lamp assignments, mutually exclusive green commands, six phase intervals and successors, powered disable, shutdown and restart clearance, and power-loss command reset. Bounds cover every valid position. Liveness assumes a positive period, continuing power and enable, and elapsed time that advances through the required interval. The model treats timer presets as abstract dwell durations. It excludes physical lamp feedback and native retained state. The four command-table examples cover forward/reverse, star-delta, water tank and duplex pump command interlocks. Communication freshness uses offline mock read completions. The FBD certificate covers the stateless Boolean example and uses the existing typed graph for validation.
+
+The full default Python suite passed **124** and skipped three opt-in tests. The approved native LD suite passed **33** and skipped one optional legacy traffic case. All **24** skill manifests passed validation. Correspondence checks compared 50 traffic boundary and restart observations, six communication mock observations and four FBD sample observations without a mismatch. The 32 existing examples, 236 earlier engineering assertions, 36 documented hardware references, 34 offline profiles, 22 module records, FBD counts 60/15/5 and 707 native observations remain preserved. All seven original reference-file hashes were checked. The proof run made no physical PLC or industrial network connection.
+
+Full project LD scan lowering, stateful FBD export, general transition reachability, native equivalence and physical safety properties remain unsupported. Python correspondence covers the specified samples. A general translation correctness proof remains open. [Formal CLI](cli.md) · [Native evidence](native-phase5d-evidence.json)
+
 ## Phase 8 industrial expansion and process-word engine
 
 The offline development gate covers validated module and memory configurations, electrical and resource bounds, exact LD and FBD address mapping, analog scales and failures, typed register permissions, mock timeouts and errors, example assertions, and regression preservation. All criteria passed, advancing development to v0.8.0.dev0. Stable and the existing experimental tag remain unchanged.

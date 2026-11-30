@@ -35,3 +35,7 @@ Digital inputs include physically shared analog-capable terminals. Recommendatio
 ## Phase 8 industrial engine
 
 `zelio/industrial/configuration.py` uses the Phase 6 capability projection and adds exact supply, cartridge firmware, allocation and resource checks to a separate versioned record. `analog.py` maps source-backed electrical spans to deterministic codes and engineering scales. `registers.py` holds distinct serial LD implicit and FBD application maps. FBD consumes the latter as typed sample endpoints. `communication.py` evaluates mock transactions and client freshness with virtual time and no transport. `integration.py` binds either existing project format to a proposed configuration without writing it. [Industrial engine](industrial-engine.md)
+
+## Formal proof layer
+
+The formal package isolates reviewed Lean source and a reproducible toolchain pin. The Python translator validates existing engineering, FBD or communications JSON before exporting project-specific obligations. Only validated constants and generated identifiers enter certificate expressions. The Lean runner checks the bundled and generated sources in a temporary directory and audits each theorem's axiom dependencies. Python correspondence observations and historical native evidence remain independent of those kernel results. [Verification architecture and assumptions](formal-verification.md)
