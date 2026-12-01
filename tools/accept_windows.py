@@ -25,8 +25,9 @@ def accept(wheel, lean, temporary):
     run("-m", "pip", "install", "--no-index", "--no-deps", wheel)
     run("-m", "pip", "check")
     doctor = cli("release", "doctor")
-    if doctor["packages"]["zelio-engineering-skills"] != "1.0.0rc1":
-        raise ValueError("Expected the installed 1.0.0rc1 candidate")
+    expected_version = wheel.name.split("-")[1]
+    if doctor["packages"]["zelio-engineering-skills"] != expected_version:
+        raise ValueError(f"Expected the installed wheel version {expected_version}")
     if not cli("hardware", "recommend", "--digital-inputs", "1", "--digital-outputs", "6")["candidates"]:
         raise ValueError("Hardware recommendation produced no candidate")
 

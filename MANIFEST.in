@@ -5,7 +5,7 @@ recursive-include examples *.json *.md
 recursive-include fbd-examples *.json *.md *.svg
 recursive-include industrial-examples *.json *.md
 recursive-include tests *.py *.json
-include tools/*.py
+include tools/*.py tools/*.ps1
 prune formal/.lake
 prune native-runs
 prune reference-projects

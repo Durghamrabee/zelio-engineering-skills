@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### 1.0.0-rc.2
+
+- Audit the resolved Windows dependency set, including runtime extras, QA tooling, and build requirements.
+- Exclude only the unpublished first-party package from advisory queries. Fail on installation, consistency, inventory, or advisory errors.
+
 ### 1.0.0-rc.1
 
 - Set the supported platform to Windows 10 and Windows 11 with Python 3.11 and 3.12.

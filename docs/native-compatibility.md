@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Latest stable | v0.4.1 | Stable CLI and SR2A101FU native discrete verification |
 | Experimental native preview | v0.5.0-rc.1 | Phase 5D baseline at `429357a` |
-| Offline release candidate | v1.0.0-rc.1 | Windows offline engineering and fixture-scoped formal models |
+| Offline release candidate | v1.0.0-rc.2 | Windows offline engineering and fixture-scoped formal models |
 
 The experimental release candidate preserves the original SR2 generation and simulation subset, the private SR3B261BD template path and the discrete, relay, set/reset, lowered parallel and basic counter tests. Type A native generation remains experimental. The SR3B261BD traffic candidate produced 707 sampled observations across two complete observed cycles and the initial restart checks. A separate follow-up confirmed settled disable and fresh restart from each of the six phases. The observations do not establish exact timing, continuous interlocking or full native compatibility. The populated manual reference is an incompatible SR3B262BD application. [Phase 5D report](native-phase5d.md) · [Phase 5D evidence](native-phase5d-evidence.json)
 

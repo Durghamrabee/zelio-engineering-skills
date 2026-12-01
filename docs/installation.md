@@ -6,7 +6,7 @@ Use 64-bit Python 3.11 or 3.12 on Windows 10 or Windows 11. Create a workspace-l
 
 ```powershell
 py -3 -m venv .venv
-.venv\Scripts\python.exe -m pip install --no-index --find-links .\wheelhouse zelio-engineering-skills==1.0.0rc1
+.venv\Scripts\python.exe -m pip install --no-index --find-links .\wheelhouse zelio-engineering-skills==1.0.0rc2
 .venv\Scripts\python.exe -m zelio release doctor
 ```
 
@@ -14,11 +14,11 @@ The base wheel uses the standard library. The wheel bundles the engineering and 
 
 ### Build a wheel from source
 
-Stage setuptools 80.9.0 and wheel 0.45.1 wheels in an approved wheelhouse. From the checkout, run the following commands inside a build environment. Set the source date from the checked-out commit and use the same Python and build tool versions for repeat builds.
+Stage setuptools 84.1.0 and wheel 0.46.2 wheels in an approved wheelhouse. From the checkout, run the following commands inside a build environment. Set the source date from the checked-out commit and use the same Python and build tool versions for repeat builds.
 
 ```powershell
 py -3 -m venv .build-env
-.build-env\Scripts\python.exe -m pip install --no-index --find-links .\wheelhouse setuptools==80.9.0 wheel==0.45.1
+.build-env\Scripts\python.exe -m pip install --no-index --find-links .\wheelhouse setuptools==84.1.0 wheel==0.46.2
 $env:SOURCE_DATE_EPOCH = git log -1 --format='%ct'
 .build-env\Scripts\python.exe -m pip wheel --no-cache-dir --no-index --no-deps --no-build-isolation --wheel-dir .\wheelhouse .
 ```
@@ -41,4 +41,4 @@ Open Codex from the root of the checkout, expanded source archive, or workspace 
 
 Use a fresh environment or install the exact replacement wheel with pip install --upgrade --no-index --find-links. Run release doctor and check the printed development version. To uninstall, run python -m pip uninstall zelio-engineering-skills in that environment. Remove copied skill folders only if you installed them separately. Lean, native dependencies, and the editor have independent lifecycles.
 
-[Official Python Windows installation documentation](https://docs.python.org/3.12/using/windows.html) · [Candidate release notes](release-notes-1.0.0-rc.1.md)
+[Official Python Windows installation documentation](https://docs.python.org/3.12/using/windows.html) · [Candidate release notes](release-notes-1.0.0-rc.2.md)

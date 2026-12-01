@@ -2,7 +2,7 @@
 
 Offline engineering tools and Codex Agent Skills for Schneider Zelio Logic SR2 and SR3. Validate controller selections and project requirements, simulate control behavior, and produce evidence-backed engineering reports on Windows 10 and Windows 11. [العربية](README.ar.md)
 
-**Candidate v1.0.0-rc.1** targets offline engineering and verified formal models. Stable remains **v0.4.1**. Windows native integration retains its separate **v0.5.0-rc.1** experimental channel.
+**Candidate v1.0.0-rc.2** targets offline engineering and verified formal models. Stable remains **v0.4.1**. Windows native integration retains its separate **v0.5.0-rc.1** experimental channel.
 
 ## Engineering capabilities
 
@@ -39,7 +39,7 @@ Use 64-bit Python 3.11 or 3.12. Put the candidate wheel in an approved local whe
 
 ```powershell
 py -3.11 -m venv .venv
-.venv\Scripts\python.exe -m pip install --no-index --find-links .\wheelhouse zelio-engineering-skills==1.0.0rc1
+.venv\Scripts\python.exe -m pip install --no-index --find-links .\wheelhouse zelio-engineering-skills==1.0.0rc2
 ```
 
 The base wheel uses the Python standard library. Use the source archive or checkout for example files. Lean checks require the separate pinned Lean 4.19.0 toolchain. [Installation](docs/installation.md)

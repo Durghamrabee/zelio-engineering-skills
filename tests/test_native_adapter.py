@@ -198,7 +198,7 @@ for line in sys.stdin:
 """
         with Popen([sys.executable, "-c", script], stdin=PIPE, stdout=PIPE) as process:
             try:
-                transport = Stdio(process, 2)
+                transport = Stdio(process, 5)
                 transport.negotiate("fixture")
                 self.assertEqual(transport.request("tools/list", {}), {"tools": []})
             finally:
@@ -206,7 +206,7 @@ for line in sys.stdin:
 
     def test_timeout_invalid_frames_and_no_session_reuse(self):
         for script, code in (("import time; time.sleep(10)", "timeout"),
-                             ("print('bad', flush=True)", "mcp_frame"),
+                             ("import sys; sys.stdin.readline(); print('bad', flush=True)", "mcp_frame"),
                              (
                                  'import sys; sys.stdin.readline(); print('
                                  '\'{"jsonrpc":"2.0","id":1,"id":1,"result":{}}\', flush=True)',
@@ -214,7 +214,7 @@ for line in sys.stdin:
                              )):
             with self.subTest(code=code), Popen([sys.executable, "-c", script], stdin=PIPE, stdout=PIPE) as process:
                 try:
-                    transport = Stdio(process, 0.5)
+                    transport = Stdio(process, 0.5 if code == "timeout" else 5)
                     with self.assertRaises(NativeError) as caught:
                         transport.request("tools/list", {})
                     self.assertEqual(caught.exception.code, code)

@@ -2,7 +2,7 @@
 
 أدوات هندسية دون اتصال ومهارات لوكيل Codex لوحدات Schneider Zelio Logic SR2 وSR3. يتحقق المشروع من اختيار العتاد ومتطلبات التصميم، ويحاكي السلوك، وينتج تقارير قابلة للمراجعة على Windows 10 وWindows 11. [English](README.md)
 
-**النسخة المرشحة v1.0.0-rc.1** مخصصة للهندسة دون اتصال والنماذج المثبتة شكلياً. الإصدار المستقر **v0.4.1**، والتكامل التجريبي مع المحاكي في **v0.5.0-rc.1**.
+**النسخة المرشحة v1.0.0-rc.2** مخصصة للهندسة دون اتصال والنماذج المثبتة شكلياً. الإصدار المستقر **v0.4.1**، والتكامل التجريبي مع المحاكي في **v0.5.0-rc.1**.
 
 ## الإمكانات الهندسية
 
@@ -39,7 +39,7 @@ flowchart LR
 
 ```powershell
 py -3.11 -m venv .venv
-.venv\Scripts\python.exe -m pip install --no-index --find-links .\wheelhouse zelio-engineering-skills==1.0.0rc1
+.venv\Scripts\python.exe -m pip install --no-index --find-links .\wheelhouse zelio-engineering-skills==1.0.0rc2
 ```
 
 تستخدم الحزمة الأساسية مكتبة Python القياسية. تتوفر الأمثلة في مستودع المصدر أو أرشيفه. يتطلب التحقق الشكلي أداة Lean 4.19.0 المنفصلة. [دليل التثبيت](docs/installation.md)
