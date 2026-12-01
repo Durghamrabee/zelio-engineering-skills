@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" width="1200" height="340" role="img" aria-labelledby="title desc">
+<title id="title">Zelio Engineering Skills</title><desc id="desc">Independent PLC engineering toolkit. Dark navy industrial control-system illustration with teal signal paths, a stylized controller and original typography.</desc>
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0b1424"/><stop offset="1" stop-color="#172b3c"/></linearGradient><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="#385266" stroke-opacity=".22" stroke-width="1"/></pattern></defs>
+<rect width="1200" height="340" rx="20" fill="url(#bg)"/><rect width="1200" height="340" rx="20" fill="url(#grid)"/>
+<path d="M40 30H1160" stroke="#365264"/><path d="M40 310H1160" stroke="#365264"/>
+<g font-family="Arial,Helvetica,sans-serif">
+<rect x="56" y="57" width="8" height="22" rx="4" fill="#51d9be"/>
+<text x="76" y="73" fill="#9de6d8" font-size="15" font-weight="700" letter-spacing="3">INDEPENDENT INDUSTRIAL AUTOMATION TOOLKIT</text>
+<text x="54" y="146" font-size="59" font-weight="700" fill="#f3f6f7">Zelio Engineering</text>
+<text x="54" y="208" font-size="59" font-weight="700" fill="#f3f6f7">Skills</text>
+<text x="57" y="252" font-size="20" fill="#bacbd5">Design. Simulate. Verify.</text>
+<text x="57" y="286" font-size="15" letter-spacing="1.5" fill="#7edfc9">SR2 / SR3  ·  LADDER / FBD  ·  PYTHON / LEAN 4</text>
+</g>
+<g transform="translate(775 67)" fill="none" stroke-linejoin="round">
+<path d="M-53 44H20M-53 80H20M-53 116H20M-53 152H20M252 44H322M252 80H322M252 116H322M252 152H322" stroke="#51d9be" stroke-width="3"/>
+<g fill="#51d9be" stroke="none"><circle cx="-53" cy="44" r="5"/><circle cx="-53" cy="80" r="5"/><circle cx="-53" cy="116" r="5"/><circle cx="-53" cy="152" r="5"/><circle cx="322" cy="44" r="5"/><circle cx="322" cy="80" r="5"/><circle cx="322" cy="116" r="5"/><circle cx="322" cy="152" r="5"/></g>
+<rect x="20" y="0" width="232" height="198" rx="14" stroke="#698593" fill="#142535" stroke-width="2"/>
+<rect x="43" y="24" width="186" height="108" rx="6" fill="#0a1522" stroke="#405e70"/>
+<g stroke="#51d9be" stroke-width="2.5"><path d="M58 41V111M212 41V111M58 57H87M87 47V67M97 47V67M97 57H163M185 57H212M170 47Q157 57 170 67M178 47Q191 57 178 67M58 96H87M87 86V106M97 86V106M97 96H163M185 96H212M170 86Q157 96 170 106M178 86Q191 96 178 106"/></g>
+<g fill="#344c5e" stroke="#698593"><rect x="43" y="153" width="38" height="22" rx="4"/><rect x="92" y="153" width="38" height="22" rx="4"/><rect x="141" y="153" width="38" height="22" rx="4"/><rect x="190" y="153" width="39" height="22" rx="4"/></g><circle cx="62" cy="164" r="4" fill="#51d9be" stroke="none"/><circle cx="111" cy="164" r="4" fill="#51d9be" stroke="none"/>
+</g></svg>
