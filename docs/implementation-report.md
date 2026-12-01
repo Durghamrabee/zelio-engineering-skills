@@ -1,5 +1,9 @@
 # Implementation reports
 
+## Phase 13B native reference analysis
+
+The working directory held 16 prefix-less candidates for the 23 requested slots. The extra traffic-looking file matched the earlier incompatible SR3B262BD file byte for byte. Seven slots remain missing. The phase adds a read-only hash inventory and bounded discrete SR3B261BD grid inspection using the hash-pinned upstream reader. Three supplied branch projects matched 40 offline truth-table evaluations and 14 sampled editor I/O observations. Generated series and auxiliary-relay equivalents separately matched all 14 simulator inputs and outputs. The counter candidate matched nine Q1 samples. A directional discrimination trace matched 10 of 11, so direction remains unqualified. Twelve timer candidates opened and yielded 60 coarse samples without qualifying mode or exact timing. Graphical generation and the remaining timer, counter, coil and traffic verification gates remain open. No proprietary reference files or captures are committed. [Reference analysis, scope and exact blockers](phase13b-reference-analysis.md)
+
 ## Phase 13 advanced Ladder development
 
 The Phase 13 branch starts at the protected RC.2 commit 3443946. Stable remains v0.4.1. The branch uses development version 1.0.0rc3.dev13 to distinguish development packages from the approved RC.2 artifacts. The repository policy records standing authorization for development branch synchronization.

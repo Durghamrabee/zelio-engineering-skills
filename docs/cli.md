@@ -151,3 +151,5 @@ Prefix commands with `python -m zelio`. Doctor, verify and report accept `--lean
 - Supply `--requirements FILE` to run hardware recommendations. The file uses the hardware recommendation field names, for example `{"digital_inputs": 1, "digital_outputs": 6, "supply": "24 V DC"}`.
 - Use `--configuration FILE` for project binding, `--samples FILE` for an analog configuration, and `--output FILE.json` to create a report in a new file.
 - `--formal` requires Lean verification for the supplied design. A failed offline stage, missing tool, unsupported proof request or proof failure returns status 2. Legacy CLI contracts are unchanged. [Quick start](quick-start.md)
+
+`native references DIRECTORY` hashes exact or prefix-less Phase 13 candidates without semantic acceptance. `native inspect --graphical --zm2 FILE --upstream DIRECTORY --approve-execution` attempts the bounded discrete SR3B261BD topology projection. Both preserve the original files. Graphical generation is unchanged. [Reference analysis](phase13b-reference-analysis.md)

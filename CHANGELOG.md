@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Phase 13B development
+
+- Audit fixture availability and integrity. Add read-only discrete LD grid inspection with independent manual topology and simulator checks.
+- Preserve native generation restrictions and document the nonconforming traffic duplicate, unqualified timer settings and seven missing references.
+
 ### Phase 13 development
 
 - Add the documented Ladder inventory, offline AC/T/D/L timer behavior and counter comparators.

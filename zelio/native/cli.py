@@ -16,6 +16,8 @@ from .adapter import TOOLS, approved_session, artifact_path
 from .comparison import capture, compare, scenario_inputs
 from .environment import NativeError, doctor
 from .project import plan, read_project, reference_plan, specification, stage_reference
+from .references import inventory as reference_inventory
+from .topology_reader import inspect_grid
 
 
 def local_path(path):
@@ -67,11 +69,14 @@ def parser_for_native():
             p.add_argument("project", type=Path, nargs="?", help="Engineering project JSON")
             p.add_argument("--zm2", type=Path, help="Inspect native file metadata without opening")
             p.add_argument("--validate-builder", action="store_true")
+            p.add_argument("--graphical", action="store_true", help="Experimental read-only discrete grid inspection")
         if name in {"inspect", "generate"}:
             p.add_argument("--template", type=Path, help="Private verified editor-authored blank reference")
         if name == "generate":
             p.add_argument("--experimental-timing", action="store_true",
                            help="Acknowledge unresolved native timing for timer projects")
+    references = sub.add_parser("references", help="Hash the Phase 13 fixture inventory without opening the editor")
+    references.add_argument("directory", type=Path)
     return parser
 
 
@@ -90,6 +95,8 @@ def stage_zm2(source, run):
 
 def invoke(args, state):
     command = args.command
+    if command == "references":
+        return reference_inventory(local_path(args.directory)), 0
     upstream, exe = local_path(args.upstream), local_path(args.exe)
     if not 0.01 <= args.timeout <= 120:
         raise NativeError("invalid_timeout", "Timeout must be between 0.01 and 120 seconds")
@@ -109,6 +116,8 @@ def invoke(args, state):
         result["native_fbd"] = {"generation": False, "semantic_inspection": False, "validated_simulation": False}
         result["native_expansions"] = {"generation": False, "semantic_inspection": False,
                                        "validated_simulation": False}
+        result["native_graphical_ld"] = {"generation": False, "semantic_inspection": "experimental_discrete_subset",
+                                         "model": "SR3B261BD", "contacts": "I1–I5", "coil": "direct Q1"}
         if args.probe:
             begin()
             with session(args.probe) as (adapter, _):
@@ -117,10 +126,14 @@ def invoke(args, state):
                     result["templates"] = adapter.hardware()
         return result, 0
     if command == "inspect":
-        if (args.project is None) == (args.zm2 is None) or (args.zm2 and (args.validate_builder or args.template)):
+        if (args.project is None) == (args.zm2 is None) or (args.zm2 and (args.validate_builder or args.template)) or (args.graphical and not args.zm2):
             raise NativeError("inspect_source", "Choose an engineering project or --zm2 metadata inspection")
         if args.zm2:
             artifact = artifact_path(local_path(args.zm2), ".zm2")
+            if args.graphical:
+                if not args.approve_execution:
+                    raise NativeError("approval_required", "Grid inspection requires --approve-execution")
+                return inspect_grid(artifact, upstream, args.timeout), 0
             with artifact.open("rb") as stream:
                 digest = hashlib.file_digest(stream, "sha256").hexdigest()
             return {"file": str(artifact), "size_bytes": artifact.stat().st_size, "sha256": digest,

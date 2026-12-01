@@ -7,7 +7,7 @@ The machine-readable inventory is available from `python -m zelio release capabi
 | NO, NC, series, direct coils and M/N relay paths | Structural and Boolean checks | Selected SR2A101FU and SR3B261BD discrete or relay fixtures | Verified in the listed fixture scope. Full scan order remains open. |
 | Set/reset and simultaneous commands | Structural validation and existing Lean abstraction | Historical SR3B261BD sustained priority and isolated latch observations | Verified in sampled scope. Exact scan behavior and retention remain blocked. |
 | Impulse coil and retained output/relay behavior | Structural inputs and diagnostics | No promoted fixture | Blocked by editor-authored files. |
-| Graphical parallel, nested branches and semantic inspection | Symbolic branches checked offline | Reviewed first-party native path has straight rows only | Blocked by editor-authored project differentials. Compiler encoding is unsupported. |
+| Graphical parallel, nested branches and semantic inspection | Experimental SR3B261BD read-only discrete topology projection | Manual OR and nested fixture samples matched | Graphical generation remains unsupported. Reader scope is limited to I1–I5 and a direct Q1 coil. |
 | Lowered auxiliary-relay OR | Offline truth-table tests | SR3B261BD reviewed straight-row fixture | Implemented and verified in the fixture scope. |
 | A timer, including RT | Existing ideal-time behavior | Historical A command, interruption and RT fixture with four matched observations | Experimental native verification for the listed SR3B261BD fixtures. Exact time is unverified. |
 | B and W one-shots, C off-delay | Existing ideal-time behavior | No promoted fixture | Implemented offline. Native generation and repeat-edge behavior need references. |
@@ -26,3 +26,5 @@ The nonretained timers operate on an ideal elapsed-millisecond axis. Counter com
 The original manual file was identified as SR3B262BD, used different red/green assignments, turned all lamps off on disable, and started green. It cannot stand in for an SR3B261BD comparison. The generated SR3B261BD recording and the Python/Lean models remain intact. Do not combine their observations with that manual file.
 
 For a conforming future reference, capture the configured times, monotonic host capture windows, decoded simulator clock before/after each input/output/function-block group, and a separately measured upper bound on the age of panel data in simulator seconds. The helper `qualify_phase` reports the raw display interval and widens it by the measured skew allowance. With unknown skew, or if a phase boundary lies inside the qualified uncertainty interval, the result is inconclusive. Whole-second display ticks, independent panel refresh and physical time remain distinct. No scan-equivalence or continuous exclusion claim follows. [Phase 5D evidence](native-phase5d.md)
+
+[Phase 13B inventory and qualification](phase13b-reference-analysis.md)

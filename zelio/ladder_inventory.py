@@ -130,6 +130,16 @@ def inventory():
         result[key] = entry(key, name, "ladder_element", page, page, "See linked guide section",
                             semantics, "Depends on target function", "One cell except grouped links or lowered rows.",
                             "base", offline)
+    for key, samples in (("parallel_graphical", 4), ("parallel_nested", 6)):
+        result[key].update(
+            implemented=True, offline_tested=True, offline_status="discrete_grid_inspection",
+            native_generation_tested=False, native_simulation_tested=True,
+            native_semantic_inspection="experimental_discrete_subset", native_models=["SR3B261BD"],
+            experimental=True, unsupported=False,
+            native_scope=f"{samples} matched simulator samples from an editor-authored fixture. "
+                         "Read-only I1–I5/direct-Q1 projection. Graphical generation remains unsupported.",
+            native_evidence="phase13b-reference-analysis.md",
+        )
     return result
 
 
