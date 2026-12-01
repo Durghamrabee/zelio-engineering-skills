@@ -243,6 +243,40 @@
     "behavior": {
       "type": "object",
       "properties": {
+        "counter_comparators": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"
+          },
+          "additionalProperties": {
+            "type": "object",
+            "properties": {
+              "left": {
+                "$ref": "#/$defs/counter_operand"
+              },
+              "right": {
+                "$ref": "#/$defs/counter_operand"
+              },
+              "operator": {
+                "enum": [
+                  "eq",
+                  "ne",
+                  "lt",
+                  "le",
+                  "gt",
+                  "ge"
+                ]
+              }
+            },
+            "required": [
+              "left",
+              "right",
+              "operator"
+            ],
+            "additionalProperties": false
+          }
+        },
         "comparators": {
           "type": "object",
           "propertyNames": {
@@ -387,6 +421,24 @@
   ],
   "additionalProperties": false,
   "$defs": {
+    "counter_operand": {
+      "type": "object",
+      "properties": {
+        "counter": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$"
+        },
+        "offset": {
+          "type": "integer",
+          "minimum": -32768,
+          "maximum": 32767
+        }
+      },
+      "required": [
+        "offset"
+      ],
+      "additionalProperties": false
+    },
     "point": {
       "type": "object",
       "properties": {

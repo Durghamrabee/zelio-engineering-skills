@@ -1,4 +1,4 @@
-include README.ar.md CONTRIBUTING.md SECURITY.md THIRD_PARTY_NOTICES.md
+include AGENTS.md README.ar.md CONTRIBUTING.md SECURITY.md THIRD_PARTY_NOTICES.md
 recursive-include .agents/skills SKILL.md
 recursive-include docs *.md *.json
 recursive-include examples *.json *.md

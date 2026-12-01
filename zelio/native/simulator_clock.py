@@ -5,6 +5,7 @@ has whole-second resolution, and the display refresh delay is separate.
 """
 
 from datetime import datetime, timedelta
+from math import isfinite
 
 
 _DIGITS = {
@@ -71,3 +72,19 @@ def classify_elapsed(bounds, lower, upper):
     if last < lower or first >= upper:
         return "outside"
     return "inconclusive"
+
+def qualify_phase(anchor, observation, lower, upper, *, max_repaint_lag_seconds=None):
+    """Classify a phase only with a measured bound on repaint/read skew.
+
+    The caller supplies the shared maximum age for both ordered pairs. An
+    unqualified display interval remains available for diagnostics.
+    """
+    if not (isfinite(lower) and isfinite(upper) and 0 <= lower < upper):
+        raise ValueError("Expected a finite nonempty phase interval")
+    lag = max_repaint_lag_seconds
+    if lag is not None and (type(lag) not in (int, float) or not isfinite(lag) or lag < 0):
+        raise ValueError("Repaint lag bound must be finite and nonnegative")
+    display = elapsed_bounds(anchor, observation)
+    qualified = None if display is None or lag is None else (max(0.0, display[0] - lag), display[1] + lag)
+    return {"display_seconds": display, "qualified_seconds": qualified,
+            "classification": classify_elapsed(qualified, lower, upper)}

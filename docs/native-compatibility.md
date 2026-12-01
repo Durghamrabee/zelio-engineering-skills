@@ -35,3 +35,5 @@ Use the consolidated [prioritized editor-authored reference checklist](native-re
 Use `python -m zelio release capabilities hardware MODEL` for the release registry's historical evidence flags. The integrated workflow performs a read-only assessment. It does not create a native project or launch the editor.
 
 The registry separates native graphical branch encoding from auxiliary-relay OR. Graphical branch generation is unsupported. Lowered OR passed an SR3B261BD sampled fixture. Timer generation is experimental for nonretained Type A and sampled observations. Timer reset, retention, arbitrary modes and exact timing are outside the tested native subset. Offline FBD support carries no native FBD capability.
+
+Phase 13 adds a separate [Ladder completion matrix](phase13-ladder.md) and [editor-authored fixture checklist](phase13-reference-projects.md). The sampled Type A RT and settled set/reset findings refer to the specific earlier SR3B261BD evidence. New offline timer modes do not extend the native generator scope.

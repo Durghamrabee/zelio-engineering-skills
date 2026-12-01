@@ -1,5 +1,15 @@
 # Implementation reports
 
+## Phase 13 advanced Ladder development
+
+The Phase 13 branch starts at the protected RC.2 commit 3443946. Stable remains v0.4.1. The branch uses development version 1.0.0rc3.dev13 to distinguish development packages from the approved RC.2 artifacts. The repository policy records standing authorization for development branch synchronization.
+
+The 40-entry Ladder inventory covers the 15 documented LD function families, 11 timer modes and 14 instruction or topology records. It reports per-fixture native evidence independently of controller candidates and offline implementation. New work adds nonretained ideal-time AC, T, D and L timers, signed-offset counter comparisons, and an uncertainty gate for simulator clock observations. Existing LD state and Lean semantics are unchanged. The existing uppercase I legacy spelling still validates with a warning. The official pulse-start flasher spelling is lowercase l. [Ladder completion matrix](phase13-ladder.md)
+
+The dedicated suite adds 11 tests for timer boundary and command behavior, multiple expiration events inside a sampled hold, counter relations and limits, transition guard use, native rejection of new timer modes, and explicit clock uncertainty. The existing approved native suite passed 33 tests and skipped one optional legacy traffic case. A disposable private template opened in ZelioSoft2 5.4.3.0, and a read-only probe saw the editor's LD toolbar controls. The controls did not expose per-instruction captions, so the full taxonomy derives from Schneider's guide. No new native encoding was promoted.
+
+All seven private reference hashes and both local RC artifact checksum sets matched. The 707 historical observations remain intact. The supplied manual traffic reference is still incompatible. Continuous interlocking and exact phase timing remain unproven under current observation limits. Graphical branch generation, advanced native timers/counters and retention require suitable independent evidence. Phase 13 remains incomplete and Phase 14 has not begun. [Exact manual fixtures and stimuli](phase13-reference-projects.md) · [Roadmap](roadmap.md)
+
 ## Phase 11 Windows release candidate
 
 See the [final Windows acceptance report](final-acceptance-1.0.0-rc.1.md) for the private baseline audit, registry corrections, local proof and runtime results, artifact verification, and publication boundaries.

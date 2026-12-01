@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+### Phase 13 development
+
+- Add the documented Ladder inventory, offline AC/T/D/L timer behavior and counter comparators.
+- Add simulator-clock uncertainty qualification and exact editor-authored reference recipes. Preserve native generation limits and all baseline tags.
+- Document the roadmap and standing development-branch synchronization policy.
+
 ### 1.0.0-rc.2
 
 - Audit the resolved Windows dependency set, including runtime extras, QA tooling, and build requirements.

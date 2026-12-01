@@ -7,6 +7,7 @@ from .fbd.cli import inventory
 from .formal.model import CLOCK, CORE, UNSUPPORTED
 from .industrial.communication import PROTOCOLS
 from .industrial.configuration import MODULES, module_details
+from .ladder_inventory import inventory as ladder_inventory
 
 LEVELS = ("documented_identity", "verified_specification", "implemented", "offline_tested",
           "formally_verified", "native_generation_tested", "native_simulation_tested",
@@ -99,4 +100,5 @@ def registry():
                                              unsupported=True)
     return {"version": 1, "levels": LEVELS,
             "hardware": {name: hardware_record(name) for name in sorted(BASE_CATALOG | SPECIAL_REFERENCES)},
-            "ladder": ld, "fbd": fbd, "modules": modules, "communication": communication, "formal": formal}
+            "ladder": ld, "ladder_inventory": ladder_inventory(), "fbd": fbd, "modules": modules,
+            "communication": communication, "formal": formal}

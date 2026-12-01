@@ -4,7 +4,7 @@ Use [the v2 JSON Schema](../zelio/engineering/project.schema.json) with [the exa
 
 Phase 3 adds optional v2 fields. Set `hardware.language` to LD (default) or FBD. `hardware.io_extension` and `hardware.network_extension` identify an exact catalog reference. The FBD representation uses an empty `networks` list and a separate design worksheet. Its timer and counter identifiers are offline model references; native FBD block allocation is open. `bom` is an array of item, quantity and purpose records.
 
-The optional `behavior` maps define comparators, timed input blocks and pulse counters. Scenario steps can add `analog_mv`, `faults`, `expect_signals`, `expect_observed` and `expect_conflicts`. Transition guards in these projects may refer to derived Boolean signals. See [advanced simulation](advanced-simulation.md) for field types, event ordering and example fault assertions.
+The optional `behavior` maps define analog and counter comparators, timed input blocks and pulse counters. Scenario steps can add `analog_mv`, `faults`, `expect_signals`, `expect_observed` and `expect_conflicts`. Transition guards in these projects may refer to derived Boolean signals. See [advanced simulation](advanced-simulation.md) for field types, event ordering and example fault assertions.
 
 | Field | Meaning |
 |---|---|
@@ -23,7 +23,7 @@ The optional `behavior` maps define comparators, timed input blocks and pulse co
 
 A contact has a `signal` and Boolean `nc`. A coil has a `target` and `action`. Actions correspond to direct, set, reset and impulse coils on digital outputs or auxiliary relays, `timer_command` / `timer_reset` (TT / RT), and `count` / `counter_reset` / `count_down` (CC / RC / DC). Timer and counter contacts refer to their block symbol. Analog points are scheduling entries in this LD subset.
 
-Single-preset modes are A, a, B, C, W, D, PD, and T. AC, L and I use two presets. The project uses 100 ms increments with positive presets from 100 ms through 99,000 ms. That is a schema policy within the documented time format, independent of the full native timer range. Only a non-retained type A block can supply a behavioral state dwell.
+Single-preset modes are A, a, B, C, W, D, PD, and T. AC, L and lowercase l use two presets. The legacy uppercase I spelling remains accepted with a warning. The project uses 100 ms increments with positive presets from 100 ms through 99,000 ms. That is a schema policy within the documented time format, independent of the full native timer range. Only a non-retained type A block can supply a behavioral state dwell.
 
 ## State and scenario semantics
 

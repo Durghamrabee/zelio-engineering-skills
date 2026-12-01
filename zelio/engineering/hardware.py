@@ -5,7 +5,7 @@ from .catalog import IO_EXTENSIONS, NETWORK_EXTENSIONS, VALIDATION_PROFILES as P
 
 SUFFIXES = "123456789ABCDEFGHJKLNPQRSTUV"
 TIMER_PRESETS = {mode: 1 for mode in ("A", "a", "B", "C", "W", "D", "PD", "T")}
-TIMER_PRESETS.update({"AC": 2, "L": 2, "I": 2})
+TIMER_PRESETS.update({"AC": 2, "L": 2, "l": 2, "I": 2})
 SECTIONS = ("digital_inputs", "analog_inputs", "digital_outputs", "internal_relays", "timers", "counters")
 
 
@@ -59,6 +59,9 @@ def check_parameters(project, findings):
     for name, timer in project["timers"].items():
         path = f"$.timers.{name}"
         count = TIMER_PRESETS.get(timer["mode"])
+        if timer["mode"] == "I":
+            findings.add("warning", "legacy_timer_mode", path,
+                         "Legacy worksheet spelling I. Schneider documents lowercase l for the pulse-start flasher.")
         if count is None or len(timer["presets_ms"]) != count:
             findings.add("error", "timer_configuration", path,
                          "Unsupported timer mode or wrong number of presets")

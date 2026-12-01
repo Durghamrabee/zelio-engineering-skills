@@ -75,3 +75,5 @@ python -m zelio formal verify examples/traffic-light/engineering.json
 ## الأمان والترخيص والمساهمة
 
 استخدم الأدوات دون اتصال أو في محاكي المحرر. أبق وحدات التحكم مفصولة واحفظ المشاريع المرجعية الأصلية في مكان خاص. الشفرة الأصلية مرخصة وفق MIT. [سياسة الأمان](SECURITY.md) · [الترخيص](LICENSE) · [شروط الأطراف الثالثة](THIRD_PARTY_NOTICES.md) · [المساهمة](CONTRIBUTING.md)
+
+يستمر التطوير في فرع منفصل مع تأجيل الإصدار المستقر. [خارطة الطريق](docs/roadmap.md) · [مصفوفة اكتمال Ladder](docs/phase13-ladder.md)

@@ -75,3 +75,5 @@ Lean proofs apply to abstract models under their recorded assumptions. The scope
 ## Security, licensing and contributions
 
 Use offline engineering and editor simulation. Keep controllers disconnected and keep native reference files private. Original project code uses MIT. See the security reporting policy and third-party terms before redistributing artifacts. [Security policy](SECURITY.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [Contributing](CONTRIBUTING.md)
+
+Development work continues on a separate branch with the stable release deferred. [Roadmap](docs/roadmap.md) · [Ladder completion matrix](docs/phase13-ladder.md)

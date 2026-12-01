@@ -1,13 +1,16 @@
 """Ideal-time input blocks and sampled fault/observation helpers."""
 
 from dataclasses import dataclass
+import operator
 
-MODES = {"A", "B", "C", "W"}
+COMPARE = {key: getattr(operator, key) for key in ("eq", "ne", "lt", "le", "gt", "ge")}
+
+MODES = frozenset({"A", "B", "C", "W", "AC", "T", "D", "L"})
 
 
 def defined_signals(project):
     behavior = project.get("behavior", {})
-    return set().union(*(behavior.get(kind, {}) for kind in ("comparators", "timers", "counters")))
+    return set().union(*(behavior.get(kind, {}) for kind in ("comparators", "timers", "counters", "counter_comparators")))
 
 
 def check(project, findings):
@@ -16,7 +19,7 @@ def check(project, findings):
     seen = set().union(*(project[kind] for kind in (
         "digital_inputs", "analog_inputs", "digital_outputs", "internal_relays", "timers", "counters")))
     for kind, source_keys in (("comparators", ()), ("timers", ("command", "reset")),
-                              ("counters", ("pulse", "reset", "down"))):
+                              ("counters", ("pulse", "reset", "down")), ("counter_comparators", ())):
         for name, spec in behavior.get(kind, {}).items():
             path = f"$.behavior.{kind}.{name}"
             names = {name, f"{name}_count"} if kind == "counters" else {name}
@@ -27,13 +30,19 @@ def check(project, findings):
                 if spec["input"] not in project["analog_inputs"] or spec["off_mv"] >= spec["on_mv"]:
                     findings.add("error", "comparator_config", path, "Use a declared analog input and off_mv < on_mv")
                 continue
+            if kind == "counter_comparators":
+                counters = {spec[side]["counter"] for side in ("left", "right") if "counter" in spec[side]}
+                if not counters or counters - behavior.get("counters", {}).keys():
+                    findings.add("error", "counter_comparator_source", path,
+                                 "Use at least one declared sampled counter signal")
+                continue
             controls = digital | behavior.get("comparators", {}).keys()
             if any(spec[key] not in controls for key in source_keys if key in spec):
                 findings.add("error", "behavior_source", path, "Use a digital input or comparator")
             block = project[kind].get(spec["block"])
             if block is None or (kind == "timers" and (block["mode"] not in MODES or block["retain"])):
                 findings.add("error", "behavior_block", path,
-                             "Use a declared block. Timer signals support non-retained A, B, C and W.")
+                             "Use a declared block. Timer signals support non-retained " + ", ".join(sorted(MODES)) + ".")
 
 
 def check_sample(project, step, path, findings):
@@ -63,13 +72,37 @@ class Timer:
     previous: bool = False
     output: bool = False
     deadline: int | None = None
+    off_preset: int | None = None
+    remaining: int | None = None
+
+    def __post_init__(self):
+        presets = (self.preset, self.off_preset) if self.mode in {"AC", "L"} else (self.preset,)
+        if (self.mode not in MODES or any(type(value) is not int or value <= 0 for value in presets)
+                or (self.off_preset is not None and self.mode not in {"AC", "L"})):
+            raise ValueError("Invalid ideal-time timer mode or preset")
 
     def sample(self, command, reset, now):
         self.expire(now)
         rising = command and not self.previous
         falling = not command and self.previous
         if reset:
-            self.output, self.deadline = False, None
+            self.clear()
+        elif self.mode == "AC":
+            if command == self.output:
+                self.deadline = None
+            elif self.deadline is None:
+                self.deadline = now + (self.preset if command else self.off_preset)
+        elif self.mode == "T":
+            if not self.output:
+                if not command and self.deadline is not None:
+                    self.remaining, self.deadline = self.deadline - now, None
+                elif command and self.deadline is None:
+                    self.deadline = now + (self.preset if self.remaining is None else self.remaining)
+        elif self.mode in {"D", "L"}:
+            if not command:
+                self.output, self.deadline = False, None
+            elif self.deadline is None:
+                self.output, self.deadline = True, now + self.preset
         elif self.mode == "A":
             if not command:
                 self.output, self.deadline = False, None
@@ -85,12 +118,24 @@ class Timer:
         self.previous = command
 
     def expire(self, now):
-        if self.deadline is not None and now >= self.deadline:
-            self.output = self.mode == "A"
+        if self.deadline is None or now < self.deadline:
+            return
+        if self.mode in {"D", "L"}:
+            # Advance on the ideal clock even when the caller skipped complete cycles.
+            on, off = self.preset, self.preset if self.mode == "D" else self.off_preset
+            first_on = self.deadline + (off if self.output else 0)
+            if now < first_on:
+                self.output, self.deadline = False, first_on
+                return
+            position = (now - first_on) % (on + off)
+            self.output = position < on
+            self.deadline = now + ((on if self.output else on + off) - position)
+        else:
+            self.output = not self.output if self.mode == "AC" else self.mode in {"A", "T"}
             self.deadline = None
 
     def clear(self):
-        self.previous, self.output, self.deadline = False, False, None
+        self.previous, self.output, self.deadline, self.remaining = False, False, None, None
 
 
 class PulseCounter:
@@ -121,7 +166,8 @@ class Blocks:
         self.timers = {}
         for name, spec in self.config.get("timers", {}).items():
             block = project["timers"][spec["block"]]
-            self.timers[name] = Timer(block["mode"], block["presets_ms"][0])
+            presets = block["presets_ms"]
+            self.timers[name] = Timer(block["mode"], presets[0], off_preset=presets[1] if len(presets) == 2 else None)
         self.counters = {name: PulseCounter(project["counters"][spec["block"]])
                          for name, spec in self.config.get("counters", {}).items()}
 
@@ -144,17 +190,28 @@ class Blocks:
             else:
                 counter.power_loss()
 
+    def counter_operand(self, operand):
+        counter = self.counters[operand["counter"]].value if "counter" in operand else 0
+        return counter + operand["offset"]
+
     def readings(self, powered):
-        return (self.comparators
+        compared = {
+            name: powered and COMPARE[spec["operator"]](self.counter_operand(spec["left"]),
+                                                        self.counter_operand(spec["right"]))
+            for name, spec in self.config.get("counter_comparators", {}).items()
+        }
+        return (self.comparators | compared
                 | {name: timer.output for name, timer in self.timers.items()}
                 | {name: powered and counter.value == counter.target for name, counter in self.counters.items()}
                 | {f"{name}_count": counter.value for name, counter in self.counters.items()})
 
     def advance_state(self, model, digital, powered, start, end):
-        events = sorted({timer.deadline for timer in self.timers.values()
-                         if timer.deadline is not None and start < timer.deadline <= end})
         now = start
-        for event in events:
+        while True:
+            event = min((timer.deadline for timer in self.timers.values()
+                         if timer.deadline is not None and now < timer.deadline <= end), default=None)
+            if event is None:
+                break
             model.step(digital | self.readings(powered), powered, event - now, defer_boundary=True)
             for timer in self.timers.values():
                 timer.expire(event)
