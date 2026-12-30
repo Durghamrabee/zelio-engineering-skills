@@ -14,6 +14,8 @@
 | :--: | :--: | :--: | :--: |
 | مهارة Codex | مثال هندسي | مرجع متحكم موثق | مبرهنة Lean |
 
+[عرض المخططات الثمانية](#مخططات-الكتل-الوظيفية)
+
 ## ابدأ من هنا
 
 | الهدف | الدليل |
@@ -100,6 +102,76 @@ python -m zelio formal verify examples/traffic-light/engineering.json
 | Ladder والتحكم | [الإشارات المرورية والمحركات والمضخات وغيرها](examples/README.md) |
 | المخططات الوظيفية | [أمثلة FBD](fbd-examples/README.md) |
 | التهيئة الصناعية | [التوسعات والتناظري والاتصالات](industrial-examples/README.md) |
+
+## مخططات الكتل الوظيفية
+
+تعرض المخططات التالية منطق المحاكاة دون اتصال بأجهزة فعلية. يحتوي كل ملف JSON على خطوات الاختبار في قسم `scenarios` والمخرجات المتوقعة في حقل `expect`. المخططات مخصصة لشرح تدفق الإشارات ولا تتضمن تعليمات للتوصيل الميداني.
+
+### 1. الطلب والمنع
+
+[![الطلب والمنع](fbd-examples/boolean/diagram.svg)](fbd-examples/boolean/diagram.svg)
+
+تعمل اللمبة عند وجود طلب وغياب إشارة المنع. تغطي الحالات الأربع كل الاحتمالات للمدخلين.
+
+[جدول المداخل والمخارج](fbd-examples/boolean/README.md) · [النموذج وحالات الاختبار](fbd-examples/boolean/project.json)
+
+### 2. تعبئة الخزان وأولوية الإيقاف
+
+[![تعبئة الخزان وأولوية الإيقاف](fbd-examples/water-tank/diagram.svg)](fbd-examples/water-tank/diagram.svg)
+
+يبدأ الملء عند انخفاض المستوى ويستمر بعد زوال الإشارة. عند تفعيل حسّاسي المستوى معاً تكون الأولوية للمستوى العالي فيتوقف الملء.
+
+[جدول المداخل والمخارج](fbd-examples/water-tank/README.md) · [النموذج وحالات الاختبار](fbd-examples/water-tank/project.json)
+
+### 3. إنذار الحرارة بعتبتين
+
+[![إنذار الحرارة بعتبتين](fbd-examples/temperature/diagram.svg)](fbd-examples/temperature/diagram.svg)
+
+يعمل الإنذار عند قراءة 151 ويبقى فعالاً عند عودتها إلى 150 ثم 100، وينطفئ عند 99. القيم قراءات رقمية خام وتحتاج إلى معايرة لتحويلها إلى درجات حرارة.
+
+[جدول المداخل والمخارج](fbd-examples/temperature/README.md) · [النموذج وحالات الاختبار](fbd-examples/temperature/project.json)
+
+### 4. التناوب بين مضختين
+
+[![التناوب بين مضختين](fbd-examples/duplex/diagram.svg)](fbd-examples/duplex/diagram.svg)
+
+يغيّر كل طلب جديد المضخة المختارة، ويبقي الطلب المستمر الاختيار ثابتاً. يؤدي تعطيل النموذج إلى إيقاف المخرجين.
+
+[جدول المداخل والمخارج](fbd-examples/duplex/README.md) · [النموذج وحالات الاختبار](fbd-examples/duplex/project.json)
+
+### 5. تشغيل محركين بالتتابع
+
+[![تشغيل محركين بالتتابع](fbd-examples/motor-sequence/diagram.svg)](fbd-examples/motor-sequence/diagram.svg)
+
+يشترط النموذج استمرار إشارة تأكيد تشغيل المحرك الأول لمدة ثانيتين من زمن المحاكاة قبل إصدار أمر تشغيل المحرك الثاني.
+
+[جدول المداخل والمخارج](fbd-examples/motor-sequence/README.md) · [النموذج وحالات الاختبار](fbd-examples/motor-sequence/project.json)
+
+### 6. الري مع إشارة المطر
+
+[![الري مع إشارة المطر](fbd-examples/irrigation/diagram.svg)](fbd-examples/irrigation/diagram.svg)
+
+يشترط النموذج تفعيل النظام وغياب المطر وانخفاض قراءة الرطوبة عن 90. عند قراءة 90 بالضبط لا يتحقق شرط الري.
+
+[جدول المداخل والمخارج](fbd-examples/irrigation/README.md) · [النموذج وحالات الاختبار](fbd-examples/irrigation/project.json)
+
+### 7. ذاكرة الأعطال وتأكيد الإنذار
+
+[![ذاكرة الأعطال وتأكيد الإنذار](fbd-examples/alarm/diagram.svg)](fbd-examples/alarm/diagram.svg)
+
+لا يمسح التأكيد الإنذار المخزّن إلا بعد زوال العطل. يسجّل مخرج مستقل تكرار العطل عند الحافة الصاعدة الثانية، ويبقى فعالاً حتى تصفير العدّاد.
+
+[جدول المداخل والمخارج](fbd-examples/alarm/README.md) · [النموذج وحالات الاختبار](fbd-examples/alarm/project.json)
+
+### 8. التهوية المؤقتة
+
+[![التهوية المؤقتة](fbd-examples/ventilation/diagram.svg)](fbd-examples/ventilation/diagram.svg)
+
+يجب أن يستمر طلب التهوية مع التمكين لمدة ثانية من زمن المحاكاة. ينطفئ المخرج فور التعطيل ويحتاج التشغيل التالي إلى مهلة جديدة.
+
+[جدول المداخل والمخارج](fbd-examples/ventilation/README.md) · [النموذج وحالات الاختبار](fbd-examples/ventilation/project.json)
+
+[العودة إلى الدليل](#ابدأ-من-هنا)
 
 ## حالة التحقق والإصدارات
 

@@ -4,9 +4,11 @@
 
 [العربية](README.ar.md) · [Quick start](docs/quick-start.md) · [Documentation](docs/index.md) · [Capabilities](#engineering-capabilities) · [Roadmap](https://github.com/Durghamrabee/zelio-engineering-skills/blob/development/phase-13-native-ladder/docs/roadmap.md)
 
-# Engineering overview
+# Zelio Engineering Skills
 
-An independent, offline-first engineering toolkit and collection of **24 Codex Agent Skills** for Schneider Zelio Logic SR2/SR3. Specify controller requirements, validate hardware and logic, simulate documented models, and generate inspectable engineering evidence. It is not an official Schneider Electric product.
+This toolkit for **Schneider Zelio Logic SR2/SR3** checks hardware choices, simulates control logic offline and produces engineering reports. It includes 24 Codex skills. This is an independent project outside the official Schneider Electric product line.
+
+**Explore the examples** · [Eight function block diagrams](#function-block-diagrams) · [Ladder examples](examples/README.md) · [Windows quick start](#windows-quick-start) · [Formal model](formal/ZelioFormal.lean)
 
 > **Project status — paused after Phase 13B (1 December 2026).** Stable: `v0.4.1` · Protected candidate: `v1.0.0-rc.2` · Experimental native channel: `v0.5.0-rc.1`. This default branch contains the accepted RC.2 engineering baseline and presentation documentation. Advanced development is kept on a separate branch. [Resume checkpoint](https://github.com/Durghamrabee/zelio-engineering-skills/blob/development/phase-13-native-ladder/docs/roadmap.md).
 
@@ -101,6 +103,76 @@ Open the checkout in Codex or extract the skills archive into the workspace. Inv
 | Function block diagrams | [FBD examples](fbd-examples/README.md) |
 | Industrial configurations | [Expansion, analog and communications examples](industrial-examples/README.md) |
 
+## Function block diagrams
+
+The diagrams below show the offline models. For each example, open the JSON file and follow the `scenarios` steps in order. Each `expect` entry specifies the output for that step. The diagrams describe logic and signal flow. They supply no field wiring instructions.
+
+### 1. Request and inhibit
+
+[![Request and inhibit](fbd-examples/boolean/diagram.svg)](fbd-examples/boolean/diagram.svg)
+
+The lamp follows the request only while the inhibit is clear. The four steps cover every combination of the two Boolean inputs.
+
+[I/O and requirements](fbd-examples/boolean/README.md) · [Model and test cases](fbd-examples/boolean/project.json)
+
+### 2. Tank filling with reset priority
+
+[![Tank filling with reset priority](fbd-examples/water-tank/diagram.svg)](fbd-examples/water-tank/diagram.svg)
+
+A low-level signal starts filling. The latch keeps the output on after that signal clears. If both level switches are active at once, the high-level signal wins and filling stops.
+
+[I/O and requirements](fbd-examples/water-tank/README.md) · [Model and test cases](fbd-examples/water-tank/project.json)
+
+### 3. Temperature alarm with hysteresis
+
+[![Temperature alarm with hysteresis](fbd-examples/temperature/diagram.svg)](fbd-examples/temperature/diagram.svg)
+
+At 151 ADC counts the alarm turns on. It stays on at 150 and 100, then clears at 99. These values are raw readings, so the thresholds require calibration before they can represent a temperature.
+
+[I/O and requirements](fbd-examples/temperature/README.md) · [Model and test cases](fbd-examples/temperature/project.json)
+
+### 4. Alternating pumps
+
+[![Alternating pumps](fbd-examples/duplex/diagram.svg)](fbd-examples/duplex/diagram.svg)
+
+A new demand selects the next pump. A sustained request leaves that selection unchanged. Disabling the model clears both outputs.
+
+[I/O and requirements](fbd-examples/duplex/README.md) · [Model and test cases](fbd-examples/duplex/project.json)
+
+### 5. Lead and follower motors
+
+[![Lead and follower motors](fbd-examples/motor-sequence/diagram.svg)](fbd-examples/motor-sequence/diagram.svg)
+
+The second command depends on confirmation from the first motor. The confirmation must persist for two seconds of simulated time before the follower starts.
+
+[I/O and requirements](fbd-examples/motor-sequence/README.md) · [Model and test cases](fbd-examples/motor-sequence/project.json)
+
+### 6. Irrigation with a rain override
+
+[![Irrigation with a rain override](fbd-examples/irrigation/diagram.svg)](fbd-examples/irrigation/diagram.svg)
+
+The model permits watering when enabled, the moisture reading is below 90 and the rain input is clear. A reading of exactly 90 fails the strict comparison.
+
+[I/O and requirements](fbd-examples/irrigation/README.md) · [Model and test cases](fbd-examples/irrigation/project.json)
+
+### 7. Fault memory and acknowledgement
+
+[![Fault memory and acknowledgement](fbd-examples/alarm/diagram.svg)](fbd-examples/alarm/diagram.svg)
+
+Acknowledgement clears the latched alarm only after the fault disappears. A separate output records a second rising edge and stays active until the count is reset.
+
+[I/O and requirements](fbd-examples/alarm/README.md) · [Model and test cases](fbd-examples/alarm/project.json)
+
+### 8. Timed ventilation
+
+[![Timed ventilation](fbd-examples/ventilation/diagram.svg)](fbd-examples/ventilation/diagram.svg)
+
+An enabled demand must persist for one simulated second. Disabling the system drops the output immediately, and restarting requires a fresh delay.
+
+[I/O and requirements](fbd-examples/ventilation/README.md) · [Model and test cases](fbd-examples/ventilation/project.json)
+
+[Back to the project guide](#start-here) · [FBD model format](docs/fbd-ir.md)
+
 ## Verification and release channels
 
 | Channel | Status |
@@ -133,6 +205,8 @@ Offline behavior and formal proofs are scoped to documented models and assumptio
 
 ## License and project stewardship
 
-Original project code is MIT-licensed. Keep private native artifacts outside Git, and review the terms of third-party components. Contributions are welcome within the authorized private development workflow.
+Original project code is MIT-licensed. Keep private native artifacts outside Git, and review the terms of third-party components. See the contribution guide for the project’s review process.
 
 [License](LICENSE) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+
+[Engineering portfolio](https://github.com/Durghamrabee) · [Physical traffic light panel](https://github.com/Durghamrabee/Automatic-Traffic-Light-Controller#hardware-gallery)
